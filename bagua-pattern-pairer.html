@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bagua Pattern Pairer · Mimir’s Well</title>
+  <title>Bagua × Well Pattern Forge · Mimir’s Well</title>
   <meta name="description" content="Combine two of the eight Bagua trigrams into a six-line pattern. The tool computes the arrangement; you supply the interpretation.">
   <link rel="stylesheet" href="combine.css?v=20261129-bagua">
   <style>
@@ -96,9 +96,9 @@
   </nav></header>
   <main class="pattern-main" id="main">
     <header class="pattern-hero">
-      <p class="eyebrow">Alchemist’s Bench · Pattern composition</p><h1>Bagua Pattern Pairer</h1>
-      <p>Choose an upper and lower trigram. The tool stacks their three lines into one six-line pattern.</p>
-      <p class="claim-boundary"><strong>Mechanics are exact; meaning is yours.</strong> The page computes the line arrangement only. It does not assign a traditional hexagram name, interpret the pattern, predict an outcome, or offer advice.</p>
+      <p class="eyebrow">Alchemist’s Bench · Pattern composition</p><h1>Bagua × Well Pattern Forge</h1>
+      <p>Start with a Bagua pairing, then connect two Well records to make a candidate question a reviewer can challenge.</p>
+      <p class="claim-boundary"><strong>The pattern is a spark; the research bridge is yours.</strong> The Well pairing does not establish compatibility, a shared mechanism, or a result. You write the connection, and the tool structures it for review and testing.</p>
     </header>
 
     <section aria-labelledby="context-title" class="context-grid">
@@ -161,6 +161,74 @@
       </label>
     </section>
 
+    
+    <section class="panel" id="well-forge" aria-labelledby="forge-title">
+      <h2 id="forge-title">Turn the spark into a Well candidate</h2>
+      <p>Choose two public records and state the bridge you want to examine. Their catalog status and evidence notes are shown as recorded; choosing them together does not imply they work together.</p>
+      <p id="catalog-status" role="status">Loading the Well catalog…</p>
+      <div class="pair-controls">
+        <div><label for="source-a">Well record A</label><select id="source-a" disabled><option value="">Loading catalog…</option></select><div id="source-a-card" class="small-note"></div></div>
+        <div><label for="source-b">Well record B</label><select id="source-b" disabled><option value="">Loading catalog…</option></select><div id="source-b-card" class="small-note"></div></div>
+      </div>
+      <p class="small-note">Records with a publication hold are excluded from the selectors. The published catalog’s hold notice remains the authority; this interface is not a release review.</p>
+      <div class="reflection-grid">
+        <label for="bridge-type">What kind of relationship are you proposing?
+          <select id="bridge-type" disabled>
+            <option value="">Choose a relationship type</option>
+            <option>Possible shared mechanism — unverified</option>
+            <option>Shared observable or measurement</option>
+            <option>Shared constraint or resource</option>
+            <option>Failure-mode analogy only</option>
+            <option>Sequence or control idea</option>
+            <option>Analogy only — no physical relation claimed</option>
+            <option>User-defined relationship</option>
+          </select>
+        </label>
+        <label for="bridge">State the proposed bridge in your own words
+          <textarea id="bridge" maxlength="1800" placeholder="What specific feature of A might matter to B, and why? Mark inference as inference."></textarea>
+        </label>
+        <label for="hypothesis">Candidate hypothesis
+          <textarea id="hypothesis" maxlength="1600" placeholder="Write one bounded claim that could be wrong."></textarea>
+        </label>
+        <label for="observable">What could you observe or measure?
+          <textarea id="observable" maxlength="1200" placeholder="Name the signal, unit or outcome, and where it would come from."></textarea>
+        </label>
+        <label for="alternative">Strongest alternative explanation
+          <textarea id="alternative" maxlength="1200" placeholder="What else could explain the same observation?"></textarea>
+        </label>
+        <label for="falsifier">What result would count against the hypothesis?
+          <textarea id="falsifier" maxlength="1200" placeholder="Give a concrete contrary result or failure condition."></textarea>
+        </label>
+        <label for="next-step">Smallest safe next step
+          <textarea id="next-step" maxlength="1200" placeholder="A literature check, calculation, simulation, or other bounded step. Name any stop condition."></textarea>
+        </label>
+        <label for="safety-boundary">Safety, release, and scope boundary
+          <textarea id="safety-boundary" maxlength="1200" placeholder="What must remain out of scope? What review is required before anything operational?"></textarea>
+        </label>
+        <label for="court-notes">Court responses or dissent (optional; paste only what you choose to keep)
+          <textarea id="court-notes" maxlength="8000" placeholder="Record each model’s contribution by name. Keep disagreement and unresolved claims visible."></textarea>
+        </label>
+      </div>
+      <p class="small-note">Text stays in this page until it is closed or reloaded. Nothing is sent to the Court, saved to the Well, or stored on a server. Avoid private or held material.</p>
+      <div class="actions">
+        <button type="button" id="copy-synthesis" disabled>Copy candidate card</button>
+        <button type="button" id="download-synthesis" disabled>Download candidate card</button>
+        <button type="button" id="copy-court-packet" disabled>Copy Court review packet</button>
+      </div>
+      <p id="forge-status" role="status">Choose two records and complete the required candidate fields to prepare an export.</p>
+      <label for="forge-output" id="forge-output-label" hidden>Candidate card for manual copying
+        <textarea id="forge-output" rows="18" readonly hidden></textarea>
+      </label>
+      <h3>Possible next stops in the Well</h3>
+      <ul>
+        <li><a href="scriptorium.html">Scriptorium</a> — keep a private draft outside the public repository.</li>
+        <li><a href="test-queue.html">Crucible Work Queue</a> — define a baseline, acceptance rule, contrary result, and stop condition before execution.</li>
+        <li><a href="chronicle.html">Chronicle</a> — preserve observed runs separately from proposals.</li>
+        <li><a href="publication-safety.html">Publication safeguards</a> — apply release review before publishing source material.</li>
+      </ul>
+      <p class="small-note">A copied Court packet is a prompt for manual use in your open tabs. It asks for independent criticism and explicit uncertainty; it does not claim the models constitute independent scientific review.</p>
+    </section>
+
     <details class="panel"><summary>Sources and context</summary>
       <ul class="source-list">
         <li><a href="https://plato.stanford.edu/entries/chinese-change/">Stanford Encyclopedia of Philosophy: “Chinese Philosophy of Change (Yijing)”</a> — yin/yang line construction and the traditional Fuxi account.</li>
@@ -170,6 +238,42 @@
     </details>
     <p><a href="combine.html">Return to the Alchemist’s Bench</a>.</p>
   </main>
+  <script defer>
+  "use strict";
+  (() => {
+    const $=id=>document.getElementById(id), fields=["bridge","hypothesis","observable","alternative","falsifier","next-step","safety-boundary"];
+    const a=$("source-a"),b=$("source-b"),type=$("bridge-type");let catalog=[];
+    function recordById(id){return catalog.find(item=>item.id===id)}
+    function appendOption(select,item){const option=document.createElement("option");option.value=item.id;option.textContent=item.title+" · "+item.status;select.append(option)}
+    function chosen(){return [recordById(a.value),recordById(b.value)]}
+    function recordCard(item){const box=$(item===chosen()[0]?"source-a-card":"source-b-card");box.replaceChildren();if(!item)return;
+      const p=document.createElement("p");p.textContent="ID: "+item.id+" · "+item.status+" · Evidence: "+(item.evidence_types||[]).join(", ");box.append(p);
+      const notice=document.createElement("p");notice.textContent=item.evidence_notice||"";box.append(notice);
+      const summary=document.createElement("p");summary.textContent=item.summary||item.evidence||"No summary is available.";box.append(summary);
+      if(item.canonical_url){const link=document.createElement("a");link.href=item.canonical_url;link.textContent="Open public record";box.append(link)}
+      if(item.publication_notice&&item.publication_notice!=="Standard public record; no technical-release approval implied."){const hold=document.createElement("p");hold.textContent="Publication notice: "+item.publication_notice;hold.className="small-note";box.append(hold)}
+    }
+    function chosenDistinct(){return a.value&&b.value&&a.value!==b.value&&chosen().every(Boolean)}
+    function valid(){return chosenDistinct()&&type.value&&fields.every(id=>$(id).value.trim())}
+    function selectedText(item){return "## "+item.title+" ("+item.id+")\n"+"- Catalog status: "+item.status+"\n- Evidence type: "+(item.evidence_types||[]).join(", ")+"\n- Summary: "+(item.summary||"Not supplied")+"\n- Evidence note: "+(item.evidence||"No expanded evidence note; source review pending.")+"\n- Public record: "+(item.canonical_url||"Not supplied")}
+    function patternText(){return "Bagua pattern: "+$("pair-summary").textContent+"; bottom-up code "+$("line-code").textContent+"."}
+    function card(){const [one,two]=chosen();return "# Well Pattern Forge · Candidate synthesis card\n\n**Status:** Draft candidate; unreviewed and unvalidated.\n**Bagua pattern:** "+patternText()+"\n**Relationship type:** "+type.value+"\n\n"+selectedText(one)+"\n\n"+selectedText(two)+"\n\n## Author-proposed bridge\n"+$("bridge").value.trim()+"\n\n## Candidate hypothesis\n"+$("hypothesis").value.trim()+"\n\n## Observable or measurement\n"+$("observable").value.trim()+"\n\n## Strongest alternative\n"+$("alternative").value.trim()+"\n\n## Contrary result / failure condition\n"+$("falsifier").value.trim()+"\n\n## Smallest safe next step\n"+$("next-step").value.trim()+"\n\n## Safety, release, and scope boundary\n"+$("safety-boundary").value.trim()+($("court-notes").value.trim()?"\n\n## Court responses / dissent (user-entered)\n"+$("court-notes").value.trim():"")+"\n\n## Evidence boundary\nChoosing two catalog records and selecting a Bagua pattern creates no evidence of compatibility, shared mechanism, efficacy, or safety. Catalog summaries describe public records, not independent validation. This candidate requires source-aware human review. No operational testing, publication, or release approval is implied.\n"}
+    function courtPacket(){return "# AI-assisted critical review request · Mimir’s Well\n\nReview this as a candidate, not an established result. Work independently. Do not infer compatibility from the pairing or from the Bagua pattern. Keep source-record statements separate from the author’s new hypothesis.\n\nFor each record: identify the evidence class, missing source support, scope, and any hold or release constraint shown. For the proposed bridge: identify the weakest inference, strongest alternative, and at least one concrete observation that would falsify the hypothesis. Suggest only the smallest safe next review step; do not propose operational work where authorization, safety review, or evidence is missing. State uncertainty, dissent, and what you could not verify. Cite the supplied public record URLs. Do not manufacture agreement or call this independent peer review.\n\nReturn: (1) strongest valid point, (2) unsupported leap, (3) most useful contrary test, (4) safety/release concern, (5) unresolved question, (6) verdict: revise / park / eligible for further human review.\n\n---\n\n"+card()}
+    async function copy(text,status){try{await navigator.clipboard.writeText(text);$("forge-status").textContent=status}catch{const out=$("forge-output");out.value=text;out.hidden=false;$("forge-output-label").hidden=false;out.focus();out.select();$("forge-status").textContent="Automatic copy unavailable. The text is selected below for manual copying."}}
+    function refresh(){const ready=valid();$("copy-synthesis").disabled=!ready;$("download-synthesis").disabled=!ready;$("copy-court-packet").disabled=!ready;$("forge-status").textContent=ready?"Candidate fields are complete. Exports preserve evidence notes, alternatives, limits, and the unreviewed status.":"Choose two distinct records and complete the required candidate fields to prepare an export."}
+    function updateCards(){recordCard(recordById(a.value));recordCard(recordById(b.value));refresh()}
+    fetch("catalog.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Catalog request failed");return r.json()}).then(data=>{
+      if(!Array.isArray(data))throw new Error("Catalog format was not recognized");catalog=data;
+      const available=catalog.filter(item=>item.publication_hold==="none").sort((x,y)=>x.title.localeCompare(y.title));
+      for(const select of [a,b]){select.replaceChildren();const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose a Well record";select.append(placeholder);available.forEach(item=>appendOption(select,item));select.disabled=false}
+      type.disabled=false;$("catalog-status").textContent=available.length+" records available from catalog.json; records with a publication hold are excluded.";updateCards();
+    }).catch(()=>{$("catalog-status").textContent="The Well catalog could not be loaded. Reload the page or open the catalog directly; no candidate export is available until records can be checked."});
+    [a,b].forEach(select=>select.addEventListener("change",updateCards));type.addEventListener("change",refresh);[...fields,"court-notes"].forEach(id=>$(id).addEventListener("input",refresh));
+    $("copy-synthesis").addEventListener("click",()=>copy(card(),"Candidate card copied with its evidence boundary."));
+    $("copy-court-packet").addEventListener("click",()=>copy(courtPacket(),"Court review packet copied. Paste it manually into each Court tab."));
+    $("download-synthesis").addEventListener("click",()=>{const blob=new Blob([card()],{type:"text/markdown;charset=utf-8"}),link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="well-pattern-candidate.md";link.click();URL.revokeObjectURL(link.href);$("forge-status").textContent="Candidate card downloaded; the file includes its evidence boundary."});
+  })();
+  </script>
   <footer class="wrap">Mimir’s Well · We do no harm</footer>
 </body>
 </html>
