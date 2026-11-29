@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Falsifiability Preflight | Mimir’s Well</title>
+<meta name="description" content="Review a proposed test brief for missing sections and human-check the details needed for independent review.">
+<style>
+:root{color-scheme:dark;--bg:#081119;--panel:#101c26;--line:#394b50;--ink:#edf4ef;--muted:#bac8c3;--gold:#e2c88f;--mint:#b5f5cf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+.wrap{width:min(64rem,calc(100% - 2rem));margin-inline:auto}
+.site-header{border-bottom:1px solid var(--line);padding:1rem 0}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:1rem;top:1rem;background:var(--bg);padding:.75rem;z-index:2}
+nav{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center}nav a,.panel a{color:var(--mint)}.brand{font-weight:700;text-decoration:none}
+main{padding:1.4rem 0 4rem}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;margin:.6rem 0}h2{font-size:1.65rem;margin:.2rem 0 .75rem}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.lede{font-size:1.1rem;max-width:54rem}.boundary,.panel,.scan-row{border:1px solid var(--line);border-radius:.7rem;background:var(--panel)}
+.boundary{padding:1rem 1.2rem;border-left:4px solid var(--gold);margin:1.2rem 0 1.5rem}
+.panel{padding:1.2rem;margin:1.2rem 0}.panel p,.muted{color:var(--muted)}
+label{display:block;font-weight:650;margin:.75rem 0 .35rem}
+textarea{width:100%;min-height:12rem;background:#0b151d;color:var(--ink);border:1px solid #758b88;border-radius:.4rem;padding:.8rem;font:14px/1.55 ui-monospace,monospace;resize:vertical}
+textarea:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button{font:inherit;cursor:pointer;border:1px solid var(--mint);border-radius:999px;padding:.7rem 1rem;margin:.25rem .35rem .25rem 0;background:#153226;color:var(--ink);min-height:44px}
+button.secondary{background:#13212b;border-color:#718780}button:disabled{opacity:.5;cursor:not-allowed}
+.scan-list{display:grid;gap:.55rem;margin:1rem 0}.scan-row{padding:.65rem .8rem;display:grid;grid-template-columns:minmax(9rem,1fr) minmax(9rem,auto);gap:.6rem;align-items:center}
+.scan-status{font-size:.9rem;color:var(--gold)}.scan-status.present{color:var(--mint)}
+.check-list{padding:0;list-style:none}.check-list li{padding:.7rem 0;border-bottom:1px solid #28383e}.check-list label{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:0}.check-list input{margin-top:.35rem;flex:none}
+fieldset{border:1px solid var(--line);border-radius:.5rem;padding:.8rem 1rem;margin:1rem 0}legend{font-family:Georgia,serif;font-size:1.15rem;color:var(--gold);padding:0 .4rem}
+[hidden]{display:none!important}#status{color:var(--gold);min-height:1.5em}#receipt{min-height:15rem}footer{padding:1rem 0 2rem;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:40rem){.wrap{width:min(100% - 1.2rem,64rem)}.scan-row{grid-template-columns:1fr;gap:.1rem}.panel{padding:1rem}}
+</style>
+</head>
+<body>
+<a class="wrap skip-link" href="#main">Skip to preflight</a>
+<header class="site-header"><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="index.html">✳ Mimir’s Well</a><a href="combine.html">Alchemist’s Bench</a><a href="test-queue.html">Crucible Work Queue</a><a href="sitemap.html">Site map</a>
+</nav></header>
+<main class="wrap" id="main">
+<header><p class="eyebrow">Research workflow · Human review aid</p><h1>Falsifiability <em>Preflight.</em></h1>
+<p class="lede">Paste a test brief from the Alchemist’s Bench or another source. The page identifies recognized sections, then gives you a structured checklist for reviewing whether the plan is specific enough for another person to examine.</p></header>
+<p class="boundary"><strong>This is a completeness aid, not a scientific verdict.</strong> It does not validate a mechanism, approve a test, certify safety, or establish that an experiment ran. The brief and review notes stay in this page’s browser tab; nothing is uploaded or autosaved. Clear the page when finished.</p>
+<noscript><p>JavaScript is required for the local preflight. You can still read the <a href="test-queue.html">proposed test plans</a> and the <a href="test-worksheet.html" download>offline worksheet</a>.</p></noscript>
+<section class="panel" aria-labelledby="paste-title">
+<h2 id="paste-title">1 · Paste a proposed brief</h2>
+<p>Use the exported Markdown from the Alchemist’s Bench, or paste a draft in another format. The section scan recognizes common Alchemist’s Bench headings; the human checklist works with any format.</p>
+<label for="brief">Test brief</label><textarea id="brief" spellcheck="false" placeholder="Paste the complete proposed test brief here."></textarea>
+<div><button type="button" id="clear" class="secondary">Clear this page</button></div>
+</section>
+<section class="panel" id="review" aria-labelledby="scan-title" hidden>
+<h2 id="scan-title">2 · Section scan</h2>
+<p class="muted">This scan checks only whether recognizable headings contain text. It cannot tell whether the text is accurate, adequate, safe, or falsifiable.</p>
+<div class="scan-list" id="scan-list" aria-live="polite"></div>
+<fieldset><legend>Human review checklist</legend>
+<p class="muted">Check each item only after confirming it in the pasted plan. An unchecked item means “needs review or more detail.”</p>
+<ul class="check-list">
+<li><label><input type="checkbox" data-check="sources"> <span>Every source and relevant version, revision, dataset, or implementation can be traced.</span></label></li>
+<li><label><input type="checkbox" data-check="evidence"> <span>The plan distinguishes established evidence from proposals, assumptions, and unknowns.</span></label></li>
+<li><label><input type="checkbox" data-check="claim"> <span>The claim and proposed change are concrete enough to test, with the scope kept bounded.</span></label></li>
+<li><label><input type="checkbox" data-check="baseline"> <span>The baseline and controls make the comparison interpretable, with relevant conditions held constant.</span></label></li>
+<li><label><input type="checkbox" data-check="threshold"> <span>The metric, units, threshold, uncertainty method, and inconclusive range are stated before outcomes.</span></label></li>
+<li><label><input type="checkbox" data-check="predictions"> <span>Both a supporting observation and a result that counts against the claim are stated in advance.</span></label></li>
+<li><label><input type="checkbox" data-check="measurement"> <span>Measurement steps, repeats, analysis, and required inputs are described well enough to reproduce.</span></label></li>
+<li><label><input type="checkbox" data-check="stop"> <span>Scope, safety boundary, stop conditions, and conditions that make a run inconclusive are explicit.</span></label></li>
+<li><label><input type="checkbox" data-check="freeze"> <span>The plan will be frozen and externally preserved before anyone inspects outcomes; timestamps from this page are not certified.</span></label></li>
+</ul>
+<label for="notes">Reviewer notes or open questions</label><textarea id="notes" style="min-height:7rem" placeholder="Record gaps, assumptions to clarify, or questions for the author."></textarea>
+</fieldset>
+<section aria-labelledby="receipt-title">
+<h2 id="receipt-title">3 · Export the review receipt</h2>
+<p id="status" role="status" aria-live="polite">Paste a brief to begin. A completed checklist means “ready for a human reviewer,” not “approved” or “validated.”</p>
+<button type="button" id="copy" disabled>Copy review receipt</button><button type="button" id="download" class="secondary" disabled>Download Markdown</button>
+<label for="receipt">Receipt preview</label><textarea id="receipt" readonly></textarea>
+</section>
+</section>
+</main>
+<footer><div class="wrap">Mimir’s Well · We do no harm · A reviewer’s checklist is not independent peer review.</div></footer>
+<script>
+"use strict";
+(() => {
+  const brief = document.getElementById("brief");
+  const notes = document.getElementById("notes");
+  const review = document.getElementById("review");
+  const scanList = document.getElementById("scan-list");
+  const status = document.getElementById("status");
+  const receipt = document.getElementById("receipt");
+  const copyButton = document.getElementById("copy");
+  const downloadButton = document.getElementById("download");
+  const checks = [...document.querySelectorAll("[data-check]")];
+  const scanFields = [
+    ["Sources", ["source design", "parent designs", "borrow from", "build on"]],
+    ["Claim or mechanism", ["borrowed mechanism", "claim to test", "what are you borrowing?"]],
+    ["Proposed change", ["proposed change", "physical setup and measurement", "where would it fit?"]],
+    ["Baseline and controls", ["baseline and controls", "what’s the baseline?", "what's the baseline?"]],
+    ["Decision rule", ["decision threshold and inconclusive range", "decision", "criterion"]],
+    ["Supporting prediction", ["pre-test prediction: observation supporting the hypothesis", "supporting observation"]],
+    ["Contrary prediction", ["pre-test prediction: observation counting against the hypothesis", "contrary observation", "observation counting against"]],
+    ["Measurement method", ["measurement, uncertainty and decision method", "measurement, uncertainty and decision method"]],
+    ["Reproduction materials", ["reproduction materials and open requirements", "materials and open requirements", "what would someone need to run it?"]]
+  ];
+  let scanResults = [];
+  function parseSections(text) {
+    const sections = [];
+    let current = null;
+    for (const line of text.split(/\r?\n/)) {
+      const m = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/);
+      if (m) {
+        if (current) sections.push(current);
+        current = { heading: m[1].trim().toLowerCase(), body: "" };
+      } else if (current) current.body += line + "\n";
+    }
+    if (current) sections.push(current);
+    return sections;
+  }
+  function scan(text) {
+    const sections = parseSections(text);
+    return scanFields.map(([label, aliases]) => {
+      const hits = sections.filter(section => aliases.includes(section.heading));
+      const body = hits.map(section => section.body.trim()).filter(Boolean).join("\n");
+      const useful = body && !/^(?:to be specified\.?|tbd|n\/a|not applicable)\s*$/i.test(body);
+      return { label, state: !hits.length ? "Missing heading" : useful ? "Text present" : "Placeholder or empty", present: Boolean(useful) };
+    });
+  }
+  function renderScan() {
+    scanList.replaceChildren();
+    scanResults.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "scan-row";
+      const label = document.createElement("strong"); label.textContent = item.label;
+      const state = document.createElement("span"); state.className = "scan-status" + (item.present ? " present" : "");
+      state.textContent = item.state;
+      row.append(label, state); scanList.append(row);
+    });
+  }
+  function report() {
+    if (!brief.value.trim()) {
+      review.hidden = true; copyButton.disabled = downloadButton.disabled = true;
+      status.textContent = "Paste a brief to begin."; receipt.value = ""; return;
+    }
+    review.hidden = false;
+    scanResults = scan(brief.value); renderScan();
+    const allChecks = checks.every(check => check.checked);
+    const allSections = scanResults.every(item => item.present);
+    const complete = allChecks && allSections;
+    status.textContent = complete
+      ? "Checklist complete for independent human review. This is not an approval or validation."
+      : "Needs more detail or reviewer attention. This tool cannot judge whether the entered text is adequate.";
+    const titleLine = brief.value.split(/\r?\n/).find(line => /^#\s+/.test(line.trim()));
+    const title = titleLine ? titleLine.trim().replace(/^#+\s*/, "") : "Untitled test brief";
+    const scanLines = scanResults.map(item => "- " + item.label + ": " + item.state).join("\n");
+    const reviewLines = checks.map(check => "- [" + (check.checked ? "x" : " ") + "] " + check.parentElement.innerText.trim()).join("\n");
+    const date = new Date().toISOString() + " (browser clock; not independently certified)";
+    receipt.value = "# Falsifiability Preflight · Review receipt\n\n" +
+      "**Brief:** " + title + "\n\n**Review status:** " +
+      (complete ? "Checklist complete for independent human review" : "Needs more detail or reviewer attention") +
+      "\n\n**Created:** " + date + "\n\n## Section scan\n" + scanLines +
+      "\n\n## Human checklist\n" + reviewLines +
+      "\n\n## Reviewer notes\n" + (notes.value.trim() || "None entered.") +
+      "\n\n## Boundary\nThis is a user-reported completeness review. It does not establish scientific correctness, validate a mechanism, approve safety, certify a result, or prove that a test was performed. The content was not uploaded by this page. The browser timestamp is not certified.";
+    copyButton.disabled = downloadButton.disabled = false;
+  }
+  document.addEventListener("input", report);
+  document.getElementById("clear").addEventListener("click", () => {
+    brief.value = ""; notes.value = "";
+    checks.forEach(check => check.checked = false);
+    report(); brief.focus();
+  });
+  copyButton.addEventListener("click", async () => {
+    if (!receipt.value) return;
+    try { await navigator.clipboard.writeText(receipt.value); status.textContent = status.textContent.split("\n")[0] + " · Receipt copied."; }
+    catch { receipt.focus(); receipt.select(); status.textContent = "Clipboard unavailable; the receipt is selected for manual copying."; }
+  });
+  downloadButton.addEventListener("click", () => {
+    if (!receipt.value) return;
+    const url = URL.createObjectURL(new Blob([receipt.value], {type:"text/markdown;charset=utf-8"}));
+    const link = document.createElement("a"); link.href = url; link.download = "falsifiability-preflight-receipt.md"; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  report();
+})();
+</script>
+</body>
+</html>
