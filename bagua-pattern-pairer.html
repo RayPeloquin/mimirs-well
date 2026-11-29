@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bagua Pattern Pairer · Mimir’s Well</title>
+  <meta name="description" content="Combine two of the eight Bagua trigrams into a six-line pattern. The tool computes the arrangement; you supply the interpretation.">
+  <link rel="stylesheet" href="combine.css?v=20261129-bagua">
+  <style>
+    :root{color-scheme:dark}body{background:#080f17;color:#edf4ef}.pattern-main{max-width:68rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+    .pattern-hero{border-bottom:1px solid #34444b;padding:1.5rem 0 2rem}.eyebrow,.small-note{color:#d9bc83}
+    h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:.2rem 0 1rem}h2{font-size:1.7rem}
+    p,li{line-height:1.65}.claim-boundary{border-left:4px solid #d9bc83;padding:.75rem 1rem;background:#101b23}
+    .context-grid,.pair-controls,.reflection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+    .panel{border:1px solid #34444b;border-radius:.8rem;padding:1rem;background:#0d1720}label{display:block;font-weight:650;margin-bottom:.45rem}
+    select,textarea,button{font:inherit}select,textarea{width:100%;box-sizing:border-box;background:#101b23;color:#edf4ef;border:1px solid #83959b;border-radius:.45rem;padding:.7rem}
+    textarea{min-height:7rem;resize:vertical}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2ce83;outline-offset:3px}
+    .pair-controls{margin:1rem 0}.pattern-output{margin:1.5rem 0}.pattern-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .line-list{list-style:none;padding:0;margin:1rem 0;max-width:38rem}.line-list li{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #27343b;padding:.5rem 0}
+    .line-mark{display:flex;gap:.3rem;width:4rem;justify-content:center;flex:none}.line-mark i{display:block;height:.45rem;background:#b5f5cf;flex:1}.line-mark.broken i{flex:0 0 42%}
+    .line-code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+    .actions button{border:1px solid #b5f5cf;border-radius:999px;padding:.65rem 1rem;background:#153226;color:#edf4ef}.actions button:disabled{opacity:.55;cursor:not-allowed}
+    .pair-summary{font-size:1.15rem}.association-table{border-collapse:collapse;width:100%}.association-table th,.association-table td{border-bottom:1px solid #34444b;text-align:left;padding:.55rem;vertical-align:top}
+    .association-table th{color:#d9bc83}.table-wrap{overflow-x:auto}.source-list a{color:#b5f5cf}.skip-link{position:absolute;left:-9999px}
+    .skip-link:focus{left:1rem;top:1rem;background:#080f17;padding:.75rem;z-index:2}@media(max-width:38rem){.pattern-main{padding:1.25rem 1rem 3rem}.line-list li{font-size:.94rem}}
+  </style>
+  <script defer>
+  "use strict";
+  (() => {
+    const trigrams={
+      qian:{name:"Qian",han:"乾",image:"Heaven",bits:"111"},kun:{name:"Kun",han:"坤",image:"Earth",bits:"000"},
+      zhen:{name:"Zhen",han:"震",image:"Thunder",bits:"100"},xun:{name:"Xun",han:"巽",image:"Wind",bits:"011"},
+      kan:{name:"Kan",han:"坎",image:"Water",bits:"010"},li:{name:"Li",han:"離",image:"Fire",bits:"101"},
+      gen:{name:"Gen",han:"艮",image:"Mountain",bits:"001"},dui:{name:"Dui",han:"兌",image:"Lake",bits:"110"}
+    };
+    const $=id=>document.getElementById(id),upper=$("upper-trigram"),lower=$("lower-trigram");
+    const lines=$("six-lines"),summary=$("pair-summary"),code=$("line-code"),required=["interpretation","next-question","challenge","limits"];
+    function makeMark(bit){
+      const mark=document.createElement("span");mark.className="line-mark "+(bit==="1"?"solid":"broken");mark.setAttribute("aria-hidden","true");
+      mark.append(document.createElement("i"));if(bit==="0")mark.append(document.createElement("i"));return mark;
+    }
+    function update(){
+      const top=trigrams[upper.value],bottom=trigrams[lower.value];if(!top||!bottom)return;
+      const bottomUp=bottom.bits+top.bits,topDown=top.bits.split("").reverse().join("")+bottom.bits.split("").reverse().join("");
+      summary.textContent=top.name+" ("+top.han+", "+top.image+") above "+bottom.name+" ("+bottom.han+", "+bottom.image+")";
+      code.textContent=bottomUp+" (Line 1 at bottom)";lines.replaceChildren();
+      Array.from(topDown).forEach((bit,index)=>{
+        const lineNumber=6-index,li=document.createElement("li"),label=document.createElement("span");
+        label.textContent="Line "+lineNumber+" · "+(lineNumber>3?"Upper trigram":"Lower trigram")+" · "+(bit==="1"?"Yang, solid":"Yin, broken");
+        li.append(label,makeMark(bit));lines.append(li);
+      });
+      refreshExport();
+    }
+    function valid(){return required.every(id=>$(id).value.trim().length>0)}
+    function markdown(){
+      const top=trigrams[upper.value],bottom=trigrams[lower.value];
+      const fields=required.map(id=>"### "+$(id).labels[0].textContent.trim()+"\n"+$(id).value.trim()).join("\n\n");
+      return "# Bagua Pattern Pairer · Candidate record\n\n"+
+        "**Status:** Candidate, unreviewed. **Computed pattern:** "+bottom.bits+top.bits+" (bottom-to-top; Line 1 is the bottom line).\n\n"+
+        "**Upper trigram:** "+top.name+" "+top.han+" — "+top.image+" ("+top.bits+", bottom-to-top)\n\n"+
+        "**Lower trigram:** "+bottom.name+" "+bottom.han+" — "+bottom.image+" ("+bottom.bits+", bottom-to-top)\n\n"+
+        "**Six lines, top-to-bottom:** "+Array.from(top.bits.split("").reverse().concat(bottom.bits.split("").reverse())).map((bit,i)=>"Line "+(6-i)+": "+(bit==="1"?"yang / solid":"yin / broken")).join("; ")+
+        "\n\n"+fields+
+        "\n\n## Boundary\nThis tool stacks two traditional three-line patterns. The line arrangement is computed; the interpretation above is user-authored. This is not a prediction, oracle, or complete Yijing reading, and it does not establish a factual or scientific claim. Do not treat the pattern as advice. Avoid adding private details to exported text.\n\n"+
+        "Source context: Stanford Encyclopedia of Philosophy, “Chinese Philosophy of Change (Yijing)” — https://plato.stanford.edu/entries/chinese-change/\n";
+    }
+    function refreshExport(){
+      $("copy-record").disabled=!valid();$("download-record").disabled=!valid();
+      $("export-status").textContent=valid()?"All reflection fields are complete. Export remains a user-authored candidate, not a conclusion.":"Complete all four fields before exporting the candidate.";
+    }
+    async function copyRecord(){
+      const text=markdown();
+      try{await navigator.clipboard.writeText(text);$("export-status").textContent="Candidate copied. The exported text includes its limits."}
+      catch{const fallback=$("copy-fallback");fallback.value=text;fallback.hidden=false;$("copy-fallback-label").hidden=false;fallback.focus();fallback.select();$("export-status").textContent="Automatic copy was unavailable. The candidate is selected below for manual copying."}
+    }
+    function downloadRecord(){
+      const blob=new Blob([markdown()],{type:"text/markdown;charset=utf-8"}),link=document.createElement("a");
+      link.href=URL.createObjectURL(blob);link.download="bagua-pattern-candidate.md";link.click();URL.revokeObjectURL(link.href);
+      $("export-status").textContent="Candidate downloaded. The file includes its limits.";
+    }
+    function populate(select){
+      for(const [id,item] of Object.entries(trigrams)){const option=document.createElement("option");option.value=id;option.textContent=item.name+" · "+item.han+" · "+item.image;select.append(option)}
+    }
+    populate(upper);populate(lower);upper.value="qian";lower.value="kun";
+    [upper,lower].forEach(select=>select.addEventListener("change",update));
+    required.forEach(id=>$(id).addEventListener("input",refreshExport));
+    $("swap-pair").addEventListener("click",()=>{const old=upper.value;upper.value=lower.value;lower.value=old;update()});
+    $("copy-record").addEventListener("click",copyRecord);$("download-record").addEventListener("click",downloadRecord);update();
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the pattern tool</a>
+  <header class="site-header"><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="index.html">✳ <span>Mimir’s Well</span></a>
+    <a href="combine.html">Alchemist’s Bench</a><a href="equation-bench.html">Equation Bench</a>
+  </nav></header>
+  <main class="pattern-main" id="main">
+    <header class="pattern-hero">
+      <p class="eyebrow">Alchemist’s Bench · Pattern composition</p><h1>Bagua Pattern Pairer</h1>
+      <p>Choose an upper and lower trigram. The tool stacks their three lines into one six-line pattern.</p>
+      <p class="claim-boundary"><strong>Mechanics are exact; meaning is yours.</strong> The page computes the line arrangement only. It does not assign a traditional hexagram name, interpret the pattern, predict an outcome, or offer advice.</p>
+    </header>
+
+    <section aria-labelledby="context-title" class="context-grid">
+      <article class="panel"><h2 id="context-title">What is 八卦?</h2>
+        <p><strong>Bāguà</strong> means “eight trigrams.” In the Yijing (I Ching) tradition, each trigram is a three-line pattern built from solid and broken lines associated with yang and yin. Two trigrams can be stacked in either order, giving 8 × 8 = <strong>64 arrangements</strong>.</p>
+        <p>This tool borrows that combinatorial structure for reflection. It is not a complete Yijing reading: it does not use changing lines, assign a King Wen hexagram number, or follow a divination procedure.</p>
+        <p class="small-note">The modern slang sense of 八卦 can be “gossip.” Its resemblance to Merv’s “Bagagwa” sound does not establish a shared origin.</p>
+      </article>
+      <article class="panel"><h2>Eight source patterns</h2>
+        <p>Line codes below are read from the bottom upward: <code>1</code> is solid yang; <code>0</code> is broken yin.</p>
+        <div class="table-wrap"><table class="association-table">
+          <thead><tr><th>Trigram</th><th>Image</th><th>Bottom-up code</th></tr></thead>
+          <tbody>
+            <tr><td>Qian 乾 ☰</td><td>Heaven</td><td>111</td></tr><tr><td>Kun 坤 ☷</td><td>Earth</td><td>000</td></tr>
+            <tr><td>Zhen 震 ☳</td><td>Thunder</td><td>100</td></tr><tr><td>Xun 巽 ☴</td><td>Wind</td><td>011</td></tr>
+            <tr><td>Kan 坎 ☵</td><td>Water</td><td>010</td></tr><tr><td>Li 離 ☲</td><td>Fire</td><td>101</td></tr>
+            <tr><td>Gen 艮 ☶</td><td>Mountain</td><td>001</td></tr><tr><td>Dui 兌 ☱</td><td>Lake</td><td>110</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="pair-title">
+      <h2 id="pair-title">Compose a pattern</h2><p>Choose the upper and lower trigrams. The same trigram may appear in both positions.</p>
+      <div class="pair-controls">
+        <div><label for="upper-trigram">Upper trigram · lines 4–6</label><select id="upper-trigram"></select></div>
+        <div><label for="lower-trigram">Lower trigram · lines 1–3</label><select id="lower-trigram"></select></div>
+      </div>
+      <button class="button secondary" id="swap-pair" type="button">Swap upper and lower</button>
+      <div class="pattern-output" aria-live="polite">
+        <div class="pattern-heading"><h3>Computed six-line pattern</h3><span class="small-note">Line 1 is at the bottom</span></div>
+        <p id="pair-summary" class="pair-summary"></p><ol id="six-lines" class="line-list" aria-label="Six lines, top to bottom"></ol>
+        <p class="line-code">Bottom-up code: <code id="line-code"></code></p>
+      </div>
+      <noscript><p>JavaScript is needed to change the selected pair. To compute it by hand, write the lower trigram’s three bottom-up bits first, then the upper trigram’s three bits. The resulting six-bit code is read from line 1 at the bottom.</p></noscript>
+    </section>
+
+    <section class="panel" aria-labelledby="reflection-title">
+      <h2 id="reflection-title">Write a candidate interpretation</h2>
+      <p>The tool adds no meaning of its own. These fields keep the pairing connected to a question that could be examined and challenged.</p>
+      <div class="reflection-grid">
+        <label for="interpretation">Your interpretation
+          <textarea id="interpretation" maxlength="2000" placeholder="What connection or possibility do you see in this pattern?"></textarea>
+        </label>
+        <label for="next-question">Testable next question
+          <textarea id="next-question" maxlength="1200" placeholder="What observation or check could distinguish this idea from its alternatives?"></textarea>
+        </label>
+        <label for="challenge">What would challenge the idea?
+          <textarea id="challenge" maxlength="1200" placeholder="Name an observation that would count against your interpretation."></textarea>
+        </label>
+        <label for="limits">Limits and assumptions
+          <textarea id="limits" maxlength="1600" placeholder="What does this pairing leave unknown or fail to establish?"></textarea>
+        </label>
+      </div>
+      <p class="small-note">No account or server storage is used. Text stays in this page until it is closed or reloaded. Exports are plain text; avoid details you would not want to share.</p>
+      <div class="actions"><button type="button" id="copy-record" disabled>Copy candidate</button><button type="button" id="download-record" disabled>Download Markdown</button></div>
+      <p id="export-status" role="status">Complete all four fields before exporting the candidate.</p>
+      <label for="copy-fallback" id="copy-fallback-label" hidden>Copy the selected Markdown manually
+        <textarea id="copy-fallback" rows="12" readonly hidden></textarea>
+      </label>
+    </section>
+
+    <details class="panel"><summary>Sources and context</summary>
+      <ul class="source-list">
+        <li><a href="https://plato.stanford.edu/entries/chinese-change/">Stanford Encyclopedia of Philosophy: “Chinese Philosophy of Change (Yijing)”</a> — yin/yang line construction and the traditional Fuxi account.</li>
+        <li><a href="https://video.afe.easia.columbia.edu/wp-content/uploads/2024/01/Fengshui-The-Ways-of-Wind-and-Water-Presentation-PDF.pdf">Columbia University, “Fengshui: The Ways of Wind and Water”</a> — a reference for the common natural images associated with the trigrams. Historical arrangements and correspondences vary by tradition.</li>
+      </ul>
+      <p>This is a small combinatorial demonstrator inspired by one structure in the Yijing tradition. It is not an authoritative or complete account of Chinese philosophy or practice.</p>
+    </details>
+    <p><a href="combine.html">Return to the Alchemist’s Bench</a>.</p>
+  </main>
+  <footer class="wrap">Mimir’s Well · We do no harm</footer>
+</body>
+</html>
