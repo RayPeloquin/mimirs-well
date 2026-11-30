@@ -296,7 +296,6 @@ output('research-cycle.html',readingPage('The research cycle',"<p>Start anywhere
 // list editorial: research-family keyword matches also include nonmedical entries.
 const medicalRecords = new Set([
   'aeris-bridge-lung-support',
-  'aether-cup-ophthalmic-concept',
   'aether-hub-multimodal-procedural-guidance',
   'artificial-heart-wireless-power-and-dual-reserves',
   'aux-heart',

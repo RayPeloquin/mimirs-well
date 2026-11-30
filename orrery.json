@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "bc7d65c0f20a9cf200c4c41df9a86522b35c3199c9a65988e2c6d1e0e19838db",
+  "catalog_sha256": "88f2fb180e875547c52d58b00c5ebf58410b3ef8200ca91fe75b2b7dfc081489",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -11,7 +11,7 @@
     "editorial-comparison": "Editorial comparison"
   },
   "counts": {
-    "records": 364,
+    "records": 361,
     "connected": 21,
     "edges": 15
   },
@@ -121,14 +121,6 @@
       "relationships": 0
     },
     {
-      "id": "aether-cup-ophthalmic-concept",
-      "title": "Aether Cup — Ophthalmic concept",
-      "record_status": "pending_review",
-      "publication_hold": "none",
-      "record": "records/aether-cup-ophthalmic-concept.html",
-      "relationships": 0
-    },
-    {
       "id": "aether-hub-multimodal-procedural-guidance",
       "title": "AETHER HUB — Multimodal procedural guidance",
       "record_status": "pending_review",
@@ -158,14 +150,6 @@
       "record_status": "pending_review",
       "publication_hold": "none",
       "record": "records/aetherfilament-memory.html",
-      "relationships": 0
-    },
-    {
-      "id": "aetheris-octad-skycity",
-      "title": "Aetheris Octad — Skycity",
-      "record_status": "pending_review",
-      "publication_hold": "none",
-      "record": "records/aetheris-octad-skycity.html",
       "relationships": 0
     },
     {
@@ -1062,14 +1046,6 @@
       "record_status": "pending_review",
       "publication_hold": "none",
       "record": "records/gravitationally-coupled-clock.html",
-      "relationships": 0
-    },
-    {
-      "id": "gravity-thief-launch-concept",
-      "title": "Gravity Thief — Launch concept",
-      "record_status": "pending_review",
-      "publication_hold": "none",
-      "record": "records/gravity-thief-launch-concept.html",
       "relationships": 0
     },
     {

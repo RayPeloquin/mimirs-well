@@ -319,29 +319,6 @@
     "content_sha256": "3df01feebee2df3bf9b7b45d93a6426c6a36c59381656472b44028fc29faf061"
   },
   {
-    "id": "aether-cup-ophthalmic-concept",
-    "title": "Aether Cup — Ophthalmic concept",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
-    "url": "index.html#design/aether-cup-ophthalmic-concept",
-    "record_status": "pending_review",
-    "evidence_types": [
-      "pending"
-    ],
-    "publication_hold": "none",
-    "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
-    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/aether-cup-ophthalmic-concept.html",
-    "source_urls": [],
-    "ledger_url": null,
-    "ledger_updated": null,
-    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
-    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "9c70ab02f8829c371ffc462557ff362360b933e4c40f9f79381a512e1d92a9df"
-  },
-  {
     "id": "aether-hub-multimodal-procedural-guidance",
     "title": "AETHER HUB — Multimodal procedural guidance",
     "status": "Source review pending",
@@ -436,29 +413,6 @@
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
     "content_sha256": "15b5fbb01b100d64c6f7c5e1810b4099b879bcd84302a6720280a7fd4eed4b92"
-  },
-  {
-    "id": "aetheris-octad-skycity",
-    "title": "Aetheris Octad — Skycity",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
-    "url": "index.html#design/aetheris-octad-skycity",
-    "record_status": "pending_review",
-    "evidence_types": [
-      "pending"
-    ],
-    "publication_hold": "none",
-    "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
-    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/aetheris-octad-skycity.html",
-    "source_urls": [],
-    "ledger_url": null,
-    "ledger_updated": null,
-    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
-    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "c1561201d218bfb2bcff9eaf6b2221b90fcb8312ad44f7f3dddac2822dee67bd"
   },
   {
     "id": "ag-das-guardian",
@@ -3178,29 +3132,6 @@
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
     "content_sha256": "53377507ef2f2f8d88bc8457e8fe73908d329416575b85e1c136a15021d955c9"
-  },
-  {
-    "id": "gravity-thief-launch-concept",
-    "title": "Gravity Thief — Launch concept",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
-    "url": "index.html#design/gravity-thief-launch-concept",
-    "record_status": "pending_review",
-    "evidence_types": [
-      "pending"
-    ],
-    "publication_hold": "none",
-    "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
-    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/gravity-thief-launch-concept.html",
-    "source_urls": [],
-    "ledger_url": null,
-    "ledger_updated": null,
-    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
-    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "df948ac7dc69cec4cb237c4bac0c28c4af923da248f92475eb789804db7ed180"
   },
   {
     "id": "green-craft-exterior-concept",
