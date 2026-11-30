@@ -58,12 +58,12 @@ const specs=[
  ['chi','Plane angle χ',0,Math.PI/2,.91],['delta','Plane phase δ',-Math.PI,Math.PI,.45]
 ],root=document.getElementById('controls');
 const $=x=>document.getElementById(x),add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],conj=a=>[a[0],-a[1]],sc=(a,k)=>[a[0]*k,a[1]*k],ex=t=>[Math.cos(t),Math.sin(t)];
-const dot=(a,b)=>a.reduce((s,z,i)=>add(s,mul(conj(z),b[i])),[0,0]),norm=v=>Math.sqrt(v.reduce((s,z)=>s+z[0]*z[0]+z[1]*z[1],0)),unit=v=>v.map(z=>sc(z,1/(norm(v)||1))),sub=(a,b)=>a.map((z,i)=>add(z,sc(b[i],-1)));
+const csub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dot=(a,b)=>a.reduce((s,z,i)=>add(s,mul(conj(z),b[i])),[0,0]),norm=v=>Math.sqrt(v.reduce((s,z)=>s+z[0]*z[0]+z[1]*z[1],0)),unit=v=>v.map(z=>sc(z,1/(norm(v)||1))),sub=(a,b)=>a.map((z,i)=>add(z,sc(b[i],-1)));
 specs.forEach(([id,label,min,max,val])=>{const box=document.createElement('div');box.className='control';box.innerHTML='<label for="'+id+'">'+label+' <output id="'+id+'o"></output></label><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step=".001" value="'+val+'">';root.append(box);$(id).addEventListener('input',render)});
 function cross(a,b){return [
- sub(mul(a[1],b[2]),mul(a[2],b[1])),
- sub(mul(a[2],b[0]),mul(a[0],b[2])),
- sub(mul(a[0],b[1]),mul(a[1],b[0]))
+ csub(mul(a[1],b[2]),mul(a[2],b[1])),
+ csub(mul(a[2],b[0]),mul(a[0],b[2])),
+ csub(mul(a[0],b[1]),mul(a[1],b[0]))
 ]}
 function flag(p){
  const [t,f,a,b,c,d]=p;
