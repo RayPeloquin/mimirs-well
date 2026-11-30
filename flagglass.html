@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07151b">
+<title>Flagglass · Mimir’s Well</title>
+<style>
+:root{color-scheme:dark;--ink:#edf4ef;--muted:#bdccc6;--gold:#e8c879;--aqua:#78e5d6;--panel:#10262b;--line:#375354}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17414a,#091a20 48rem,#071116);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+header,main,footer{width:min(1120px,calc(100% - 2rem));margin:auto}header{padding:1.3rem 0 .5rem}nav{font-size:.95rem;color:var(--muted)}nav a{margin-right:.5rem}
+a{color:#b5f5cf}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2.5rem,7vw,4.4rem);color:#f5e6b5;margin:.8rem 0 .3rem}h2{font-size:1.6rem;margin:.15rem 0 .5rem}h3{font-size:1.1rem;margin:.2rem 0 .4rem}
+.lede{max-width:68ch;color:#d7e2dc;font-size:1.08rem}.eyebrow{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700}
+main{padding-bottom:3rem}.card{background:linear-gradient(145deg,#122c30f2,#0a1b20f5);border:1px solid var(--line);border-radius:1rem;padding:1.25rem;margin:1rem 0;box-shadow:0 18px 44px #0003}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;align-items:start}.small{font-size:.9rem;color:var(--muted)}svg{display:block;width:100%;height:auto}#hex{max-width:500px;margin:auto}
+.hex-label{fill:#d6e5dc;font:12px system-ui}.hex-vertex{fill:var(--gold)}.hex-edge{stroke:#71908b;stroke-width:2;fill:#0a2026}.hex-ray{stroke:#67817c;stroke-width:1;opacity:.32}.hex-trail{fill:none;stroke:var(--aqua);stroke-width:3;stroke-linecap:round;opacity:.8}.marker{fill:#ffeb9a;stroke:#fff8d8;stroke-width:2}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.control{background:#0b1c21;border:1px solid #294448;border-radius:.7rem;padding:.65rem .75rem}
+.control label{display:flex;justify-content:space-between;gap:.4rem;font-size:.91rem;font-weight:650}.control output{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--aqua);margin:.45rem 0 .1rem}button{background:#173c3e;color:var(--ink);border:1px solid #5d8580;border-radius:.6rem;padding:.65rem .9rem;font:inherit;cursor:pointer}button:hover{background:#205354}
+.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.8rem 0}.path{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem}.readout{padding:.8rem;background:#09191e;border:1px solid #294448;border-radius:.65rem;overflow-wrap:anywhere}
+.math{font:1.08rem Georgia,serif;color:#f3e4b1;overflow-wrap:anywhere}.callout{border-left:3px solid var(--gold);padding:.6rem .9rem;background:#152b2d}
+.fingerprints{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.matrixbox{border:1px solid #294448;background:#09191e;border-radius:.7rem;padding:.65rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.matrix{width:100%;aspect-ratio:1;display:block}.caption{text-align:center;font-size:.78rem;color:var(--muted)}
+dl{display:grid;grid-template-columns:12rem 1fr;gap:.4rem 1rem}dt{font-weight:700;color:#e8d39b}dd{margin:0;color:#d6e1db}footer{padding:0 0 2rem;color:var(--muted)}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.fingerprints{grid-template-columns:1fr}}@media(max-width:450px){header,main,footer{width:calc(100% - 1rem)}.card{padding:.9rem}.controls{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.5rem}.path{grid-template-columns:1fr}}
+</style></head>
+<body><header><nav aria-label="Breadcrumb"><a href="index.html">Mimir’s Well</a> · <a href="workbench.html">Asteris’ Workbench</a></nav>
+<div class="eyebrow">Geometry explorer · Alchemist’s Bench</div><h1>Flagglass</h1>
+<p class="lede">A hands-on window into the six-real-dimensional flag manifold SU(3)/T² and its hexagonal moment-map shadow. Move through valid flags, watch their projection, then sweep through different flags that share exactly the same hexagon point.</p></header>
+<main>
+<section class="card"><div class="layout"><div><div class="eyebrow">The shadow</div><h2>One six-dimensional space, two displayed coordinates</h2>
+<p class="small">A state is a nested pair: a complex line inside a complex plane in ℂ³. We represent it by an orthonormal frame U and project it to the diagonal of UΛU†, with Λ = diag(1, 0, −1). Since the trace is zero, only two coordinates are independent.</p>
+<p class="math">μᵢ = Σⱼ |Uᵢⱼ|² λⱼ; &nbsp; x = μ₁, &nbsp; y = (μ₁ + 2μ₂)/√3</p>
+<svg id="hex" viewBox="0 0 400 330" role="img" aria-labelledby="ht hd"><title id="ht">Hexagonal moment-map projection</title><desc id="hd">The current valid flag state and a teaching path inside its hexagonal projection.</desc><polygon id="poly" class="hex-edge"></polygon><g id="rays"></g><polyline id="trail" class="hex-trail"></polyline><g id="verts"></g><circle id="mark" class="marker" r="7"></circle></svg>
+<p class="small" id="mu" aria-live="polite"></p></div>
+<div><div class="eyebrow">Move through valid flags</div><h2>Six chart coordinates</h2>
+<p class="small">These bounded controls build a valid nested line-and-plane flag at every setting. They are coordinates for the flag, not six independent hexagon axes. This single chart becomes redundant at its boundaries.</p>
+<div id="controls" class="controls"></div><div class="row"><button id="play" type="button" aria-pressed="false">Play sample path</button><button id="reset" type="button">Reset</button></div>
+<div class="path"><label for="t">Path position</label><input id="t" type="range" min="0" max="1" step=".001" value=".18"><output id="tout">18%</output></div>
+<div class="readout" id="state" aria-live="polite"></div><p class="small">The path is generated inside the chart. It is a teaching example, not experimental data.</p></div></div></section>
+<section class="card"><div class="eyebrow">Same shadow, different state</div><h2>Sweep the hidden fiber</h2>
+<p>A diagonal unitary transformation changes the flag while preserving its diagonal moment-map point. These two projector fingerprints change while the two hexagon markers remain on top of one another: a concrete example of information lost in projection.</p>
+<div class="controls"><div class="control"><label for="rho">Fiber phase ρ <output id="rv"></output></label><input id="rho" type="range" min="-3.14159" max="3.14159" step=".01" value="1.1"></div><div class="control"><label for="sig">Fiber phase σ <output id="sv"></output></label><input id="sig" type="range" min="-3.14159" max="3.14159" step=".01" value="-.7"></div></div>
+<div class="fingerprints" style="margin-top:1rem">
+<div class="matrixbox"><h3>Line projector P₁ = v₁v₁†</h3><div class="pair"><div><canvas id="la" class="matrix" width="180" height="180" role="img" aria-label="Line projector for state A"></canvas><div class="caption">State A</div></div><div><canvas id="lb" class="matrix" width="180" height="180" role="img" aria-label="Line projector for state B"></canvas><div class="caption">State B</div></div></div></div>
+<div class="matrixbox"><h3>Plane projector P₂ = v₁v₁† + v₂v₂†</h3><div class="pair"><div><canvas id="pa" class="matrix" width="180" height="180" role="img" aria-label="Plane projector for state A"></canvas><div class="caption">State A</div></div><div><canvas id="pb" class="matrix" width="180" height="180" role="img" aria-label="Plane projector for state B"></canvas><div class="caption">State B</div></div></div></div></div>
+<p class="small">Matrix hue shows complex phase; brightness shows magnitude. Projectors ignore arbitrary phase choices for their basis vectors, so they fingerprint the line and plane themselves.</p></section>
+<section class="card"><div class="eyebrow">Read the result carefully</div><h2>What this tool does—and does not—show</h2>
+<dl><dt>Mathematical geometry</dt><dd>Demonstrates a valid coordinate construction for flags and their hexagonal moment-map image.</dd>
+<dt>Visual resemblance</dt><dd>Not assessed. This prototype contains no bee-dance data or fitted curve.</dd>
+<dt>Prediction</dt><dd>No predictive advantage has been established or tested against a baseline.</dd>
+<dt>Biological or quantum mechanism</dt><dd>Not tested. A geometric correspondence alone would not show that bees or quantum systems use this geometry.</dd></dl>
+<p class="callout"><strong>Interpretation guardrail:</strong> a 2-D projection of a six-dimensional object loses information. A hexagonal pattern or visual resemblance cannot by itself establish a biological mechanism, a quantum mechanism, or a useful prediction.</p>
+<p class="small">Any later comparison with bee-waggle measurements should be a separate, preregistered analysis: define coordinates and conventions first, freeze the data and baseline, disclose parameter searches, and compare with suitable null models.</p></section>
+<p><a href="workbench.html">← Return to Asteris’ Workbench</a></p></main><footer><p>Mimir’s Well · Where ideas find their next form. · We do no harm.</p></footer>
+<script>
+(function(){
+'use strict';
+const specs=[
+ ['theta','Line angle θ',0,Math.PI/2,.72],['phi','Line angle φ',0,Math.PI/2,.83],
+ ['alpha','Line phase α',-Math.PI,Math.PI,.8],['beta','Line phase β',-Math.PI,Math.PI,-1.1],
+ ['chi','Plane angle χ',0,Math.PI/2,.91],['delta','Plane phase δ',-Math.PI,Math.PI,.45]
+],root=document.getElementById('controls');
+const $=x=>document.getElementById(x),add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],conj=a=>[a[0],-a[1]],sc=(a,k)=>[a[0]*k,a[1]*k],ex=t=>[Math.cos(t),Math.sin(t)];
+const dot=(a,b)=>a.reduce((s,z,i)=>add(s,mul(conj(z),b[i])),[0,0]),norm=v=>Math.sqrt(v.reduce((s,z)=>s+z[0]*z[0]+z[1]*z[1],0)),unit=v=>v.map(z=>sc(z,1/(norm(v)||1))),sub=(a,b)=>a.map((z,i)=>add(z,sc(b[i],-1)));
+specs.forEach(([id,label,min,max,val])=>{const box=document.createElement('div');box.className='control';box.innerHTML='<label for="'+id+'">'+label+' <output id="'+id+'o"></output></label><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step=".001" value="'+val+'">';root.append(box);$(id).addEventListener('input',render)});
+function comp(a,b){let best=null,bn=-1;for(let k=0;k<3;k++){const e=[0,1,2].map(i=>i===k?[1,0]:[0,0]),z=sub(sub(e,a.map(w=>mul(w,dot(a,e)))),b.map(w=>mul(w,dot(b,e)))),n=norm(z);if(n>bn){best=z;bn=n}}return unit(best)}
+function flag(p){const [t,f,a,b,c,d]=p,v1=unit([[Math.cos(t)*Math.cos(f),0],mul(ex(a),[Math.sin(t)*Math.cos(f),0]),mul(ex(b),[Math.sin(f),0])]);let q=null,bn=-1;
+ for(let k=0;k<3;k++){const e=[0,1,2].map(i=>i===k?[1,0]:[0,0]),z=sub(e,v1.map(w=>mul(w,dot(v1,e)))),n=norm(z);if(n>bn){q=unit(z);bn=n}}
+ const r=comp(v1,q),v2=unit(q.map((z,i)=>add(sc(z,Math.cos(c)),mul(mul(ex(d),r[i]),[Math.sin(c),0])))),v3=comp(v1,v2);return [v1,v2,v3]}
+function get(){return specs.map(s=>Number($(s[0]).value))}
+function path(t){const w=2*Math.PI*t;return [.72+.36*Math.sin(w),.78+.31*Math.sin(2*w+.6),1.3*Math.sin(w),1.4*Math.cos(w-.4),.86+.4*Math.sin(2*w-1),1.5*Math.cos(w+.7)]}
+function write(p){specs.forEach((s,i)=>$(s[0]).value=p[i])}
+function moment(U){const m=[0,0,0],lam=[1,0,-1];for(let i=0;i<3;i++)for(let j=0;j<3;j++)m[i]+=(U[j][i][0]**2+U[j][i][1]**2)*lam[j];return {m,x:m[0],y:(m[0]+2*m[1])/Math.sqrt(3)}}
+const xy=(x,y)=>[200+112*x,164-95*y],svg=document.querySelector('#hex');
+const vs=[[1,0,-1],[1,-1,0],[0,1,-1],[-1,1,0],[-1,0,1],[0,-1,1]].map(m=>({m,x:m[0],y:(m[0]+2*m[1])/Math.sqrt(3)}));
+$('poly').setAttribute('points',vs.map(v=>xy(v.x,v.y).join(',')).join(' '));
+vs.forEach(v=>{const p=xy(v.x,v.y),mk=document.createElementNS('http://www.w3.org/2000/svg','circle');mk.setAttribute('cx',p[0]);mk.setAttribute('cy',p[1]);mk.setAttribute('r',4);mk.setAttribute('class','hex-vertex');$('verts').append(mk);const tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x',p[0]+(v.x>=0?8:-30));tx.setAttribute('y',p[1]+(v.y>=0?-7:15));tx.setAttribute('class','hex-label');tx.textContent=v.m.join(',');$('verts').append(tx);const ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('x1',200);ln.setAttribute('y1',164);ln.setAttribute('x2',p[0]);ln.setAttribute('y2',p[1]);ln.setAttribute('class','hex-ray');$('rays').append(ln)});
+function transformed(U,r,s){return U.map(col=>col.map((z,i)=>mul(ex([r,s,-r-s][i]),z)))}
+function proj(a,b){return Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>add(mul(a[i],conj(a[j])),mul(b[i],conj(b[j])))))}
+const zero=[[0,0],[0,0],[0,0]];
+function paint(id,M){const c=$(id),ctx=c.getContext('2d'),w=c.width/3;ctx.clearRect(0,0,c.width,c.height);for(let i=0;i<3;i++)for(let j=0;j<3;j++){const z=M[i][j],mag=Math.hypot(...z),h=(Math.atan2(z[1],z[0])/(2*Math.PI)+1)*360;ctx.fillStyle='hsl('+h+' 65% '+(18+42*mag)+'%)';ctx.fillRect(j*w+1,i*w+1,w-2,w-2);ctx.strokeStyle='#78918b';ctx.strokeRect(j*w+1,i*w+1,w-2,w-2);ctx.fillStyle='#f2f2db';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(mag.toFixed(2),j*w+w/2,i*w+w/2)}}
+function render(){const U=flag(get()),r=Number($('rho').value),s=Number($('sig').value),V=transformed(U,r,s),m=moment(U),p=xy(m.x,m.y);$('mark').setAttribute('cx',p[0]);$('mark').setAttribute('cy',p[1]);$('mu').textContent='μ = ('+m.m.map(x=>x.toFixed(3)).join(', ')+') · point ('+m.x.toFixed(3)+', '+m.y.toFixed(3)+')';$('state').innerHTML='<strong>Valid flag</strong><br>line v₁ = ['+U[0].map(z=>z[0].toFixed(2)+(z[1]<0?' − ':' + ')+Math.abs(z[1]).toFixed(2)+'i').join(', ')+']<br><span class="small">Plane span(v₁, v₂); orthonormal frame completed in ℂ³.</span>';
+ $('rv').textContent=r.toFixed(2);$('sv').textContent=s.toFixed(2);paint('la',proj(U[0],zero[0]));paint('lb',proj(V[0],zero[0]));paint('pa',proj(U[0],U[1]));paint('pb',proj(V[0],V[1]));$('hd').textContent='Current valid flag projection at '+m.x.toFixed(3)+', '+m.y.toFixed(3)+'. The fiber-swept state shares this point.'}
+for(let i=0;i<=180;i++){const m=moment(flag(path(i/180))),p=xy(m.x,m.y),pt=document.createElementNS('http://www.w3.org/2000/svg','circle');$('trail').setAttribute('points',Array.from({length:181},(_,k)=>{const z=moment(flag(path(k/180)));return xy(z.x,z.y).join(',')}).join(' '));break}
+$('rho').addEventListener('input',render);$('sig').addEventListener('input',render);
+$('t').addEventListener('input',e=>{const t=Number(e.target.value);write(path(t));$('tout').textContent=Math.round(t*100)+'%';render()});
+let timer=null;
+$('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Play sample path';$('play').setAttribute('aria-pressed','false');return}$('play').textContent='Pause path';$('play').setAttribute('aria-pressed','true');timer=setInterval(()=>{let t=(Number($('t').value)+.004)%1;$('t').value=t;write(path(t));$('tout').textContent=Math.round(t*100)+'%';render()},100)});
+$('reset').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null}$('play').textContent='Play sample path';$('play').setAttribute('aria-pressed','false');specs.forEach(s=>$(s[0]).value=s[4]);$('rho').value=1.1;$('sig').value=-.7;$('t').value=.18;$('tout').textContent='18%';render()});
+specs.forEach((s,i)=>$(s[0]+'o').textContent=Number($(s[0]).value).toFixed(2));$('t').value=.18;$('tout').textContent='18%';render();
+})();
+</script></body></html>
