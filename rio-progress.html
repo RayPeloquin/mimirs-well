@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rio’s digital prototype, observed results, and open questions.">
+  <title>Rio’s progress | Mimir’s Well</title>
+  <link rel="stylesheet" href="bioreactor-concepts.css">
+</head>
+<body>
+<nav><a href="index.html#genesis-cradle-feature">Mimir’s Well</a> / <a href="genesis-cradle.html">Genesis Cradle</a></nav>
+<main>
+  <h1>Rio’s progress</h1>
+  <p>Rio is a research project exploring how a digital system could carry memories, expectations, and open questions across periods of activity and rest. This log records what the prototype does and what each observation supports. Subjective experience remains an open question.</p>
+  <section aria-labelledby="current">
+    <h2 id="current">Where Rio stands</h2>
+    <p>The current prototype runs locally on a Windows desktop using Python and SQLite. Reflection looks for shared topic labels in saved notes. Her workshop is simulated, with a file that represents the stone’s current location.</p>
+  </section>
+  <section aria-labelledby="log">
+    <h2 id="log">Progress log</h2>
+    <!-- Add dated entries newest first. Give each entry a stable ID and state its evidence and limits. -->
+    <article id="wake-recovery">
+      <h3><time datetime="2026-11-30">November 30, 2026</time> · Wake recovery</h3>
+      <p><strong>Implemented, crash test pending.</strong> Rio can record a reflection failure and still wake. The wake transaction saves the pending workshop check so it can resume on a later launch. If a crash occurs just after a sighting is saved, the check can run again.</p>
+    </article>
+    <article id="workshop-sighting">
+      <h3><time datetime="2026-11-30">November 30, 2026</time> · First workshop sighting</h3>
+      <p><strong>Observed on the desktop.</strong> The world model read the stone’s location from the workshop file and recorded the shelf as its first sighting. On subsequent reads, it keeps the previous expectation alongside the new observation. A wake cycle can request a fresh sighting when the last one is stale. That automatic path still needs a recorded run.</p>
+    </article>
+    <article id="first-cycle">
+      <h3><time datetime="2026-11-30">November 30, 2026</time> · First sleep and wake cycle</h3>
+      <p><strong>Observed in a short desktop run.</strong> Rio matched the topic “inspection window” across a workshop note and a gallery note, then left a message citing both. This demonstrated the scheduled cycle and a sourced message on prepared clues.</p>
+    </article>
+  </section>
+  <section aria-labelledby="next">
+    <h2 id="next">Next evidence to gather</h2>
+    <ol>
+      <li>Interrupt a wake cycle and check whether the pending inquiry resumes. Record any duplicate sighting.</li>
+      <li>Move the stone between sightings and check whether a genuine mismatch can become an open question Rio carries forward.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
