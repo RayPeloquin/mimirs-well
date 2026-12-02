@@ -5,6 +5,7 @@ const form=$("orrery-controls"),focus=$("orrery-focus"),search=$("orrery-search"
 const options=Array.from(focus.options).map(o=>({id:o.value,title:o.textContent,status:o.dataset.status,recordStatus:o.dataset.recordStatus}));
 const byId=new Map(options.map(o=>[o.id,o]));
 const cards=Array.from(document.querySelectorAll(".orrery-edge"));
+const mapped = new Set(cards.flatMap(card => [card.dataset.a, card.dataset.b]));
 const ns="http://www.w3.org/2000/svg";
 function make(tag,attrs,text){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el;}
 function add(parent,tag,attrs,text){const el=make(tag,attrs,text);parent.append(el);return el;}
@@ -14,7 +15,7 @@ function select(id){search.value="";rebuild();focus.value=id;render();}
 function rebuild(){
 const old=focus.value, q=search.value.trim().toLowerCase();
 focus.replaceChildren();
-for(const o of options.filter(o=>!o.id||o.id===old||(o.title+" "+o.id).toLowerCase().includes(q))){const el=new Option(o.title,o.id);focus.add(el);}
+for(const o of options.filter(o=>!o.id||o.id===old||(q ? (o.title+" "+o.id).toLowerCase().includes(q) : mapped.has(o.id)))){const el=new Option(o.title,o.id);focus.add(el);}
 focus.value=old;
 }
 function render(){
@@ -39,5 +40,6 @@ form.hidden=status.hidden=false;
 const q=new URLSearchParams(location.search);if(byId.has(q.get("focus")))focus.value=q.get("focus");if(Array.from(type.options).some(o=>o.value===q.get("type")))type.value=q.get("type");
 search.addEventListener("input",rebuild);focus.addEventListener("change",render);type.addEventListener("change",render);
 form.addEventListener("submit",e=>e.preventDefault());form.addEventListener("reset",e=>{e.preventDefault();search.value="";focus.value="";type.value="";rebuild();render();});
+rebuild();
 render();
 })();

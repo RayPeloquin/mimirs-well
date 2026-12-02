@@ -376,6 +376,8 @@
   },
   {
     "number": 38,
+    "artworkOnly": true,
+    "homepage": false,
     "title": "Unidentified Transparent Fiber Composite Concept",
     "category": "Materials",
     "evidence": "Design review",
@@ -396,6 +398,7 @@
   },
   {
     "number": 40,
+    "homepage": false,
     "title": "Olympus Floor Model — Engineering project and portfolio control",
     "category": "Software & governance",
     "evidence": "Design review",

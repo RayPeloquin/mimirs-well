@@ -42,7 +42,7 @@
   // The homepage always shows up to six recently updated records.
   const preview = document.getElementById('ledger-preview');
   if (preview) {
-    const cards = byRecent.slice(0, pageSize).map(item => createCard(item, true));
+    const cards = byRecent.filter(item => item.homepage !== false).slice(0, pageSize).map(item => createCard(item, true));
     preview.replaceChildren(...cards);
   }
 

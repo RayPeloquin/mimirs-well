@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "88f2fb180e875547c52d58b00c5ebf58410b3ef8200ca91fe75b2b7dfc081489",
+  "catalog_sha256": "102944a9975eb54366846dc8c45aa6fbf9342a3052002b05d91ca340db5fc175",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -11,7 +11,7 @@
     "editorial-comparison": "Editorial comparison"
   },
   "counts": {
-    "records": 361,
+    "records": 360,
     "connected": 21,
     "edges": 15
   },
@@ -2742,14 +2742,6 @@
       "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/tumor-hunter.html",
-      "relationships": 0
-    },
-    {
-      "id": "unidentified-transparent-fiber-composite-concept",
-      "title": "Unidentified Transparent Fiber Composite Concept",
-      "record_status": "expanded",
-      "publication_hold": "none",
-      "record": "records/unidentified-transparent-fiber-composite-concept.html",
       "relationships": 0
     },
     {
