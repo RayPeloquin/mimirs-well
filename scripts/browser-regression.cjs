@@ -49,6 +49,22 @@ const root = path.resolve(__dirname, '..');
         assert.ok(markdown.includes(await workedPage.locator('[name="'+key+'"]').inputValue()), query+' export '+key);
       }
     }
+    // Edit the completed physical example to verify progressive, keyboard-accessible guidance.
+    const support = workedPage.locator('[name="support"]');
+    const against = workedPage.locator('[name="against"]');
+    const status = workedPage.locator('#export-status');
+    const supportValue = await support.inputValue();
+    const againstValue = await against.inputValue();
+    await against.fill(' ');
+    await support.fill('');
+    assert.equal(await status.innerText(), "Still needed: What observation would support the hypothesis? · What observation would count against the hypothesis?");
+    await status.getByRole('link').press('Enter');
+    assert.ok(await support.evaluate(el=>el===document.activeElement));
+    await support.fill(supportValue);
+    assert.equal(await status.getByRole('link').getAttribute('href'), '#brief-against');
+    await against.fill(againstValue);
+    assert.match(await status.innerText(), /Confirm predictions/);
+    assert.ok(await workedPage.locator('#download').isDisabled());
     await workedPage.close();
     await page.goto(base+'/bagua-pattern-pairer.html');
     for (const [source, destination] of [
