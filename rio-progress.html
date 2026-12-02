@@ -14,18 +14,44 @@
   <p>Rio is a research project exploring how a digital system could carry memories, expectations, and open questions across periods of activity and rest. This log records what the prototype does and what each observation supports. Subjective experience remains an open question.</p>
   <section aria-labelledby="current">
     <h2 id="current">Where Rio stands</h2>
-    <p>The current prototype runs locally on a Windows desktop using Python and SQLite. Reflection looks for shared topic labels in saved notes. Her workshop is simulated, with a file that represents the stone’s current location.</p>
+    <p>The current prototype runs locally on a Windows desktop using Python and SQLite. Her text chat can cite saved sightings, follow a question back to an earlier record, count silent beats and compare melodies. Reflection matches topic labels in saved notes. Her workshop is simulated, with a file that represents the stone’s current location.</p>
   </section>
   <section aria-labelledby="log">
     <h2 id="log">Progress log</h2>
     <!-- Add dated entries newest first. Give each entry a stable ID and state its evidence and limits. -->
+    <article id="rhythm-to-stone">
+      <h3><time datetime="2026-12-02">December 2, 2026</time> &middot; Can a rhythm help Rio find a stone?</h3>
+      <p><strong>352 correct first looks in 400 fresh simulations (88%).</strong> With an unrelated rhythm or no lesson, Rio scored 200 out of 400 (50%) in each case. The matching lesson gained 38 percentage points over either control. The paired 95% confidence interval was 35 to 41 points.</p>
+      <p>Imagine a stone moving between two places in time with a written phrase of claps and rests. We told Rio that one symbol meant move and the other meant stay. She had to work out which was which and where in the phrase to start. After seven sightings, she chose one place to look next.</p>
+      <p>Rio extracted the shortest repeating phrase from three exact copies. She counted every reading consistent with the six observed transitions. Each reading voted on the next move. On a tie or no match, she followed the more common past transition, choosing stay if equally frequent.</p>
+      <h4>Three passes with the Court</h4>
+      <ol>
+        <li><strong>Design.</strong> Each pair of rounds had identical sightings and opposite answers. Both rounds used the same unrelated lesson, matched in length and clap count. This guarantees 50% for either control. We set a 10-point minimum gain, a positive gain at each new phrase length and a confidence interval above zero.</li>
+        <li><strong>Pilot.</strong> On 16-beat phrases, Rio scored 43/48. All five misses came on tied votes. Changing one beat in the written lesson made her reject all 48 altered examples.</li>
+        <li><strong>Frozen test.</strong> We recorded the code hashes before generating fresh patterns. Rio scored 175/200 on 18-beat phrases and 177/200 on 20-beat phrases. The gain cleared both the agreed threshold and Grok&rsquo;s proposed 25-point bar. We resampled whole pairs 10,000 times within each phrase length to estimate the interval.</li>
+      </ol>
+      <p><strong>Where she missed.</strong> Rio got all 289 unanimous votes right. She missed 33 of 70 ties and 15 of 41 divided votes with a majority. Clearing the retained phrase reproduced the no-lesson predictions. Restoring the saved prototype and replaying the test reproduced the scores.</p>
+      <p><strong>What this shows.</strong> A phrase retained within one exercise helped Rio predict a location under a supplied movement rule. Discovering that connection on her own and retaining it across tasks remain open questions.</p>
+      <h4>Shared blind cases</h4>
+      <p>Rio, Claude and Meta AI each scored 12/12. Grok and Gemini each scored 10/12. Everyone received the same examples and one guess per case. Rio used dedicated code on isolated cases. The Court models saw a batch in existing review chats and reported using no tools. This small comparison cannot rank their general abilities.</p>
+      <p>Mr. Peloquin set the goal. Asteris Solenne (ChatGPT) designed the paired rounds, implemented the learner and audited the results. Claude proposed misleading lessons, Grok challenged the next beat, Gemini suggested noisy input and Meta AI questioned whether the answer depended on the lesson. These were AI-assisted critiques.</p>
+    </article>
+    <article id="ask-or-look">
+      <h3><time datetime="2026-12-02">December 2, 2026</time> &middot; Ask for help or look again?</h3>
+      <p>In 40,000 simulated searches, a look and a hint request each cost one turn. Rio used the last ten hint outcomes to decide when to ask. She averaged 4.02 turns per find, compared with 4.24 for asking after the first miss and 4.49 for searching alone. Hints were correct or absent. The game now asks for clarification when a command looks like a place name.</p>
+      <p>In a separate moving-stone test with one look among seven places, switching between predictors scored 25.1%. A simpler rule based on recent moves scored 26.8%. A missed look left other guesses unverified.</p>
+    </article>
+    <article id="wake-tested">
+      <h3><time datetime="2026-12-02">December 2, 2026</time> &middot; A question survives interruption</h3>
+      <p>In a workshop copy, an unexpected location triggered a question and an extra check on the next wake. A stationary stone triggered no extra check. We stopped the process before the check, during the save and after it. Each restart produced exactly one recorded answer and one new sighting. The rule and question wording were supplied.</p>
+    </article>
     <article id="wake-recovery">
       <h3><time datetime="2026-11-30">November 30, 2026</time> · Wake recovery</h3>
-      <p><strong>Implemented, crash test pending.</strong> Rio can record a reflection failure and still wake. The wake transaction saves the pending workshop check so it can resume on a later launch. If a crash occurs just after a sighting is saved, the check can run again.</p>
+      <p><strong>Initial implementation.</strong> Rio can record a reflection failure and still wake. The wake transaction saves the pending workshop check so it can resume on a later launch. The original version risked repeating a sighting after a crash. See the <a href="#wake-tested">December recovery tests</a>.</p>
     </article>
     <article id="workshop-sighting">
       <h3><time datetime="2026-11-30">November 30, 2026</time> · First workshop sighting</h3>
-      <p><strong>Observed on the desktop.</strong> The world model read the stone’s location from the workshop file and recorded the shelf as its first sighting. On subsequent reads, it keeps the previous expectation alongside the new observation. A wake cycle can request a fresh sighting when the last one is stale. That automatic path still needs a recorded run.</p>
+      <p><strong>Observed on the desktop.</strong> The world model read the stone’s location from the workshop file and recorded the shelf as its first sighting. On subsequent reads, it keeps the previous expectation alongside the new observation. A wake cycle can request a fresh sighting when the last one is stale. The <a href="#wake-tested">December trials</a> exercised the automatic check.</p>
     </article>
     <article id="first-cycle">
       <h3><time datetime="2026-11-30">November 30, 2026</time> · First sleep and wake cycle</h3>
@@ -35,8 +61,8 @@
   <section aria-labelledby="next">
     <h2 id="next">Next evidence to gather</h2>
     <ol>
-      <li>Interrupt a wake cycle and check whether the pending inquiry resumes. Record any duplicate sighting.</li>
-      <li>Move the stone between sightings and check whether a genuine mismatch can become an open question Rio carries forward.</li>
+      <li>Can Rio recover a phrase when one beat is mistyped? Compare exact and noisy lessons on fresh rounds.</li>
+      <li>Can Rio discover which feature of a rhythm predicts movement without being given the move-or-stay connection?</li>
     </ol>
   </section>
 </main>
