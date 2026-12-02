@@ -352,9 +352,18 @@ output('records/unidentified-transparent-fiber-composite-concept.html', "<!docty
 for(const file of readdirSync(recordDirectory)) {
   assert.ok(expectedPages.has(file), 'Unexpected or withdrawn public record page: '+file+'; remove after review');
 }
+const sourceLabels = require('./source-labels.json');
+function sourceLinks(entry) {
+  return entry.source_urls.map(url => {
+    const label = sourceLabels[url];
+    assert.ok(label?.trim(), 'Add a descriptive source label for ' + url);
+    return '<li><a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a></li>';
+  }).join('');
+}
+
 for(const entry of entries) {
   const field = (label,value) => '<section><h2>'+label+'</h2><p class="record-text">'+escapeHtml(value ?? 'Not established or not supplied.')+'</p></section>';
-  const links = entry.source_urls.map((url,i)=>'<li><a href="'+escapeHtml(url)+'">Published source '+(i+1)+'</a></li>').join('');
+  const links = sourceLinks(entry);
   const evidence = entry.evidence_types.map(type=>evidenceTypes.get(type)).join(' / ');
   const medicalNotice = medicalRecords.has(entry.id) ?
     '<p class="catalog-safety"><strong>Medical research only.</strong> Do not use this record for patient care or medical decisions. This page documents research and provides no clinical authorization.</p>' : '';
@@ -380,7 +389,7 @@ const rows = entries.map(entry => {
     '<p class="catalog-families">' + familyIds.map(id => escapeHtml(familyNames.get(id))).join(' · ') + '</p>' +
     '<p>' + escapeHtml(entry.summary) + '</p><p class="catalog-families">' + escapeHtml(entry.evidence_notice) + '</p>' + (publicationStatus ? '<p>' + escapeHtml(entry.publication_notice) + '</p>' : '') + '<p class="catalog-families">Record ID: ' + entry.id + ' &middot; ' + escapeHtml(entry.status) + '</p>' +
     (details ? '<details open><summary>Evidence and contributor notes</summary>' + details + '</details>' : '') +
-    (entry.source_urls.length ? '<details open><summary>Published sources</summary><ul>' + entry.source_urls.map((url,i) => '<li><a href="' + escapeHtml(url) + '">Source ' + (i+1) + ' for ' + escapeHtml(entry.title) + '</a></li>').join('') + '</ul></details>' : '') +
+    (entry.source_urls.length ? '<details open><summary>Published sources</summary><ul>' + sourceLinks(entry) + '</ul></details>' : '') +
     (entry.ledger_url ? '<p><a href="' + escapeHtml(entry.ledger_url.replace(base,'')) + '">Divergence Ledger: ' + escapeHtml(entry.title) + '</a></p>' : '') + artworkViews.catalogLink(entry.id) +
     '<a href="records/' + entry.id + '.html" aria-label="Permanent catalog record: ' + escapeHtml(entry.title) + '">Permanent record link</a> &middot; <a href="' + entry.url + '" aria-label="Open design record: ' + escapeHtml(entry.title) + '">Open design record' + (entry.url.includes('#design/') ? ' (interactive)' : '') + '</a></div></li>';
 });
