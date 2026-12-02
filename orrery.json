@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "102944a9975eb54366846dc8c45aa6fbf9342a3052002b05d91ca340db5fc175",
+  "catalog_sha256": "9875e8dca4d92aa58e0b1043d957a671465b4404280903f97ba8b65b9960587f",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
