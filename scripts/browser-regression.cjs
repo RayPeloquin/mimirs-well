@@ -21,6 +21,35 @@ const root = path.resolve(__dirname, '..');
     const page=await context.newPage(); const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const base='http://127.0.0.1:'+server.address().port;
+    // Use the published worked-brief links and check the visitor's declaration gate.
+    const workedPage = await browser.newPage({acceptDownloads:true});
+    for (const [source, query] of [
+      ['combine.html', 'example=1'], ['court-case-001.html', 'case=grok-001'],
+      ['court-case-002.html', 'case=grok-002'], ['court-case-003.html', 'case=grok-003'],
+      ['combine.html', 'physical=skeptic-1']
+    ]) {
+      await workedPage.goto(base+'/'+source);
+      const href = await workedPage.locator('a[href*="'+query+'"]').first().getAttribute('href');
+      await workedPage.goto(new URL(href, workedPage.url()).href);
+      await workedPage.waitForFunction(() => document.querySelector('[name="measurement"]').value.trim().length > 0);
+      for (const key of ['baseline','criterion','support','against','measurement']) {
+        assert.ok((await workedPage.locator('[name="'+key+'"]').inputValue()).trim(), source+' '+key);
+      }
+      const declaration = workedPage.locator('[name="pretestDeclaration"]');
+      assert.equal(await declaration.isChecked(), false);
+      assert.ok(await workedPage.locator('#download').isDisabled());
+      await declaration.check();
+      assert.ok(await workedPage.locator('#copy').isEnabled());
+      const [file] = await Promise.all([
+        workedPage.waitForEvent('download'),
+        workedPage.locator('#download').click()
+      ]);
+      const markdown = fs.readFileSync(await file.path(), 'utf8');
+      for (const key of ['support','against','measurement']) {
+        assert.ok(markdown.includes(await workedPage.locator('[name="'+key+'"]').inputValue()), query+' export '+key);
+      }
+    }
+    await workedPage.close();
     await page.goto(base+'/bagua-pattern-pairer.html');
     for (const [source, destination] of [
       ['interpretation','bridge'], ['next-question','next-step'],
