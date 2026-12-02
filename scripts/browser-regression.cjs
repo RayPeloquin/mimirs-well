@@ -21,6 +21,21 @@ const root = path.resolve(__dirname, '..');
     const page=await context.newPage(); const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const base='http://127.0.0.1:'+server.address().port;
+    await page.goto(base+'/bagua-pattern-pairer.html');
+    for (const [source, destination] of [
+      ['interpretation','bridge'], ['next-question','next-step'],
+      ['challenge','falsifier'], ['limits','safety-boundary']
+    ]) {
+      await page.locator('#'+source).fill('First reflection');
+      assert.equal(await page.locator('#'+destination).inputValue(),'First reflection');
+      await page.locator('#'+destination).fill('Manually refined');
+      await page.locator('#'+source).fill('Second reflection');
+      assert.equal(await page.locator('#'+destination).inputValue(),'Manually refined');
+    }
+    await page.goto(base+'/research-plates.html#hydrator-neo');
+    assert.ok(await page.locator('#hydrator-neo').isVisible());
+    await page.goto(base+'/research-plates.html#branching-tree-art');
+    assert.ok(await page.locator('#branching-tree-art').isVisible());
     await page.goto(base+'/equation-bench.html');
     const timing = page.locator('#timing');
     assert.equal(await timing.evaluate(el => el.open), false);
