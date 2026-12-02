@@ -20,14 +20,14 @@ const exportFn=block("function briefMarkdown() {","\ncopy.addEventListener(");
 const fields=["baseline","criterion","support","against","measurement"];
 function runAvailability(overrides={}) {
   const catalog=new Map(["skeptic-1","temporal-acoustics","ghostglass"].map(id=>[id,{id}]));
-  const elements=Object.fromEntries(fields.map(name=>[name,{value:"Defined "+name+" with units and a fixed threshold"}]));
+  const elements=Object.fromEntries(fields.map(name=>[name,{value:"Defined "+name+" with units and a fixed threshold", id:"brief-"+name, labels:[{firstChild:{textContent:name}}]}]));
   if(overrides.blank)elements[overrides.blank].value=" ";
   const checkbox={checked:overrides.checked ?? true};
   const ctx={
     roles:overrides.physical?["from"]:["from","to"],
     pair:{from:overrides.from??"skeptic-1",to:overrides.to??"temporal-acoustics",third:overrides.third},
     catalog,
-    document:{querySelector:()=>null},
+    document:{querySelector:()=>null,createElement:()=>({})},
     form:{elements},
     requiredPretestFields:fields,
     pretestDeclaration:checkbox,
@@ -35,7 +35,7 @@ function runAvailability(overrides={}) {
     physical:Boolean(overrides.physical),
     copy:{disabled:true},
     download:{disabled:true},
-    exportStatus:{textContent:""},
+    exportStatus:{textContent:"",replaceChildren(prefix,link,suffix){this.textContent=prefix+link.textContent+suffix;this.firstLink=link.href;}},
   };
   vm.runInNewContext(activeRolesFn+"\n"+availabilityFn+"\nupdateExportAvailability();",ctx);
   return ctx;
@@ -53,6 +53,13 @@ test("requires all pre-test observations, threshold, baseline and declaration",(
   for(const blank of fields)assert.equal(runAvailability({blank}).download.disabled,true,blank);
   assert.equal(runAvailability().download.disabled,false);
   assert.equal(runAvailability().copy.disabled,false);
+});
+test("a whitespace-only field is the only field named and linked",()=>{
+  for(const name of fields){
+    const {exportStatus}=runAvailability({blank:name});
+    assert.equal(exportStatus.textContent,"Still needed: "+name);
+    assert.equal(exportStatus.firstLink,"#brief-"+name);
+  }
 });
 test("held source and absent receiving design cannot export",()=>{
   assert.equal(runAvailability({held:"skeptic-1"}).copy.disabled,true);

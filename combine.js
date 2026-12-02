@@ -374,18 +374,29 @@ function render() {
 
 function updateExportAvailability() {
   const selected = activeRoles().every(role => pair[role] && catalog.has(pair[role]) && !isReleaseHeld(pair[role])) && new Set(activeRoles().map(role => pair[role])).size === activeRoles().length;
-  const specified = requiredPretestFields.every(name => form.elements[name].value.trim());
-  const ready = selected && specified && pretestDeclaration.checked;
+  const missing = requiredPretestFields.filter(name => !form.elements[name].value.trim());
+  const ready = selected && missing.length === 0 && pretestDeclaration.checked;
   copy.disabled = download.disabled = !ready;
   const reset = document.querySelector("#reset-pair");
   if (reset) reset.disabled = !activeRoles().some(role => pair[role]) && !draftFields.some(name => form.elements[name].value.trim());
-  exportStatus.textContent = !selected
+  if (selected && missing.length) {
+    const labels = missing.map(name => form.elements[name].labels[0].firstChild.textContent.trim());
+    const message = "Still needed: " + labels.join(" · ");
+    if (exportStatus.textContent !== message) {
+      const first = document.createElement("a");
+      first.href = "#" + form.elements[missing[0]].id;
+      first.textContent = labels[0];
+      const rest = labels.slice(1).map(label => " · " + label).join("");
+      exportStatus.replaceChildren("Still needed: ", first, rest);
+    }
+    return;
+  }
+  const message = !selected
     ? (physical ? "Choose an eligible source design." : "Choose two eligible designs.")
-    : !specified
-      ? "Before exporting, specify baseline, threshold, supporting and contradictory observations, and measurement method."
-      : !pretestDeclaration.checked
-        ? "Confirm predictions were recorded before examining results. Editing clears this declaration."
-        : "Pre-test decision ready. Export and version the file before collecting results.";
+    : !pretestDeclaration.checked
+      ? "Confirm predictions were recorded before examining results. Editing clears this declaration."
+      : "Pre-test decision ready. Export and version the file before collecting results.";
+  if (exportStatus.textContent !== message) exportStatus.textContent = message;
 }
 
 function exportedUrl(path) {
