@@ -46,8 +46,8 @@ test('the safety principle is framed as guidance, not certified safety', () => {
 test('public archive excerpts and evidence connections remain discoverable', () => {
   for(const name of ['echo-rx-divergence-ledger.html','echo-m-divergence-ledger.html','temporal-reflection-chamber-divergence-ledger.html'])
     assert.ok(html.includes('href="'+name+'"'), name+' linked');
-  assert.match(html,/public summaries of privately held design materials/);
-  assert.equal((html.match(/<ul class="archive-list">/g)||[]).length,2);
+  assert.ok(html.includes('href="https://github.com/RayPeloquin/mimirs-well/tree/main/design-notes">Brain archive'));
+  assert.equal((html.match(/<ul class="archive-list">/g)||[]).length,1);
   assert.match(html,/catalog\.html#hippo-bus-scheduled-hybrid-power-distribution/);
   assert.match(html,/href="workbench\.html"/);
 });
