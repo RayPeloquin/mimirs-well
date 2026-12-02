@@ -9,7 +9,6 @@ groups.push(['biology','Illustrated concept','Nexus Bridge']);
 groups.push(['physics','Illustrated concept','Aether Shroud']);
 groups.push(['physics','Illustrated concept','Ambassador Anti-Jamming Satellite Navigation System']);
 groups.push(['robotics','Illustrated concept','VHG - Vigilant Hibernation Grid']);
-groups.push(['infrastructure','Illustrated concept','Unidentified Transparent Fiber Composite Concept']);
 // These titles are retained in the historical inventory but excluded from the public Well.
 const withdrawnTitles=new Set([
  'Charlotte School — Intergenerational living and year-round gardens',

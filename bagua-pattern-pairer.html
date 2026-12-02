@@ -105,7 +105,6 @@
       <article class="panel"><h2 id="context-title">What is 八卦?</h2>
         <p><strong>Bāguà</strong> means “eight trigrams.” In the Yijing (I Ching) tradition, each trigram is a three-line pattern built from solid and broken lines associated with yang and yin. Two trigrams can be stacked in either order, giving 8 × 8 = <strong>64 arrangements</strong>.</p>
         <p>This tool borrows that combinatorial structure for reflection. It is not a complete Yijing reading: it does not use changing lines, assign a King Wen hexagram number, or follow a divination procedure.</p>
-        <p class="small-note">The modern slang sense of 八卦 can be “gossip.” Its resemblance to Merv’s “Bagagwa” sound does not establish a shared origin.</p>
       </article>
       <article class="panel"><h2>Eight source patterns</h2>
         <p>Line codes below are read from the bottom upward: <code>1</code> is solid yang; <code>0</code> is broken yin.</p>
@@ -185,7 +184,7 @@
           </select>
         </label>
         <label for="bridge">State the proposed bridge in your own words
-          <textarea id="bridge" maxlength="1800" placeholder="What specific feature of A might matter to B, and why? Mark inference as inference."></textarea>
+          <textarea id="bridge" maxlength="2000" placeholder="What specific feature of A might matter to B, and why? Mark inference as inference."></textarea>
         </label>
         <label for="hypothesis">Candidate hypothesis
           <textarea id="hypothesis" maxlength="1600" placeholder="Write one bounded claim that could be wrong."></textarea>
@@ -203,7 +202,7 @@
           <textarea id="next-step" maxlength="1200" placeholder="A literature check, calculation, simulation, or other bounded step. Name any stop condition."></textarea>
         </label>
         <label for="safety-boundary">Safety, release, and scope boundary
-          <textarea id="safety-boundary" maxlength="1200" placeholder="What must remain out of scope? What review is required before anything operational?"></textarea>
+          <textarea id="safety-boundary" maxlength="1600" placeholder="What must remain out of scope? What review is required before anything operational?"></textarea>
         </label>
         <label for="court-notes">Court responses or dissent (optional; paste only what you choose to keep)
           <textarea id="court-notes" maxlength="8000" placeholder="Record each model’s contribution by name. Keep disagreement and unresolved claims visible."></textarea>
@@ -222,7 +221,7 @@
       <h3>Possible next stops in the Well</h3>
       <ul>
         <li><a href="scriptorium.html">Scriptorium</a> — keep a private draft outside the public repository.</li>
-        <li><a href="test-queue.html">Crucible Work Queue</a> — define a baseline, acceptance rule, contrary result, and stop condition before execution.</li>
+        <li><a href="test-queue.html">Test queue</a> — define a baseline, acceptance rule, contrary result, and stop condition before execution.</li>
         <li><a href="chronicle.html">Chronicle</a> — preserve observed runs separately from proposals.</li>
         <li><a href="publication-safety.html">Publication safeguards</a> — apply release review before publishing source material.</li>
       </ul>
@@ -252,6 +251,19 @@
       const summary=document.createElement("p");summary.textContent=item.summary||item.evidence||"No summary is available.";box.append(summary);
       if(item.canonical_url){const link=document.createElement("a");link.href=item.canonical_url;link.textContent="Open public record";box.append(link)}
       if(item.publication_notice&&item.publication_notice!=="Standard public record; no technical-release approval implied."){const hold=document.createElement("p");hold.textContent="Publication notice: "+item.publication_notice;hold.className="small-note";box.append(hold)}
+    }
+    // Carry reflection answers forward until the writer edits a destination.
+    for (const [source, target] of Object.entries({
+      interpretation: "bridge", "next-question": "next-step", challenge: "falsifier", limits: "safety-boundary"
+    })) {
+      const destination = $(target);
+      let carried = "";
+      $(source).addEventListener("input", () => {
+        if (destination.value !== carried) return;
+        carried = $(source).value;
+        destination.value = carried;
+        refresh();
+      });
     }
     function chosenDistinct(){return a.value&&b.value&&a.value!==b.value&&chosen().every(Boolean)}
     function valid(){return chosenDistinct()&&type.value&&fields.every(id=>$(id).value.trim())}

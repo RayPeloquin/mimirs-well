@@ -8214,32 +8214,6 @@
     "content_sha256": "1607e40f15ddffe979fa423930730b3d03083775dd9458b9d61ee138babb0178"
   },
   {
-    "id": "unidentified-transparent-fiber-composite-concept",
-    "title": "Unidentified Transparent Fiber Composite Concept",
-    "status": "Expanded record",
-    "evidence": "Material composition, mechanism, function, authorship and relationship to existing designs are unknown. No manufactured sample, measured optical or mechanical behavior established.",
-    "contributors": "Recovered artwork supplied from Mr. Peloquin's collaborative design collection; individual illustration authorship is unverified.",
-    "url": "unidentified-transparent-fiber-composite-concept-artwork.html",
-    "record_status": "expanded",
-    "evidence_types": [
-      "concept"
-    ],
-    "publication_hold": "none",
-    "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "An unlabeled rendering of a transparent structured block with curved fiber-like features and gold-colored inclusions. Descriptive archive title only.",
-    "revision_note": "Recovered visual sources: Unidentified transparent fiber-composite render.",
-    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/unidentified-transparent-fiber-composite-concept.html",
-    "source_urls": [
-      "https://raypeloquin.github.io/mimirs-well/unidentified-transparent-fiber-composite-concept-artwork.html",
-      "https://raypeloquin.github.io/mimirs-well/public-notes/unidentified-transparent-fiber-composite-concept-artwork.md"
-    ],
-    "ledger_url": "https://raypeloquin.github.io/mimirs-well/unidentified-transparent-fiber-composite-concept-divergence-ledger.html",
-    "ledger_updated": "2026-11-27",
-    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
-    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "52981af6add31e1deccaaddbc8d9f60d5900c6bbaf9e39e97fc4d5b5593dac1c"
-  },
-  {
     "id": "uss-eldridge-working-physics-research",
     "title": "USS Eldridge — Working-physics research",
     "status": "Expanded record",
