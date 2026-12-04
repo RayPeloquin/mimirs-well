@@ -609,25 +609,29 @@
   {
     "id": "arbor-seed",
     "title": "ARBOR / SEED",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No habitat, resource closure, autonomy, or manufacturing capability demonstrated.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/arbor-seed",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "A time-indexed decision graph with resource balances; represent feedback in the world model and unfold it into a finite-horizon trajectory tree. Keep reasoning performance and habitat resource closure separate.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/arbor-seed.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#arbor-branching",
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#arbor-seed-integrated",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "0feb8ae0e7f3bf18e35462cfea448fd83a08d92bc2a84dc8885654fce0414e1e"
+    "content_sha256": "a3585efd34ffb322e66f2c06bc3a9a2aabe1b8298738fc901791b1a564b9b5d9"
   },
   {
     "id": "areopagus",
@@ -919,25 +923,28 @@
   {
     "id": "backtrace",
     "title": "BACKTRACE",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No identity attribution, tracking capability, verified evidence chain, forensic admissibility or real-world deployment.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/backtrace",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "A privacy-preserving incident evidence log for a recovered unwanted tracker; distinguish observations, custody records and unverified hypotheses. Do not design a system for tracking or identifying people.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/backtrace.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#backtrace",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "a21515fdafd052a36df4cae016ae4e8b7fa86e38670e6b354321c43947cf60a5"
+    "content_sha256": "9cee9466f71446cf163c18c667e4e01ebf019b581001fe27ae80ffaa1a0bcbf9"
   },
   {
     "id": "bamboo-rf-agricultural-tolerance-concept",
@@ -4117,25 +4124,29 @@
   {
     "id": "janus-10",
     "title": "JANUS-10",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. Artwork and proposed software architecture only. No physical transformation or inner experience established.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/janus-10",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "Preserve the archive as speculative character art; the new design is a bounded virtual character state machine. Separate persistent character facts, scene state and authorized transitions.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/janus-10.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#janus-10-study",
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#janus-10-portrait",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "8c5dc59f8fcad9dd8304508160b03e6ecc4db3b322dbcf879ce70b2dc0c40464"
+    "content_sha256": "1e524de5fb15b5ecade5fa7f784ec4886af2ef87a603805258ef01350d39d8fd"
   },
   {
     "id": "janus-loop-supply-recovery",
@@ -4744,25 +4755,29 @@
   {
     "id": "mindtrace-photontrace",
     "title": "MindTrace / PhotonTrace",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No human measurements, thought decoding, diagnosis, or neural interface performance. Synthetic data only.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/mindtrace-photontrace",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "An uncertainty-aware signal interpretation pipeline: preserve raw observations, timestamps and provenance separately from inferred labels. Treat any cognitive label as an inference, never a direct reading of thoughts.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/mindtrace-photontrace.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#photontrace-wearable",
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#mindtrace-observations",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "0908b5e61cf319f68af5325d0c54de8a0d57963fa649e3bd5946c0ec34b2e80d"
+    "content_sha256": "22f0bbce63c176ce2b5beff4e87616f174911d8087788825098491c2d5ec320a"
   },
   {
     "id": "mirrorbox-m01",
@@ -5443,71 +5458,80 @@
   {
     "id": "osmoskin",
     "title": "OSMOSKIN",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No demonstrated material performance, biocompatibility, maintenance lifetime, clinical or human use.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/osmoskin",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "Treat the coating as a hypothetical nonliving membrane and separate transport, fouling and durability; compare geometries without assuming thinner is always superior.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/osmoskin.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#osmo-skin-cassette",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "3f2d3c99000f67cef991009396d834249cf2f6f98d4f3dab80d5c0645b527111"
+    "content_sha256": "f99d5308fa0db28216d241873e1bc6350b0265d061f8465a6a79b64f87b23e11"
   },
   {
     "id": "ossuary-biomanufacturing",
     "title": "OSSUARY — Biomanufacturing",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No cells, graft survival, vascularization, transplant suitability or clinical validation. No biological fabrication protocol.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/ossuary-biomanufacturing",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "Restrict the first study to nonliving porous scaffold geometry. Separate structural integrity, modeled transport and biological viability.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/ossuary-biomanufacturing.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#ossuary-graft-concept",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "ccfc59cb1df14a99564b2c27dcafccdaff179fffee981ad682d7129095885266"
+    "content_sha256": "0a12d553faf2900255594d63a32c04ac7949d1f71da0c197a263ffbe90374974"
   },
   {
     "id": "outlaw-hovercruiser",
     "title": "Outlaw Hovercruiser",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No built craft, validated propulsion, road/flight approval or manufacturer affiliation.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/outlaw-hovercruiser",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "Keep the original as unofficial vehicle styling; the new physics study compares a hypothetical ground-cushion platform with free hover, without treating luminous pods as an established lift mechanism.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/outlaw-hovercruiser.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#outlaw-hover-cruiser",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "9808a9e5ee1d09f6bf5bc6b80a2fbe401c7630c7ba9ba27e85c8200fde51f8f2"
+    "content_sha256": "4bd35084a096988e3d8022247885cfd0f7c2e79cb30fc235ced53337447f3146"
   },
   {
     "id": "paleoframe-1",
@@ -6810,25 +6834,28 @@
   {
     "id": "scarab-dc-shipboard-repair",
     "title": "SCARAB-DC — Shipboard repair",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No field trial, actual emergency repair, structural safety assessment, firefighting or flood-control performance.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/scarab-dc-shipboard-repair",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "A civilian digital coordination model for inspection and repair planning under human authority. First version is a simulated scheduler, not an autonomous emergency responder.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/scarab-dc-shipboard-repair.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#scarab-dc",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "242ba2494fcf7438935a546f0d99528df1d0355ca0ec4c105dbac79b0eee0346"
+    "content_sha256": "a7aade9b9921a9761798a06d878642f1ef4c317df044ef372a2ab78ba41c15e3"
   },
   {
     "id": "scarab-rf",
@@ -7447,25 +7474,28 @@
   {
     "id": "stack-nv-sensor-family",
     "title": "STACK-NV — Sensor family",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No measured NV sensor, optical addressing, magnetic sensitivity, depth resolution or calibrated hardware.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/stack-nv-sensor-family",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "A multichannel inverse problem for estimating magnetic-field components from differently responsive sensing layers. More layers alone do not establish spatial resolution.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/stack-nv-sensor-family.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#stack-nv",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "df8f41e24bbc118697b15813652ab4be9f95e381a14b360b1e5416aa0f5dc086"
+    "content_sha256": "a9ee57f3103211e1605162fc0c22f41d1b61d856f2edab43a0627673d55bb955"
   },
   {
     "id": "stellar-nursery-01",
@@ -8622,25 +8652,28 @@
   {
     "id": "zero-g-pod",
     "title": "Zero-G Pod",
-    "status": "Source review pending",
-    "evidence": null,
-    "contributors": null,
+    "status": "Expanded record",
+    "evidence": "Published concept illustrations and a proposed evaluation. No gravity cancellation, free-flight apparatus, crew safety, flight qualification or life-support results.",
+    "contributors": "Mr. Peloquin’s collection. Asteris Solenne / ChatGPT proposed the November 27 model and test. Original artwork credits remain unverified.",
     "url": "index.html#design/zero-g-pod",
-    "record_status": "pending_review",
+    "record_status": "expanded",
     "evidence_types": [
-      "pending"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Archive title awaiting source review; no evidence assessment established.",
-    "revision_note": null,
+    "summary": "A computational study of attitude-control behavior in an already free-falling reference frame. Separate ground analogues, orbital free fall, rotation and translation.",
+    "revision_note": "December 4, 2026 review of the published illustration captions and November 27 concept revision.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/zero-g-pod.html",
-    "source_urls": [],
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/research-plates.html#gsz-freefall",
+      "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/ten-title-expansion-candidates-2026-11-27.md"
+    ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "df1c8937cf79cb8a4bcdae7cd78fe6c81fb71cfa56228e31d4fbe8d3cbc4f795"
+    "content_sha256": "240adadfbadcd94de80836d301cc8b4bdef7e4f3225e7382c3e45a70467ee429"
   },
   {
     "id": "zion-twin-ring-tuna-habitat",

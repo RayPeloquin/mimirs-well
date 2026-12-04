@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "294bc836e86e8ff6fd1ac33c9ddc66ed93f1177528adbc3da1700f6dc4707fad",
+  "catalog_sha256": "01c7b208313614405c586ab5d68fbf5553e5474d69ffd6b3e97516f6e76e0150",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -219,7 +219,7 @@
     {
       "id": "arbor-seed",
       "title": "ARBOR / SEED",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/arbor-seed.html",
       "relationships": 0
@@ -323,7 +323,7 @@
     {
       "id": "backtrace",
       "title": "BACKTRACE",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/backtrace.html",
       "relationships": 0
@@ -1387,7 +1387,7 @@
     {
       "id": "janus-10",
       "title": "JANUS-10",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/janus-10.html",
       "relationships": 0
@@ -1595,7 +1595,7 @@
     {
       "id": "mindtrace-photontrace",
       "title": "MindTrace / PhotonTrace",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/mindtrace-photontrace.html",
       "relationships": 0
@@ -1827,7 +1827,7 @@
     {
       "id": "osmoskin",
       "title": "OSMOSKIN",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/osmoskin.html",
       "relationships": 0
@@ -1835,7 +1835,7 @@
     {
       "id": "ossuary-biomanufacturing",
       "title": "OSSUARY — Biomanufacturing",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/ossuary-biomanufacturing.html",
       "relationships": 0
@@ -1843,7 +1843,7 @@
     {
       "id": "outlaw-hovercruiser",
       "title": "Outlaw Hovercruiser",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/outlaw-hovercruiser.html",
       "relationships": 0
@@ -2283,7 +2283,7 @@
     {
       "id": "scarab-dc-shipboard-repair",
       "title": "SCARAB-DC — Shipboard repair",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/scarab-dc-shipboard-repair.html",
       "relationships": 0
@@ -2491,7 +2491,7 @@
     {
       "id": "stack-nv-sensor-family",
       "title": "STACK-NV — Sensor family",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/stack-nv-sensor-family.html",
       "relationships": 0
@@ -2883,7 +2883,7 @@
     {
       "id": "zero-g-pod",
       "title": "Zero-G Pod",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/zero-g-pod.html",
       "relationships": 0
