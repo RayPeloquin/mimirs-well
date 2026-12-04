@@ -283,7 +283,7 @@ document.getElementById('record-combine-action').hidden = !base.expanded;
 document.getElementById('record-combine').href = 'combine.html?from=' + encodeURIComponent(id);
 const links=document.getElementById('record-links');links.replaceChildren();
 if(base.sources){base.sources.split('\n').map(s=>s.trim()).filter(Boolean).forEach((source,i)=>{const p=document.createElement('p');let url;try{url=new URL(source)}catch(e){p.textContent=source;links.append(p);return}if(!['https:','http:'].includes(url.protocol)){p.textContent=source;links.append(p);return}const a=document.createElement('a');a.href=url.href;const file=url.pathname.split('/').filter(Boolean).pop()||url.hostname;const label=i===0&&url.hostname==='github.com'&&url.pathname.split('/').filter(Boolean).length===2?'Open public project repository':'Read '+file;a.textContent=label+' · '+url.hostname+' ↗';a.setAttribute('aria-label',label+' on '+url.hostname+': '+base.title);p.append(a);links.append(p)})}else{const p=document.createElement('p');p.textContent='Public source references are being organized.';links.append(p)}
-document.getElementById('record-permalink').href='#design/'+id;
+document.getElementById('record-permalink').href='records/'+id+'.html';
 if(!dialog.open)dialog.showModal();dialog.scrollTop=0;document.getElementById('record-close').focus();
 if(route)window.history.pushState(null,'','#design/'+id);return true}
 function close(restoreFocus=true){dialog.close();if(location.hash.startsWith('#design/'))window.history.replaceState(null,'','#projects');if(restoreFocus){if(returnFocus?.isConnected&&returnFocus!==document.body&&!dialog.contains(returnFocus))returnFocus.focus();else document.getElementById('search')?.focus()}}
