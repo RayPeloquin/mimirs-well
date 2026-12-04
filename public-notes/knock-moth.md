@@ -18,4 +18,4 @@ Have a qualified pool or masonry inspector specify the useful decision and a bli
 
 ## Source and attribution
 
-Archive source reviewed: *Knock-Moth-Device-Brief.md*, v0.1, 10 November 2026, marked private; only this bounded public synopsis is released. Mr. Peloquin provided the design direction and masonry context; the source credits Asteris Solenne for device-design drafting. The [FHWA hammer-sounding overview](https://infotechnology.fhwa.dot.gov/hammer-sound-chain-drag-hscd/) describes related conventional inspection, not a Knock-Moth test.
+Archive source reviewed: *Knock-Moth-Device-Brief.md*, v0.1, 10 November 2026, marked private; only this bounded public synopsis is released. Mr. Peloquin provided the design direction and masonry context; the source credits Asteris Solenne for device-design drafting. The [FHWA hammer-sounding overview](https://www.fhwa.dot.gov/publications/research/infrastructure/structures/ltbp/16007/16007.pdf#page=268) describes related conventional inspection, not a Knock-Moth test.
