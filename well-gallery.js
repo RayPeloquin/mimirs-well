@@ -2,6 +2,9 @@
 (() => {
   'use strict';
   const illustrations = [
+    {"id": "rotatable-pattern-filter-glasses", "src": "assets/rotatable-pattern-filter-glasses-clip-on.webp", "alt": "Brass-ringed clip-on shown in front of a dark spectacle frame.", "caption": "Concept illustration. The two rings hold removable optical inserts. Index marks would let an investigator return each insert to the same angle."},
+    {"id": "rotatable-pattern-filter-glasses", "src": "assets/rotatable-pattern-filter-glasses-bench.webp", "alt": "Camera, mounted spectacles and a static target on an optical rail.", "caption": "Proposed artificial-eye bench. A camera views targets through one mounted insert. The clear and gray samples provide comparison conditions."},
+
     {
       id: 'third-look',
       src: 'assets/third-look-head.webp',

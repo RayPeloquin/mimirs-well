@@ -28,6 +28,7 @@ const showcaseTitles=Object.freeze({
 });
 const archiveRows=groups.flatMap(([category,status,titles])=>
   titles.split('\n').filter(title=>!withdrawnTitles.has(title)).map(title=>({category,status,title})));
+archiveRows.push({"category": "physics", "status": "Optical design study", "title": "Rotatable Pattern Filter Glasses"});
 if(typeof module==='object'&&module.exports){
   module.exports={archiveRows,showcaseTitles};
   return;

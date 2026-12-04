@@ -6690,6 +6690,34 @@
     "content_sha256": "2cc05c7c10ff26bc685e81c877978fa91acc7c51b3d27046f7c0787796b67d01"
   },
   {
+    "id": "rotatable-pattern-filter-glasses",
+    "title": "Rotatable Pattern Filter Glasses",
+    "status": "Expanded record",
+    "evidence": "Optical hypothesis and unexecuted camera test. No prototype measurements, wearer data or demonstrated reduction in seizures.",
+    "contributors": "Mr. Peloquin proposed the question. Grok, Claude, Gemini and Meta AI critiqued the optics. Asteris Solenne synthesized the design and bench proposal.",
+    "url": "rotatable-pattern-filter-glasses.html",
+    "record_status": "expanded",
+    "evidence_types": [
+      "concept"
+    ],
+    "publication_hold": "none",
+    "publication_notice": "Standard public record; no technical-release approval implied.",
+    "summary": "A removable, rotatable spectacle insert would spread light slightly along one axis. The study asks whether it can soften stripes while preserving useful detail in letters and edges.",
+    "revision_note": "December 4, 2026 concept review and two AI-generated illustrations.",
+    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/rotatable-pattern-filter-glasses.html",
+    "source_urls": [
+      "https://raypeloquin.github.io/mimirs-well/rotatable-pattern-filter-glasses.html",
+      "https://pubmed.ncbi.nlm.nih.gov/1182483/",
+      "https://pubmed.ncbi.nlm.nih.gov/16529617/",
+      "https://patents.google.com/patent/US11381715B2/en"
+    ],
+    "ledger_url": null,
+    "ledger_updated": null,
+    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
+    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
+    "content_sha256": "4590ab4d6f1b95e4f94b2c16714c800cb6df9dc4cf2b1a33a68d3c7f612bc914"
+  },
+  {
     "id": "rubiq",
     "title": "RUBIQ",
     "status": "Expanded record",
