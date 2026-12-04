@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "01c7b208313614405c586ab5d68fbf5553e5474d69ffd6b3e97516f6e76e0150",
+  "catalog_sha256": "a6674e2da87a856c70fd257fec9e84c85387227f1eabe247b34dae5925560da7",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -11,7 +11,7 @@
     "editorial-comparison": "Editorial comparison"
   },
   "counts": {
-    "records": 360,
+    "records": 361,
     "connected": 21,
     "edges": 15
   },
@@ -2230,6 +2230,14 @@
       "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/roman-concrete-finite-reserve-self-healing-model.html",
+      "relationships": 0
+    },
+    {
+      "id": "rotatable-pattern-filter-glasses",
+      "title": "Rotatable Pattern Filter Glasses",
+      "record_status": "expanded",
+      "publication_hold": "none",
+      "record": "records/rotatable-pattern-filter-glasses.html",
       "relationships": 0
     },
     {
