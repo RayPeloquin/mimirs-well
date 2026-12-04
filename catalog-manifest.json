@@ -4,11 +4,11 @@
   "schema": "catalog.schema.json",
   "counts": {
     "total": 360,
-    "expanded": 195,
-    "pending_review": 165,
+    "expanded": 205,
+    "pending_review": 155,
     "ledger": 40
   },
-  "catalog_sha256": "294bc836e86e8ff6fd1ac33c9ddc66ed93f1177528adbc3da1700f6dc4707fad",
+  "catalog_sha256": "01c7b208313614405c586ab5d68fbf5553e5474d69ffd6b3e97516f6e76e0150",
   "hash_encoding": "UTF-8, LF; record hash is SHA-256 of JSON.stringify(record excluding content_sha256)",
   "policy": "publication-safety.html",
   "policy_version": "2026-11-23",
