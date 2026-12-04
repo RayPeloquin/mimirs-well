@@ -4201,13 +4201,13 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/knock-moth-pool-tile-mapping.html",
     "source_urls": [
       "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/knock-moth.md",
-      "https://infotechnology.fhwa.dot.gov/hammer-sound-chain-drag-hscd/"
+      "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/ltbp/16007/16007.pdf#page=268"
     ],
     "ledger_url": "https://raypeloquin.github.io/mimirs-well/knock-moth-pool-tile-mapping-divergence-ledger.html",
     "ledger_updated": "2026-11-27",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "92cebe5f981f22fd811c6b0ce315978ce30b0fe3f2e058e21026ddce912178ba"
+    "content_sha256": "35ed92c5ba63058f9580d087f2182345302b2e8f2a78f14de8fbf18e759b9c8f"
   },
   {
     "id": "laaf-pinn",
@@ -5834,14 +5834,14 @@
       "https://doi.org/10.3390/s26144325",
       "https://eprints.whiterose.ac.uk/id/eprint/243429/",
       "https://doi.org/10.15131/shef.data.32229270.v1",
-      "https://doi.org/10.5281/zenodo.18631450",
+      "https://zenodo.org/records/18631450",
       "https://doi.org/10.17632/hkn8mxcjyz.1"
     ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "d1a7481ebd01413ebb82278a1ebba561b3264cf75c4b2c49b6861d8ccf615451"
+    "content_sha256": "35379a3c041dd6ba57458269abaa13048fd0972f769d911bf0b720c97bdf6dcc"
   },
   {
     "id": "pla-1-plasmoid-laser-communications-array",
