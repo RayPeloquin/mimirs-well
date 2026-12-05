@@ -23,8 +23,8 @@
     <div class="wrap hero">
       <div class="eyebrow">Distributed systems · Desktop software test</div>
       <h1>Traveler Messaging</h1>
-      <p class="lead">Two writers hit a deliberate SQLite write lock. Both retried with their original IDs, and all 20 messages committed exactly once in the desktop test.</p>
-      <p><time datetime="2026-11-27">November 27, 2026</time> · Windows desktop prototype for Android phone and Quest 3S messaging.</p>
+      <p class="lead">Traveler recovered from a lost send receipt in 30 of 30 local gateway restarts. An earlier two-writer test committed all 20 distinct messages under lock contention.</p>
+      <p><time datetime="2026-11-27">November 27, 2026</time> · Updated December 4, 2026 · Windows desktop prototype for Android phone and Quest 3S messaging.</p>
       <figure class="messaging-art">
         <a href="assets/traveler-messaging-workbench.webp"><img src="assets/traveler-messaging-workbench.webp" width="1672" height="941" alt="A desktop computer and an upright phone on a warmly lit workbench, with a mixed-reality headset on the shelf behind them." fetchpriority="high"></a>
         <figcaption>Concept illustration of the three-device workbench. The desktop hosted the tests reported here.</figcaption>
@@ -54,7 +54,14 @@
         <a href="assets/traveler-messaging-queue.webp"><img src="assets/traveler-messaging-queue.webp" width="1672" height="941" alt="Teal and amber streams of message blocks merge into a single channel through an open metal gate." loading="lazy" decoding="async"></a>
         <figcaption>Concept illustration of two message streams resuming after a write lock clears.</figcaption>
       </figure>
-      <p class="notice"><strong>Evidence limits.</strong> This was one controlled desktop run. It verified committed rows and send receipts under a deliberately held lock. Crash recovery, physical-device delivery, and Android background operation remain open. Windows and Android appeared in Tailscale device status before the network work was paused. Tailscale stayed paused during this test, and Quest integration remains open.</p>
+      <p class="notice"><strong>Evidence limits.</strong> This was one controlled desktop run. It verified committed rows and send receipts under a deliberately held lock. That run covered lock contention. The later test below covers one gateway crash condition. Windows and Android appeared in Tailscale device status before the network work was paused. Tailscale stayed paused during this test, and Quest integration remains open.</p>
+    </div></section>
+
+    <section id="lost-receipt"><div class="wrap">
+      <h2>Lost receipt after commit</h2>
+      <p>On December 4, 2026, a Windows test harness sent a synthetic message over local HTTP to a disposable copy of the gateway. A test hook stopped the gateway process after SQLite committed the row and before the gateway sent HTTP response headers. The harness verified the expected process exit and missing receipt, read the row independently, restarted the gateway, and retried with the original ID and payload.</p>
+      <p><strong>30 of 30 trials passed.</strong> Every retry returned its original ID. Each independent database read found one intact row, identical before and after retry, including its creation timestamp. In the uninterrupted controls, repeating an ID left one row; the same message body with a fresh ID produced a second row. The final database contained the expected 32 rows.</p>
+      <p>The sender retained its ID throughout each retry. This result covers local queue persistence at one controlled interruption point. Physical phone reconnection, recipient acknowledgment across devices, Android background operation, and power loss remain untested. An initial harness run encountered a Windows file lock during cleanup. After the reader connection was explicitly closed, the full reported run completed successfully.</p>
     </div></section>
 
     <section><div class="wrap">
@@ -62,10 +69,10 @@
       <p>The AI-assisted critical review recommended using the desktop SQLite queue as the sole write path. Each reviewer contributed a distinct check.</p>
       <ul>
         <li><strong>Grok</strong> proposed deliberately contending two ten-message producers and requiring 20 unique committed IDs. The desktop test above executed that check.</li>
-        <li><strong>Claude</strong> proposed reporting acceptance after commit and tracking recipient acknowledgment separately. Its follow-up test stops the gateway after commit and before the sender receives a receipt, then retries the same ID.</li>
+        <li><strong>Claude</strong> proposed reporting acceptance after commit and tracking recipient acknowledgment separately. The <a href="#lost-receipt">lost-receipt test</a> exercised that retry boundary.</li>
         <li><strong>Gemini</strong> proposed verifying which physical device originates each message, measuring send-to-acknowledgment timing, and testing Android with the screen locked after foreground delivery is established.</li>
       </ul>
-      <p>The next desktop test is the commit-before-receipt crash case. After that, the first network milestone is a phone-originated message and a desktop reply, each acknowledged by its intended recipient. The airship concept and wind replay are documented on <a href="traveler.html">The Traveler</a> page.</p>
+      <p>The next network milestone is a phone-originated message and a desktop reply, each acknowledged by its intended recipient. The airship concept and wind replay are documented on <a href="traveler.html">The Traveler</a> page.</p>
       <p class="muted">Test design and execution by Mr. Peloquin and Asteris Solenne / ChatGPT. AI-generated concept illustrations.</p>
     </div></section>
   </main>
