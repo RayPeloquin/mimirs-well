@@ -90,12 +90,13 @@
     target.append(heading, status, code, claim, symbols, caveat, links);
   }
 
+  function visible(id) { return $("include-unfinished").checked || Object.hasOwn(window.WellCombinationEvidence, id); }
   function renderChoices() {
     aPick.replaceChildren(element("option", "Select a source…"));
     aPick.firstElementChild.value = "";
     bPick.replaceChildren(element("option", "Select a source…"));
     bPick.firstElementChild.value = "";
-    const sorted = ids.slice().sort((x,y) => entry(x).title.localeCompare(entry(y).title));
+    const sorted = ids.filter(visible).sort((x,y) => entry(x).title.localeCompare(entry(y).title));
     for (const id of sorted) {
       for (const select of [aPick, bPick]) {
         const option = element("option", entry(id).title);
@@ -409,7 +410,7 @@
   let previewRecipe = null;
   function guidedKey(r){return "mimirs-well-equation-bench-v1:"+r.a+"::"+r.b;}
   function existingGuidedDraft(r){if(pair.a===r.a&&pair.b===r.b&&(guidedOrigin||composition.value.trim()||honesty.some(x=>x.value.trim())||mappings().some(x=>x.b||x.decision||x.notes)))return true;try{return Boolean(localStorage.getItem(guidedKey(r)));}catch{return false;}}
-  function filteredRecipes(){return recipeList.filter(r=>$("guided-theme").value==="all"||r.theme===$("guided-theme").value);}
+  function filteredRecipes(){return recipeList.filter(r=>visible(r.a) && visible(r.b) && ($("guided-theme").value==="all"||r.theme===$("guided-theme").value));}
   function renderGuides(){
     const list=$("guided-list");list.replaceChildren();
     for(const r of filteredRecipes()){
@@ -485,17 +486,24 @@
       return;
     }
     ready = true;
-    renderChoices();
-    $("catalog-status").textContent = ids.length + " source-traced equation sets available from " +
-      catalog.size + " catalog records; unreviewed equations are not selectable.";
+
     const query = new URLSearchParams(location.search);
     const a = query.get("a"), b = query.get("b");
     if (primary(a) && primary(b) && a !== b) {
       pair = {a,b};
-      aPick.value = a; bPick.value = b;
+      $("include-unfinished").checked = !visible(a) || !visible(b);
     }
-    loadPair();
-    startGuides();
+    function refreshPool() {
+      renderChoices();
+      if (!visible(pair.a)) pair.a = "";
+      if (!visible(pair.b)) pair.b = "";
+      aPick.value = pair.a; bPick.value = pair.b;
+      $("catalog-status").textContent = ids.filter(visible).length + " reviewed equation sources in this selection.";
+      previewRecipe = null; $("guided-preview").hidden = true;
+      loadPair(); renderGuides();
+    }
+    refreshPool(); startGuides();
+    $("include-unfinished").addEventListener("change",refreshPool);
   }
 
   aPick.addEventListener("change", () => changePair("a", aPick.value));
