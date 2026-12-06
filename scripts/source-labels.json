@@ -257,5 +257,6 @@
   "https://pubmed.ncbi.nlm.nih.gov/16529617/": "Capovilla et al. (2006), Z1 lenses and the EEG response to light",
   "https://patents.google.com/patent/US11381715B2/en": "US 11,381,715 B2, active screen-flash filtering",
   "https://www.nist.gov/itl/ai-risk-management-framework": "NIST AI Risk Management Framework official overview",
-  "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final": "NIST SP 800-160 Vol. 2 Rev. 1 Cyber Resiliency Engineering Framework"
+  "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final": "NIST SP 800-160 Vol. 2 Rev. 1 Cyber Resiliency Engineering Framework",
+  "https://www.nist.gov/programs-projects/concept-note-ai-rmf-profile-trustworthy-ai-critical-infrastructure": "NIST AI RMF Profile concept note for trustworthy AI in critical infrastructure"
 }
