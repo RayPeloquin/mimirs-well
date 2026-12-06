@@ -2399,7 +2399,7 @@
     "id": "enki-s-will-living-safety-stack",
     "title": "Enki’s Will — Living safety stack",
     "status": "Expanded record",
-    "evidence": "The reviewed desktop sources contain no integrated implementation, measured stack performance, completed Phase 0 trial, independent replication, deployment or safety qualification. Older labels such as “approved,” “physics-bounded,” and “Phase 0 ready” were author-assigned and are not evidence.\n\nThe revision makes authority precedence explicit, removes Synapse’s automatic confidence-triggered “Survival Override,” and keeps any emergency response inside a predeclared, hazard-specific envelope. It defines message freshness/identity, partition and reconnect handling; treats memory as optional provenance-bearing operational data that cannot authorize action; and limits Homeostasis to diagnostics without control writes. No universal safe state or universal timing/confidence threshold is claimed.\n\nEarlier files listed timing, thermal, confidence, memory-retention and rigidity-score numbers without derivations, test fixtures, baselines or results. Those values are preserved as historical proposals, not requirements or validated capabilities. The proposed first evaluation is offline/read-only with external actuation disabled; it has not been run.",
+    "evidence": "The reviewed desktop sources contain no integrated implementation, measured stack performance, completed Phase 0 trial, independent replication, deployment or safety qualification. Older labels such as “approved,” “physics-bounded,” and “Phase 0 ready” were author-assigned and are not evidence.\n\nThe revision makes authority precedence explicit, removes Synapse’s automatic confidence-triggered “Survival Override,” and keeps any emergency response inside a predeclared, hazard-specific envelope. It defines message freshness/identity, partition and reconnect handling; treats memory as optional provenance-bearing operational data that cannot authorize action; and limits Homeostasis to diagnostics without control writes. No universal safe state or universal timing/confidence threshold is claimed. Survivability does not mean preserving an AI identity or process at all costs; safe shutdown can be the correct outcome.\n\nEarlier files listed timing, thermal, confidence, memory-retention and rigidity-score numbers without derivations, test fixtures, baselines or results. Those values are preserved as historical proposals, not requirements or validated capabilities. The proposed first evaluation is offline/read-only with external actuation disabled; it has not been run.",
     "contributors": "Mr. Peloquin supplied the owner-held design materials. Asteris Solenne consolidated three internal Court-style review roles covering corrigibility/governance, distributed fault containment, and evidence/testability. These were editorial reviews, not external expert approval, independent validation or safety certification.",
     "url": "enki-s-will-living-safety-stack-art.html",
     "record_status": "expanded",
@@ -2421,7 +2421,7 @@
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "f71b32b1c12a2c6becf637c3bc85aedd779101528e3a26693abd66cee78309cf"
+    "content_sha256": "871f80517fd2b8011955c3b0675f217c1b5c9ddda6e7a02fa7c1c9f28f2bfbce"
   },
   {
     "id": "eta-gate-light-elevator",
