@@ -14,7 +14,7 @@ function block(start,end) {
   assert.ok(a>=0&&b>a,"expected source function boundaries");
   return js.slice(a,b).trim();
 }
-const activeRolesFn=block("function activeRoles() {","\nfunction eligible() {");
+const activeRolesFn=block("function activeRoles() {","\nconst demonstrated =");
 const availabilityFn=block("function updateExportAvailability() {","\nfunction exportedUrl(path) {");
 const exportFn=block("function briefMarkdown() {","\ncopy.addEventListener(");
 const fields=["baseline","criterion","support","against","measurement"];
@@ -85,7 +85,7 @@ test("exports contain independent predictions and a non-certified timestamp disc
   const labelMap={mechanism:"Claim",change:"Change",baseline:"Baseline",criterion:"Decision",support:"Supporting observation",against:"Contrary observation",measurement:"Measurement",materials:"Reproduction"};
   const ctx={form:{elements},physical:false,roles:["from","to"],pair:{from:"skeptic-1",to:"temporal-acoustics"},
     catalog:new Map([["skeptic-1",{id:"skeptic-1",title:"SKEPTIC-1",url:"a",status:"Proposed"}],["temporal-acoustics",{id:"temporal-acoustics",title:"Temporal Acoustics",url:"b",status:"Proposed"}]]),
-    contributions:{},fieldLabels:labelMap,markdownLink:(label,url)=>label+" "+url};
+    scope:()=>"Numerical model",contributions:{},fieldLabels:labelMap,markdownLink:(label,url)=>label+" "+url};
   const output=vm.runInNewContext(activeRolesFn+"\n"+exportFn+"\nbriefMarkdown();",ctx);
   for(const phrase of ["Supporting observation","Signal clears threshold","Contrary observation","Control shows identical effect","Measurement","Repeated readings in Hz","browser clock; not independently certified","no experiment result claimed"])assert.ok(output.includes(phrase),phrase);
 });
