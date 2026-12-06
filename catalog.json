@@ -2399,8 +2399,8 @@
     "id": "enki-s-will-living-safety-stack",
     "title": "Enki’s Will — Living safety stack",
     "status": "Expanded record",
-    "evidence": "The reviewed desktop sources contain no integrated implementation, measured stack performance, completed Phase 0 trial, independent replication, deployment or safety qualification. Older labels such as “approved,” “physics-bounded,” and “Phase 0 ready” were author-assigned and are not evidence.\n\nThe revision makes authority precedence explicit, removes Synapse’s automatic confidence-triggered “Survival Override,” and keeps any emergency response inside a predeclared, hazard-specific envelope. It defines message freshness/identity, partition and reconnect handling; treats memory as optional provenance-bearing operational data that cannot authorize action; and limits Homeostasis to diagnostics without control writes. No universal safe state or universal timing/confidence threshold is claimed. Survivability does not mean preserving an AI identity or process at all costs; safe shutdown can be the correct outcome.\n\nEarlier files listed timing, thermal, confidence, memory-retention and rigidity-score numbers without derivations, test fixtures, baselines or results. Those values are preserved as historical proposals, not requirements or validated capabilities. The proposed first evaluation is offline/read-only with external actuation disabled; it has not been run.",
-    "contributors": "Mr. Peloquin supplied the owner-held design materials. Asteris Solenne consolidated three internal Court-style review roles covering corrigibility/governance, distributed fault containment, and evidence/testability. These were editorial reviews, not external expert approval, independent validation or safety certification.",
+    "evidence": "The reviewed desktop sources contain no integrated implementation, measured stack performance, completed Phase 0 trial, independent replication, deployment or safety qualification. Earlier labels such as “approved,” “physics-bounded,” and “Phase 0 ready” were author-assigned and are not evidence.\n\nThis review adds a versioned assurance record linking hazards, requirements, controls, tests, limitations and an accountable risk owner; lifecycle change, rollback and stop gates; human handoff ownership; and paired scenarios for testing whether increasing uncertainty can expand permitted actions. It separates command ordering from telemetry handling and adds compromised-but-authenticated nodes, credential revocation and policy rollback to the threat cases. Memory remains optional operational data that cannot grant authority; Homeostasis remains diagnostic-only.\n\nNo universal safe state or timing/confidence threshold is claimed. The earlier numerical targets are historical proposals without supporting measurements or derivations. The proposed offline gate has not been run; later bench or shadow gates would each need separate review and approval. Survivability does not mean preserving an AI identity or process at all costs; safe shutdown can be the right outcome.",
+    "contributors": "Mr. Peloquin supplied the owner-held design materials. Asteris Solenne consolidated internal Court-style review roles covering corrigibility/governance, distributed fault containment, and evidence/testability. These reviews were editorial, not external expert approval, independent validation or safety certification.",
     "url": "enki-s-will-living-safety-stack-art.html",
     "record_status": "expanded",
     "evidence_types": [
@@ -2408,11 +2408,12 @@
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Enki’s Will v2.2 is a proposed governed-adaptation doctrine with seven core roles and three supporting roles: inter-layer coordination (Synapse), bounded operational-state memory (Synaptic Memory), and read-only overconstraint diagnostics (Homeostasis). These are design roles, not verified components or a demonstrated integrated stack.",
-    "revision_note": "Owner-held Enki’s Will v2.2 Court-refined design draft, December 6, 2026. Companion drafts: Synapse v1.3, Synaptic Memory v0.6, and Homeostasis v0.4. The previous main and companion files are archived. Enki’s Will remains distinct from Yggdrasil; shared principles do not establish shared implementation.",
+    "summary": "Enki’s Will v2.3 is a proposed governed-adaptation doctrine with seven core roles and three support roles: inter-layer coordination (Synapse), bounded operational-state memory (Synaptic Memory), and read-only overconstraint diagnostics (Homeostasis). These are design roles, not verified components or a demonstrated integrated stack.",
+    "revision_note": "Owner-held Enki’s Will v2.3 Court-refined design draft, December 6, 2026. Companion drafts: Synapse v1.4, Synaptic Memory v0.7, and Homeostasis v0.5. The v2.2 and earlier source files are archived. Enki’s Will remains distinct from Yggdrasil; shared principles do not establish shared implementation.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/enki-s-will-living-safety-stack.html",
     "source_urls": [
       "https://www.nist.gov/itl/ai-risk-management-framework",
+      "https://www.nist.gov/programs-projects/concept-note-ai-rmf-profile-trustworthy-ai-critical-infrastructure",
       "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final",
       "https://raypeloquin.github.io/mimirs-well/enki-s-will-living-safety-stack-art.html",
       "https://raypeloquin.github.io/mimirs-well/public-notes/enki-s-will-living-safety-stack.md"
@@ -2421,7 +2422,7 @@
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "871f80517fd2b8011955c3b0675f217c1b5c9ddda6e7a02fa7c1c9f28f2bfbce"
+    "content_sha256": "0128d9f18c8aa4c7638f196ebcccabf0315a0094ef7854774f14df7d13bed004"
   },
   {
     "id": "eta-gate-light-elevator",
