@@ -155,7 +155,21 @@ function syncPair() {
 }
 
 function activeRoles() { return !physical && pair.third ? [...roles, "third"] : roles; }
-function eligible() { return [...catalog.values()].filter(e => !isReleaseHeld(e.id)); }
+const demonstrated = window.WellCombinationEvidence;
+const includeUnfinished = document.querySelector("#include-unfinished");
+function allowed(entry) {
+  return entry && entry.publication_hold === "none" && !isReleaseHeld(entry.id);
+}
+function scope(entry) {
+  return demonstrated[entry.id] || "Exploratory ingredient: working capability has not been reviewed for this picker.";
+}
+function eligible() {
+  return [...catalog.values()].filter(e => allowed(e) && (includeUnfinished.checked || Object.hasOwn(demonstrated, e.id)));
+}
+function showPool() {
+  catalogStatus.textContent = includeUnfinished.checked ? "Exploratory selection includes unfinished and unreviewed designs." :
+    eligible().length + " designs with documented results. Use each only within its stated test setting.";
+}
 function wordsFor(value) {
   const stop = new Set("with from this that have been into under over source design evidence model proposed archived record review pending test tests validation verified physical documented specific not and the for are can its does".split(" "));
   return new Set(normalize(value || "").split(" ").filter(w => w.length > 3 && !stop.has(w)));
@@ -218,7 +232,7 @@ function renderThird() {
   detail.replaceChildren();
   if (pair.third) {
     const e = catalog.get(pair.third);
-    detail.append(element("p", e.status + " · " + (e.evidence || "Source review pending.")));
+    detail.append(element("p", scope(e) + " · " + (e.evidence || "Source review pending.")));
     const link = element("a", "Open third design record"); link.href = e.url; detail.append(link);
   }
 }
@@ -290,10 +304,10 @@ function renderMatches(role) {
 
   const words = normalize(input.value).split(" ").filter(Boolean);
   const otherRole = role === "from" ? "to" : "from";
-  const candidates = Array.from(catalog.values()).filter(entry => entry.id !== pair[otherRole] && entry.id !== pair.third && !isReleaseHeld(entry.id));
+  const candidates = eligible().filter(entry => entry.id !== pair[otherRole] && entry.id !== pair.third && !isReleaseHeld(entry.id));
   const matches = words.length ?
     candidates.filter(entry => words.every(word => entry.searchText.includes(word))) :
-    candidates.filter(entry => Object.hasOwn(contributions, entry.id));
+    candidates;
   const limit = 6;
   if (words.length) {
     const shown = Math.min(matches.length, limit);
@@ -301,7 +315,7 @@ function renderMatches(role) {
       matches.length > limit ? `Showing ${shown} of ${matches.length}. Refine the search to see more.` :
       `${shown} matching ${shown === 1 ? "design" : "designs"}.`;
   } else {
-    count.textContent = "Start with one of these records or search the full catalog.";
+    count.textContent = "Choose an ingredient or search the current selection.";
   }
   for (const entry of matches.slice(0, limit)) {
     const item = element("li");
@@ -325,7 +339,7 @@ function renderSelection(role) {
   const note = contributions[entry.id];
   const heading = element("h4", entry.title);
   heading.tabIndex = -1;
-  const meta = element("p", entry.status);
+  const meta = element("p", scope(entry));
   meta.className = "meta";
   selection.append(heading, meta);
   if (note) {
@@ -420,7 +434,7 @@ function briefMarkdown() {
     const entry = catalog.get(pair[role]);
     const note = contributions[entry.id];
     if (!physical) lines.push("", `### ${role === "from" ? "Borrow from" : role === "third" ? "Third ingredient" : "Build on"}`);
-    lines.push("", markdownLink(entry.title, entry.url), "", entry.status, "",
+    lines.push("", markdownLink(entry.title, entry.url), "", entry.status, "", scope(entry), "",
       entry.evidence || "Source review pending.");
     if (note) {
       lines.push("", `- What it can contribute: ${note.contribution}`,
@@ -506,7 +520,7 @@ async function start() {
     Object.fromEntries(roles.map(role => [role, params.get(role)])) : draft?.pair;
   for (const role of roles) {
     const id = requested?.[role];
-    if (catalog.has(id) && !isReleaseHeld(id) && !Object.values(pair).includes(id)) pair[role] = id;
+    if (allowed(catalog.get(id)) && !Object.values(pair).includes(id)) pair[role] = id;
     const input = document.querySelector(`#${role}-search`);
     input.disabled = false;
     input.addEventListener("input", () => renderMatches(role));
@@ -514,7 +528,7 @@ async function start() {
 
   if (!physical) {
     const third = params.has("third") || roles.some(role => params.has(role)) ? params.get("third") : draft?.pair?.third;
-    if (third && catalog.has(third) && !isReleaseHeld(third) && !Object.values(pair).includes(third)) pair.third = third;
+    if (third && allowed(catalog.get(third)) && !Object.values(pair).includes(third)) pair.third = third;
   }
   const matchesDraft = roles.every(role => draft?.pair?.[role] === pair[role]) && (physical || (draft?.pair?.third || null) === pair.third);
   const fields = physical ? (draft?.fields || skepticPhysicalExample) :
@@ -526,7 +540,23 @@ async function start() {
       form.elements[name].value = fields[name];
     }
   }
-  catalogStatus.textContent = physical ? "SKEPTIC-1 · Numerical model" : `Search ${catalog.size - Object.keys(releaseHolds).length} eligible designs. ${Object.keys(releaseHolds).length} held source records remain in the public catalog only.`;
+  // A named record link or saved pair is an explicit selection. Keep it visible
+  // without widening the automatic suggestion pool for the next visitor.
+  if (physical) {
+    includeUnfinished.parentElement.hidden = true;
+    catalogStatus.textContent = "SKEPTIC-1 · Numerical model";
+  } else {
+    showPool();
+    includeUnfinished.addEventListener("change", () => {
+      const outside = Object.keys(pair).filter(role => pair[role] && !Object.hasOwn(demonstrated, pair[role]));
+      if (!includeUnfinished.checked && outside.length) {
+        if (!clearBriefForChange()) { includeUnfinished.checked = true; return; }
+        for (const role of outside) { pair[role] = null; locks.delete(role); }
+        syncPair(); saveDraft();
+      }
+      showPool(); render();
+    });
+  }
   if (!physical) {
     installDiscovery();
     const reset = element("button", "Reset Pair");

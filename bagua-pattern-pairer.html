@@ -164,6 +164,7 @@
     <section class="panel" id="well-forge" aria-labelledby="forge-title">
       <h2 id="forge-title">Turn the spark into a Well candidate</h2>
       <p>Choose two public records and state the bridge you want to examine. Their catalog status and evidence notes are shown as recorded; choosing them together does not imply they work together.</p>
+      <label><input type="checkbox" id="include-unfinished"> Include unfinished or unreviewed designs</label>
       <p id="catalog-status" role="status">Loading the Well catalog…</p>
       <div class="pair-controls">
         <div><label for="source-a">Well record A</label><select id="source-a" disabled><option value="">Loading catalog…</option></select><div id="source-a-card" class="small-note"></div></div>
@@ -237,6 +238,7 @@
     </details>
     <p><a href="combine.html">Return to the Alchemist’s Bench</a>.</p>
   </main>
+  <script src="combination-evidence.js"></script>
   <script defer>
   "use strict";
   (() => {
@@ -245,9 +247,9 @@
     function recordById(id){return catalog.find(item=>item.id===id)}
     function appendOption(select,item){const option=document.createElement("option");option.value=item.id;option.textContent=item.title+" · "+item.status;select.append(option)}
     function chosen(){return [recordById(a.value),recordById(b.value)]}
-    function recordCard(item){const box=$(item===chosen()[0]?"source-a-card":"source-b-card");box.replaceChildren();if(!item)return;
+    function recordCard(item,id){const box=$(id);box.replaceChildren();if(!item)return;
       const p=document.createElement("p");p.textContent="ID: "+item.id+" · "+item.status+" · Evidence: "+(item.evidence_types||[]).join(", ");box.append(p);
-      const notice=document.createElement("p");notice.textContent=item.evidence_notice||"";box.append(notice);
+      const notice=document.createElement("p");notice.textContent=window.WellCombinationEvidence[item.id]||"Exploratory ingredient: working capability has not been reviewed for this picker.";box.append(notice);
       const summary=document.createElement("p");summary.textContent=item.summary||item.evidence||"No summary is available.";box.append(summary);
       if(item.canonical_url){const link=document.createElement("a");link.href=item.canonical_url;link.textContent="Open public record";box.append(link)}
       if(item.publication_notice&&item.publication_notice!=="Standard public record; no technical-release approval implied."){const hold=document.createElement("p");hold.textContent="Publication notice: "+item.publication_notice;hold.className="small-note";box.append(hold)}
@@ -273,12 +275,17 @@
     function courtPacket(){return "# AI-assisted critical review request · Mimir’s Well\n\nReview this as a candidate, not an established result. Work independently. Do not infer compatibility from the pairing or from the Bagua pattern. Keep source-record statements separate from the author’s new hypothesis.\n\nFor each record: identify the evidence class, missing source support, scope, and any hold or release constraint shown. For the proposed bridge: identify the weakest inference, strongest alternative, and at least one concrete observation that would falsify the hypothesis. Suggest only the smallest safe next review step; do not propose operational work where authorization, safety review, or evidence is missing. State uncertainty, dissent, and what you could not verify. Cite the supplied public record URLs. Do not manufacture agreement or call this independent peer review.\n\nReturn: (1) strongest valid point, (2) unsupported leap, (3) most useful contrary test, (4) safety/release concern, (5) unresolved question, (6) verdict: revise / park / eligible for further human review.\n\n---\n\n"+card()}
     async function copy(text,status){try{await navigator.clipboard.writeText(text);$("forge-status").textContent=status}catch{const out=$("forge-output");out.value=text;out.hidden=false;$("forge-output-label").hidden=false;out.focus();out.select();$("forge-status").textContent="Automatic copy unavailable. The text is selected below for manual copying."}}
     function refresh(){const ready=valid();$("copy-synthesis").disabled=!ready;$("download-synthesis").disabled=!ready;$("copy-court-packet").disabled=!ready;$("forge-status").textContent=ready?"Candidate fields are complete. Exports preserve evidence notes, alternatives, limits, and the unreviewed status.":"Choose two distinct records and complete the required candidate fields to prepare an export."}
-    function updateCards(){recordCard(recordById(a.value));recordCard(recordById(b.value));refresh()}
+    function updateCards(){for(const id of ["source-a-card","source-b-card"])$(id).replaceChildren();recordCard(recordById(a.value),"source-a-card");recordCard(recordById(b.value),"source-b-card");refresh()}
     fetch("catalog.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Catalog request failed");return r.json()}).then(data=>{
       if(!Array.isArray(data))throw new Error("Catalog format was not recognized");catalog=data;
-      const available=catalog.filter(item=>item.publication_hold==="none").sort((x,y)=>x.title.localeCompare(y.title));
+      function updatePool(){
+      const previous=[a.value,b.value];
+      const available=catalog.filter(item=>item.publication_hold==="none" && ($("include-unfinished").checked || Object.hasOwn(window.WellCombinationEvidence,item.id))).sort((x,y)=>x.title.localeCompare(y.title));
       for(const select of [a,b]){select.replaceChildren();const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose a Well record";select.append(placeholder);available.forEach(item=>appendOption(select,item));select.disabled=false}
-      type.disabled=false;$("catalog-status").textContent=available.length+" records available from catalog.json; records with a publication hold are excluded.";updateCards();
+      [a,b].forEach((select,i)=>{select.value=available.some(x=>x.id===previous[i])?previous[i]:""});
+      type.disabled=false;$("catalog-status").textContent=available.length+($("include-unfinished").checked?" available records, including exploratory designs.":" designs with documented results in the stated setting.");updateCards();
+      }
+      $("include-unfinished").addEventListener("change",updatePool);updatePool();
     }).catch(()=>{$("catalog-status").textContent="The Well catalog could not be loaded. Reload the page or open the catalog directly; no candidate export is available until records can be checked."});
     [a,b].forEach(select=>select.addEventListener("change",updateCards));type.addEventListener("change",refresh);[...fields,"court-notes"].forEach(id=>$(id).addEventListener("input",refresh));
     $("copy-synthesis").addEventListener("click",()=>copy(card(),"Candidate card copied with its evidence boundary."));
