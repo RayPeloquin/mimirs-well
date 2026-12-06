@@ -8658,24 +8658,24 @@
     "id": "yggdrasil-protocol-governed-adaptive-systems",
     "title": "Yggdrasil Protocol — Governed adaptive systems",
     "status": "Expanded record",
-    "evidence": "The reviewed source states design principles and a cross-domain integration concept. It supplies no measured integrated-system performance, deployment record or experimental safety qualification. Internal approval/canon labels are archival design dispositions, not external certification.",
+    "evidence": "The source is a doctrine/concept, not an interface or implementation package. It reports no measured integrated-system performance, deployment or experimental safety qualification. Its “concept canon,” “physics-bounded” and “governance-locked” labels are self-descriptions, not empirical validation or external certification. The separate Enki’s Will v2.1 source lists proposed Phase 0 tests: thermal behavior, timing and latency, synchronization, fault injection, override conflicts, uncertainty propagation, human factors and rigidity metrics; no results are attached. Proposed next gate: choose one low-consequence use case, specify interfaces and invariants, then evaluate degraded sensing, communications and resources in simulation; report violations, safe-hold/isolation, human handoffs and verified recovery. Simulation would not establish field safety. Data-center protection is a candidate application, not a deployment documented in these sources.",
     "contributors": "Archived Court state block from Mr. Peloquin’s research collection. The archived collaboration credits do not assign individual design, implementation, or test contributions.",
     "url": "index.html#design/yggdrasil-protocol-governed-adaptive-systems",
     "record_status": "expanded",
     "evidence_types": [
-      "unclassified"
+      "concept"
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "A proposed governed-adaptive-systems architecture organizing local reflexes, confidence-aware perception, bounded reasoning and graceful degradation while preserving human authority.",
-    "revision_note": "Yggdrasil Protocol v1.0 archived state block; source reviewed November 17, 2026. Architecture/doctrine stage, not a deployed integrated system.",
+    "summary": "Yggdrasil Protocol v1.0 is a proposed governed-adaptation doctrine for physical AI and distributed systems. It unites seven named layers—Edge Reflex Mesh (local reflexes), Mimir’s Well (adaptive materials), Human Perception Stack (confidence-aware sensing), AC² / Thoth’s Mind (governed reasoning), HIPPO Bus (energy and thermal governance), Amped Lattice (governed photonic actuation), and Princess Clause (hard safety boundaries)—under nine laws: sense locally; score confidence; narrow authority under uncertainty; act within bounded envelopes; fail soft or isolate; preserve human override; keep cloud advisory; log decisions and failures; recover only after verified reset.",
+    "revision_note": "Owner-held Yggdrasil Protocol v1.0 state block, created and last edited May 8, 2026; checked against the desktop source December 6, 2026. A separate owner-held Enki’s Will v2.1 state block from May 8–9 shares the “Living Safety Stack” doctrine, but the files do not say it supersedes or is equivalent to Yggdrasil. This record covers Yggdrasil v1.0 only.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/yggdrasil-protocol-governed-adaptive-systems.html",
     "source_urls": [],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "b29eff66c6f866bf0b3415f699a6ffd30ae5e60c0bddd5a949a8214b0958adf9"
+    "content_sha256": "ab9878a513f4eb6f3a47a8e827a0ba0ca8036be35d98b933849546926b49ee12"
   },
   {
     "id": "zero-g-pod",
