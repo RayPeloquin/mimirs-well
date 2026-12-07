@@ -3,12 +3,12 @@
   "catalog": "catalog.json",
   "schema": "catalog.schema.json",
   "counts": {
-    "total": 361,
-    "expanded": 206,
+    "total": 363,
+    "expanded": 208,
     "pending_review": 155,
     "ledger": 40
   },
-  "catalog_sha256": "f0da14c16e4599f417562938cb3ba73a81dab50e00d777b9b73911e933a68ed4",
+  "catalog_sha256": "d36a5ee9477901872cfbdac436597085d1e530a94da2de45547823bfb7ec5615",
   "hash_encoding": "UTF-8, LF; record hash is SHA-256 of JSON.stringify(record excluding content_sha256)",
   "policy": "publication-safety.html",
   "policy_version": "2026-11-23",
