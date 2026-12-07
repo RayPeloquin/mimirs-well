@@ -5120,6 +5120,59 @@
     "content_sha256": "8227577b37ca4d8257c03ae573504b8f97221ddd3cebbeaf770dab9d7e019394"
   },
   {
+    "id": "northworks-lab-mini-radar-v1-and-v2",
+    "title": "NorthWorks Lab — Mini Radar V1 and V2",
+    "status": "Expanded record",
+    "evidence": "Creator-published hobby builds. V1 has a build video and a public design post. V2 offers a ZIP with source code, STL files and setup instructions. Independent performance measurements are unavailable in the linked sources.",
+    "contributors": "NorthWorks Lab designed and shared both builds. Mimir’s Well catalogued the public sources.",
+    "url": "index.html#design/northworks-lab-mini-radar-v1-and-v2",
+    "record_status": "expanded",
+    "evidence_types": [
+      "unclassified"
+    ],
+    "publication_hold": "none",
+    "publication_notice": "Standard public record; no technical-release approval implied.",
+    "summary": "Display nearby motion using a single LD2450 mmWave sensor in V1 or two wireless LD2450 sensors in V2.",
+    "revision_note": "Mini Radar V1 and Mini Radar V2 public Patreon releases.",
+    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/northworks-lab-mini-radar-v1-and-v2.html",
+    "source_urls": [
+      "https://www.patreon.com/NorthWorksLab/posts/mini-radar-free-173353076",
+      "https://www.patreon.com/NorthWorksLab/posts/mini-radar-v2-175043015"
+    ],
+    "ledger_url": null,
+    "ledger_updated": null,
+    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
+    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
+    "content_sha256": "2383669f0b119240efcb8ca0207b54afff726c4f8967f4ff82fc6a033858fdcd"
+  },
+  {
+    "id": "northworks-lab-wireless-lidar-mmwave-radar",
+    "title": "NorthWorks Lab — Wireless LiDAR + mmWave Radar",
+    "status": "Expanded record",
+    "evidence": "NorthWorks Lab reports a field test on a Samsung Galaxy S23 Ultra and about 119–127 checksum-valid LiDAR frames per second and 18–20 marker-valid mmWave frames per second. Sensor alignment still requires calibration, and the LiDAR protocol and scale were inferred from tests.",
+    "contributors": "NorthWorks Lab designed, built, tested and published the prototype. Mimir’s Well catalogued the public sources.",
+    "url": "index.html#design/northworks-lab-wireless-lidar-mmwave-radar",
+    "record_status": "expanded",
+    "evidence_types": [
+      "unclassified"
+    ],
+    "publication_hold": "none",
+    "publication_notice": "Standard public record; no technical-release approval implied.",
+    "summary": "Show a live 360° LiDAR scan and mmWave motion targets together on an Android display using a portable wireless sensor head.",
+    "revision_note": "NorthWorks Wireless Radar v0.1.0 alpha. The Android package is a debug build.",
+    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/northworks-lab-wireless-lidar-mmwave-radar.html",
+    "source_urls": [
+      "https://github.com/NorthWorks-Lab/NorthWorks-Wireless-Radar",
+      "https://www.youtube.com/watch?v=Gs7Mjf4bRug",
+      "https://makerworld.com/en/models/3129564-wireless-360deg-lidar-24-ghz-mmwave-radar"
+    ],
+    "ledger_url": null,
+    "ledger_updated": null,
+    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
+    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
+    "content_sha256": "a5de1a6a8ed02d19aad9f5405b6e0bcf7cd81b48b8c242fd4aba1961d4d594e8"
+  },
+  {
     "id": "null-1-null-1h-shield-1",
     "title": "NULL-1 / NULL-1H / SHIELD-1",
     "status": "Source review pending",

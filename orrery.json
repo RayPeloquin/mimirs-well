@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "f0da14c16e4599f417562938cb3ba73a81dab50e00d777b9b73911e933a68ed4",
+  "catalog_sha256": "d36a5ee9477901872cfbdac436597085d1e530a94da2de45547823bfb7ec5615",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -11,7 +11,7 @@
     "editorial-comparison": "Editorial comparison"
   },
   "counts": {
-    "records": 361,
+    "records": 363,
     "connected": 21,
     "edges": 15
   },
@@ -1710,6 +1710,22 @@
       "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/nexus-bridge.html",
+      "relationships": 0
+    },
+    {
+      "id": "northworks-lab-mini-radar-v1-and-v2",
+      "title": "NorthWorks Lab — Mini Radar V1 and V2",
+      "record_status": "expanded",
+      "publication_hold": "none",
+      "record": "records/northworks-lab-mini-radar-v1-and-v2.html",
+      "relationships": 0
+    },
+    {
+      "id": "northworks-lab-wireless-lidar-mmwave-radar",
+      "title": "NorthWorks Lab — Wireless LiDAR + mmWave Radar",
+      "record_status": "expanded",
+      "publication_hold": "none",
+      "record": "records/northworks-lab-wireless-lidar-mmwave-radar.html",
       "relationships": 0
     },
     {
