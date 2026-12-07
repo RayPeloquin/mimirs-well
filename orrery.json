@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "d36a5ee9477901872cfbdac436597085d1e530a94da2de45547823bfb7ec5615",
+  "catalog_sha256": "04a8df2ae90de9b947163d6829d97a084d733ce358b3d6c38f84029b5c4f1a0e",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -11,7 +11,7 @@
     "editorial-comparison": "Editorial comparison"
   },
   "counts": {
-    "records": 363,
+    "records": 364,
     "connected": 21,
     "edges": 15
   },
@@ -2022,6 +2022,14 @@
       "record_status": "pending_review",
       "publication_hold": "none",
       "record": "records/poseidon-s-trident.html",
+      "relationships": 0
+    },
+    {
+      "id": "project-nomad-michael-klements-portable-offline-homelab",
+      "title": "Project NOMAD — Michael Klements’ Portable Offline Homelab",
+      "record_status": "expanded",
+      "publication_hold": "none",
+      "record": "records/project-nomad-michael-klements-portable-offline-homelab.html",
       "relationships": 0
     },
     {
