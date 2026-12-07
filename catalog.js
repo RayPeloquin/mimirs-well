@@ -12,6 +12,7 @@ groups.push(['robotics','Illustrated concept','VHG - Vigilant Hibernation Grid']
 groups.push(['robotics','External prototype','NorthWorks Lab — Wireless LiDAR + mmWave Radar']);
 groups.push(['robotics','External hobby builds','NorthWorks Lab — Mini Radar V1 and V2']);
 groups.push(['infrastructure','External prototype','Project NOMAD — Michael Klements’ Portable Offline Homelab']);
+groups.push(['infrastructure','External patent reference','HuaFire — Electric Plasma Stove']);
 // These titles are retained in the historical inventory but excluded from the public Well.
 const withdrawnTitles=new Set([
  'Charlotte School — Intergenerational living and year-round gardens',

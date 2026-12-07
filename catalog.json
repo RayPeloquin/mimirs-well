@@ -3822,6 +3822,32 @@
     "content_sha256": "2840d3b1bbf931ae7fb4105b60c505f60832ffad956c7665fa650203c56b6e33"
   },
   {
+    "id": "huafire-electric-plasma-stove",
+    "title": "HuaFire — Electric Plasma Stove",
+    "status": "Expanded record",
+    "evidence": "The filings describe how the burner generates a flame-like plasma jet and show how the burner fits into the stove. Independent cooking efficiency, emissions and electrical safety results are unavailable in these references.",
+    "contributors": "The filings list Shenzhen Huayan Tianxia Technology Co., Ltd. as assignee. Mimir’s Well catalogued the public references.",
+    "url": "index.html#design/huafire-electric-plasma-stove",
+    "record_status": "expanded",
+    "evidence_types": [
+      "concept"
+    ],
+    "publication_hold": "none",
+    "publication_notice": "Standard public record; no technical-release approval implied.",
+    "summary": "Heat cookware with electrically generated hot plasma jets using air as the working gas.",
+    "revision_note": "Published Chinese utility models CN222849323U (burner and stove) and CN222086094U (commercial stove).",
+    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/huafire-electric-plasma-stove.html",
+    "source_urls": [
+      "https://patents.google.com/patent/CN222849323U/en",
+      "https://patents.google.com/patent/CN222086094U/en"
+    ],
+    "ledger_url": null,
+    "ledger_updated": null,
+    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
+    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
+    "content_sha256": "b5fb9ec056bddcbe9ffdda5f6ab5c1083288dda31d778cabc90333dc5bede3b1"
+  },
+  {
     "id": "hull-calmstack-defender",
     "title": "HULL CALMSTACK DEFENDER",
     "status": "Source review pending",

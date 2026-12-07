@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "04a8df2ae90de9b947163d6829d97a084d733ce358b3d6c38f84029b5c4f1a0e",
+  "catalog_sha256": "7f05d0e3de067572f7f8afa8980a66eed9b96e96d035aa25d9f648432149b635",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -11,7 +11,7 @@
     "editorial-comparison": "Editorial comparison"
   },
   "counts": {
-    "records": 364,
+    "records": 365,
     "connected": 21,
     "edges": 15
   },
@@ -1278,6 +1278,14 @@
       "record_status": "pending_review",
       "publication_hold": "none",
       "record": "records/hr-01-human-router.html",
+      "relationships": 0
+    },
+    {
+      "id": "huafire-electric-plasma-stove",
+      "title": "HuaFire — Electric Plasma Stove",
+      "record_status": "expanded",
+      "publication_hold": "none",
+      "record": "records/huafire-electric-plasma-stove.html",
       "relationships": 0
     },
     {
