@@ -1,6 +1,6 @@
 {
   "version": "2026-11-25-v1",
-  "catalog_sha256": "7f05d0e3de067572f7f8afa8980a66eed9b96e96d035aa25d9f648432149b635",
+  "catalog_sha256": "4f9505305503f202424a5224a135b43d337e0522606477a580c19fe2a8fcb6c8",
   "scope": "Explicit documented or proposed relationships only. No inferred transitive links, compatibility, physical coupling, or safety approval. Hold/watch records have no indexed edges.",
   "types": {
     "guided-hypothesis": "Guided hypothesis",
@@ -611,7 +611,7 @@
     {
       "id": "deep-earth-listening-earth-stethoscope",
       "title": "Deep Earth Listening / Earth Stethoscope",
-      "record_status": "pending_review",
+      "record_status": "expanded",
       "publication_hold": "none",
       "record": "records/deep-earth-listening-earth-stethoscope.html",
       "relationships": 0
