@@ -4838,6 +4838,39 @@
     "content_sha256": "3941a9bc28d6b555770a8fd7ffef94c3a8f578a3d7a485c3983619e27e602367"
   },
   {
+    "id": "mit-m-blocks-modular-self-reconfigurable-robots",
+    "title": "MIT M-Blocks - Modular Self-Reconfigurable Robots",
+    "status": "Expanded record",
+    "evidence": "The original researchers demonstrate internally actuated cubes with magnetic connections. MIT's October 2019 report describes 16 autonomous blocks, neighbor and face identification, line formation, arrow following and light tracking; it reports 90 percent success in the line-formation experiment. These are creator-reported prototype results. Autonomous mutual hardware repair, server maintenance and emergency response were not demonstrated by these sources.",
+    "contributors": "Original 2013 research: John W. Romanishin, Kyle Gilpin and Daniela Rus (MIT CSAIL). 2019 M-Blocks research: John W. Romanishin, John Mamish (University of Michigan) and Daniela Rus (MIT CSAIL). Mimir's Well catalogued their published work; it claims no authorship of M-Blocks and no affiliation or endorsement.",
+    "url": "index.html#design/mit-m-blocks-modular-self-reconfigurable-robots",
+    "record_status": "expanded",
+    "evidence_types": [
+      "concept"
+    ],
+    "publication_hold": "none",
+    "publication_notice": "Standard public record; no technical-release approval implied.",
+    "summary": "Demonstrate modular robotic cubes that move independently, attach magnetically to compatible neighbors and reconfigure into simple collective structures.",
+    "revision_note": "MIT M-Blocks (2013 IROS paper), Romanishin's 2018 MIT thesis, and M-Blocks 2.0 (2019 IROS research).",
+    "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/mit-m-blocks-modular-self-reconfigurable-robots.html",
+    "source_urls": [
+      "https://dspace.mit.edu/entities/publication/4eca0ad0-b2d1-4923-8710-9b77b1dd9a80",
+      "https://dspace.mit.edu/entities/publication/8d9678fb-1a52-4f63-bdf2-7a65b903d734",
+      "https://www.csail.mit.edu/research/m-blocks-modular-robotics",
+      "https://news.mit.edu/2019/self-transforming-robot-blocks-jump-spin-flip-identify-each-other-1030",
+      "https://www.youtube.com/watch?v=hI5UDKaWJOo",
+      "https://github.com/johnromanishin/mblocks",
+      "https://tlo.mit.edu/industry-entrepreneurs/available-technologies/m-blocks-modular-angular-momentum-driven-magnetically",
+      "https://patents.google.com/patent/US10857669B2/en",
+      "https://patents.google.com/patent/US10857670/en"
+    ],
+    "ledger_url": null,
+    "ledger_updated": null,
+    "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
+    "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
+    "content_sha256": "ccc95bdcc86155882a49c9335e0db1e6fa3a0828fec55352bed7b47babfcf834"
+  },
+  {
     "id": "mobile-truth-stack",
     "title": "Mobile Truth Stack",
     "status": "Expanded record",
