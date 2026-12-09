@@ -21,6 +21,23 @@ const root = path.resolve(__dirname, '..');
     const page=await context.newPage(); const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const base='http://127.0.0.1:'+server.address().port;
+    // External creator demonstrations remain selectable only in their documented scope.
+    const externalPage = await browser.newPage();
+    await externalPage.goto(base+'/combine.html');
+    await externalPage.waitForFunction(()=>!document.querySelector('#from-search').disabled);
+    assert.equal(await externalPage.locator('#include-unfinished').isChecked(),false);
+    for (const [role,query,name,scope] of [['from','project nomad',/Project NOMAD/,/Michael Klements.*Crosstalk Solutions/],['to','wireless lidar',/NorthWorks Lab.*Wireless LiDAR/,/Creator-reported field test.*NorthWorks Lab/]]) {
+      await externalPage.locator('#'+role+'-search').fill(query);
+      await externalPage.locator('#'+role+'-matches').getByRole('button',{name}).click();
+      assert.match(await externalPage.locator('#'+role+'-selection').innerText(),scope);
+    }
+    await externalPage.goto(base+'/bagua-pattern-pairer.html');
+    await externalPage.waitForFunction(()=>!document.querySelector('#source-a').disabled);
+    for(const id of ['project-nomad-michael-klements-portable-offline-homelab','northworks-lab-wireless-lidar-mmwave-radar']) assert.equal(await externalPage.locator('#source-a option[value="'+id+'"]').count(),1);
+    assert.equal(await externalPage.locator('#source-a option[value="huafire-electric-plasma-stove"]').count(),0);
+    await externalPage.locator('#include-unfinished').check();
+    assert.equal(await externalPage.locator('#source-a option[value="huafire-electric-plasma-stove"]').count(),1);
+    await externalPage.close();
     // Use the published worked-brief links and check the visitor's declaration gate.
     const workedPage = await browser.newPage({acceptDownloads:true});
     for (const [source, query] of [
