@@ -21,7 +21,7 @@ test('the collection and its pending subsection precede the Bench and Ledger', (
   for (const card of visible) {
     assert.match(card, /<\/h3><div class="featured-evidence">[^<]+<\/div><p>/);
   }
-  for (const card of visible.slice(0,6)) assert.match(card, />Inspect the /);
+  for (const card of visible.filter(card => /<h3>(SKEPTIC-1|CRUCIBLE|Ghostglass|Temporal Acoustics|RAVEN-P1|BRIDLE-3)<\/h3>/.test(card))) assert.match(card, />Inspect the /);
 });
 
 test('private Hall and unverified prototype URLs are not advertised publicly', () => {
@@ -67,4 +67,14 @@ test('switching a catalog category clears stale research-family selection', () =
   assert.match(html, /buttons\.forEach\(button=>button\.addEventListener\('click'/);
   assert.match(html, /if\(family&&family\.value!=='all'\)\{family\.value='all';syncFamilyUrl\(\)\}/);
   assert.match(html, /card\.dataset\.families\?\.split\(' '\)/);
+});
+
+test('trio spotlight preserves CRUCIBLE and the catalog count', () => {
+  assert.match(html, /Meet Rio, Hannah and Aster/);
+  assert.ok(html.indexOf('id="trio-feature"') < html.indexOf('<h3>Ghostglass</h3>'));
+  assert.ok(html.indexOf('<h3>CRUCIBLE</h3>') > html.indexOf('<h3>Adventurer'));
+  assert.ok(fs.existsSync('assets/rio-hannah-aster-homepage.png'));
+  assert.ok(fs.existsSync('assets/crucible-aviation-test-harness-poster.png'));
+  assert.match(gallery, /crucible-aviation-test-harness-poster\.png/);
+  assert.match(readText('rio-progress.html'), /id="three-local-profiles"/);
 });
