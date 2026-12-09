@@ -238,8 +238,12 @@ const root = path.resolve(__dirname, '..');
     for(const width of [320,390,1100,1101,1280,1440,1920]){
       await page.setViewportSize({width,height:844});
       await page.goto(base+'/');
-      await page.getByText(/Showing 9 of .* expanded records/).waitFor();
-      assert.equal(await page.locator('#expanded-grid [data-featured]:visible').count(),9);
+      await page.getByText(/Showing 8 of .* expanded records/).waitFor();
+      assert.equal(await page.locator('#expanded-grid [data-featured]:visible').count(),8);
+      assert.ok(await page.locator('#trio-feature').isVisible());
+      await page.locator('#trio-feature img').scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector('#trio-feature img').complete && document.querySelector('#trio-feature img').naturalWidth > 0);
+      assert.equal(await page.locator('#expanded-grid > :nth-child(2)').getAttribute('id'),'trio-feature');
       assert.equal(await page.locator('#expanded-grid [data-featured]').count(),10);
       await page.locator('#load-more').click();
       assert.equal(await page.locator('#expanded-grid [data-featured]:visible').count(),10);
