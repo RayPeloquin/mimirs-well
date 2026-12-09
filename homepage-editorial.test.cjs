@@ -71,8 +71,14 @@ test('switching a catalog category clears stale research-family selection', () =
 
 test('trio spotlight preserves CRUCIBLE and the catalog count', () => {
   assert.match(html, /Meet Rio, Hannah and Aster/);
-  assert.ok(html.indexOf('id="trio-feature"') < html.indexOf('<h3>Ghostglass</h3>'));
-  assert.ok(html.indexOf('<h3>CRUCIBLE</h3>') > html.indexOf('<h3>Adventurer'));
+  assert.ok(html.indexOf('id="trio-feature"') > html.indexOf('<h3>Adventurer'));
+  assert.match(html, /<aside id="trio-feature" class="genesis-feature"/);
+  assert.doesNotMatch(html, /id="genesis-cradle-feature"/);
+  assert.match(html, /href="genesis-cradle.html">Related speculative research: Genesis Cradle/);
+  assert.match(featured[1], /<h3>CRUCIBLE<\/h3>/);
+  assert.match(featured[2], /<h3>Ghostglass<\/h3>/);
+  assert.match(html, /Math\.min\(9,cards\.filter/);
+  assert.ok(fs.existsSync('assets/research-plates/genesis-cradle-four-arms.webp'));
   assert.ok(fs.existsSync('assets/rio-hannah-aster-homepage.png'));
   assert.ok(fs.existsSync('assets/crucible-aviation-test-harness-poster.png'));
   assert.match(gallery, /crucible-aviation-test-harness-poster\.png/);
