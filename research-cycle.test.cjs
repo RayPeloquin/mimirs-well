@@ -23,3 +23,10 @@ test('research pages connect proposed plans, observed receipts, and Ledger recor
  assert.doesNotMatch(material,/No observed run/);
  assert.match(readText('orrery.html'),/href="skeptic-divergence-ledger.html">Ledger: SKEPTIC-1/);
 });
+
+test('evidence passport is reachable, credited and separated from independent validation',()=>{
+ const page=readText('evidence-passport.html'), template=readText('evidence-passport-template.md');
+ for(const path of ['research-cycle.html','test-queue.html','how-to-misread.html','sitemap.html'])assert.ok(readText(path).includes('href="evidence-passport.html"'),path);
+ for(const value of ['https://github.com/sparkainlp-x','b34d9ac7f4302bb2dc9d4b7003dc1d7905096f4d','136f2584c8e81d31edbe418652eed1616cd498cd','79edb72c861fa487ec63e14f9d10d0a55525d513','AGPL-3.0-only','not our replication','evidence-passport-template.md'])assert.ok(page.includes(value),value);
+ for(const value of ['Jean-Fran\u00e7ois Brisson','Before execution','After execution','Failure atlas','Contract vectors','baseline stronger','independent implementation','no automatic promotion'])assert.ok(template.includes(value),value);
+});
