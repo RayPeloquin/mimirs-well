@@ -9,14 +9,30 @@ function select(queue,now){
  const hour=Math.floor(now.getTime()/3600000);
  return ['assigned','exploratory'].map(k=>({lane:k,...queue[k][hour%queue[k].length]}));
 }
-async function discover(topic,now,fetcher=fetch){
+async function discover(topic,now,fetcher=fetch,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
  const url=new URL('https://api.crossref.org/works');
  url.searchParams.set('query.bibliographic',topic.query);
  url.searchParams.set('filter','from-pub-date:'+new Date(now.getTime()-90*86400000).toISOString().slice(0,10)+',until-pub-date:'+now.toISOString().slice(0,10));
  url.searchParams.set('rows',String(limit));
  url.searchParams.set('select','DOI,title,published,type');
  try{
- const response=await fetcher(url,{signal:AbortSignal.timeout(15000),redirect:'error',headers:{'User-Agent':'MimirsWell-Diogenes/0.1 (https://github.com/RayPeloquin/mimirs-well)'}});
+ const request=()=>fetcher(url,{signal:AbortSignal.timeout(15000),redirect:'error',headers:{'User-Agent':'MimirsWell-Diogenes/0.1 (https://github.com/RayPeloquin/mimirs-well)'}});
+ let response=await request();
+ // At most one retry. Honor Retry-After; never retry earlier than requested.
+ if(response.status===429){
+  const retryAfter=response.headers?.get?.('retry-after');
+  let delay=2000;
+  if(retryAfter!=null && retryAfter.trim()!==''){
+   const value=retryAfter.trim();
+   const ms=/^\d+$/.test(value)?Number(value)*1000:Date.parse(value)-Date.now();
+   if(Number.isFinite(ms))delay=Math.max(2000,ms);
+   else delay=Infinity;
+  }
+  if(delay<=15000){
+   await sleep(delay);
+   response=await request();
+  }
+ }
  if(!response.ok)throw Error('HTTP '+response.status);
  const body=await response.json();
  if(!Array.isArray(body?.message?.items))throw Error('Unexpected metadata response');
