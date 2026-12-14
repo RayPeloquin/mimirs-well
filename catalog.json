@@ -7233,10 +7233,10 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/skeptic-1.html",
     "source_urls": [],
     "ledger_url": "https://raypeloquin.github.io/mimirs-well/skeptic-divergence-ledger.html",
-    "ledger_updated": "2026-11-20",
+    "ledger_updated": "2026-12-14",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "b46f9424bf09de3a16f8b4d610fa75d19c11e82a5e75beb0a47864a9a533e65e"
+    "content_sha256": "804a4842531918fba6bf6babfecb51edc0ec31903689ca273d11237be9a38d8d"
   },
   {
     "id": "skipjack-lf-hover-feasibility",
@@ -8055,10 +8055,10 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/third-look.html",
     "source_urls": [],
     "ledger_url": "https://raypeloquin.github.io/mimirs-well/third-look-divergence-ledger.html",
-    "ledger_updated": "2026-11-20",
+    "ledger_updated": "2026-12-14",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "2c50a301944a7fd8b93f769dd10340d8e4123b9689256ffbbe49d04d1ccb0ee0"
+    "content_sha256": "090264d5c99d92396fc8c1e5fbe77db8a9496b668867f645670912d5008ef59a"
   },
   {
     "id": "thor-s-hammer",

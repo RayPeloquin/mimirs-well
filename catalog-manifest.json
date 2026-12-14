@@ -8,7 +8,7 @@
     "pending_review": 154,
     "ledger": 40
   },
-  "catalog_sha256": "3b344351e53aaff08fd4f2938d88f2402c0d7adb9b82856830fbb7ae61003c37",
+  "catalog_sha256": "fb2d137aa4077f551f02d1e0cdd746568b7f5e702c58a4af03269e3077710e0a",
   "hash_encoding": "UTF-8, LF; record hash is SHA-256 of JSON.stringify(record excluding content_sha256)",
   "policy": "publication-safety.html",
   "policy_version": "2026-11-23",
