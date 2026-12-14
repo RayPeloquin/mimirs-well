@@ -8,8 +8,8 @@
 window.WellEquationCores = {
   "skeptic-1": {
     evidence: "Ideal numerical mass–spring model; no measured hardware data",
-    source: "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/model.py",
-    sourceLabel: "SKEPTIC-1 model.py · spectrum() and matrices()",
+    source: "https://raypeloquin.github.io/mimirs-well/records/skeptic-1.html",
+    sourceLabel: "SKEPTIC-1 public record and reported model summary",
     equation: "lambda_i = eigenvalue_i(K, M)\nf_i = sqrt(lambda_i) / (2*pi)",
     statement: "Natural frequencies are calculated from the generalized stiffness–mass eigenvalues of an ideal three-mass model.",
     symbols: [

@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line);padding:35px 0 60px;color:var(--muted);f
 <p class="lead">What we intended. What actually happened. What else this might be useful for.</p>
 <p class="muted">SKEPTIC-1 explores whether a <strong>known, reversible change</strong> to a mechanical system can reveal information hidden in a passive measurement. The second question is an intervention—not a second guess.</p>
 <p class="kicker">Matter that asks a second question.</p>
-<div class="pillset"><span class="pill">Pilot 002 · SKEPTIC-1 v0.1</span><span class="pill">Numerical study · Reproducible code</span><span class="pill warn">No physical instrument or hardware validation</span></div>
+<div class="pillset"><span class="pill">Pilot 002 · SKEPTIC-1 v0.1</span><span class="pill">Numerical study · source package private</span><span class="pill warn">No physical instrument or hardware validation</span></div>
 </div>
 <section aria-labelledby="pilot-title"><div class="wrap">
 <div class="eyebrow">01 / One study, three questions</div>
@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--line);padding:35px 0 60px;color:var(--muted);f
 <p class="micro">Proposed transfer directions, not validated applications. Symmetry-breaking and experiment design have substantial prior art.</p></article>
 </div>
 <div class="notice"><strong>The divergence:</strong> “Probe it again” is not automatically informative. The <em>location and symmetry</em> of the probe matter. The failed center-brace control is an informative model result, not a failed physical prototype.</div>
-<figure style="max-width:880px;margin:28px 0 0"><img src="https://raw.githubusercontent.com/RayPeloquin/SKEPTIC-1/main/figures/architecture.png" alt="SKEPTIC-1 schematic: three masses connected by four springs between supports, with a reversible additional grounded brace on the first mass." width="1150" height="350" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border:1px solid var(--line);background:#e3eff1;border-radius:5px"><figcaption style="font-size:12px;color:var(--muted);margin-top:8px">Model architecture from the SKEPTIC-1 repository. This is a generated schematic, not a photograph of built hardware.</figcaption></figure>
+<p class="notice"><strong>Source availability:</strong> The model schematic and reproducibility package are in a private repository and are not available to public visitors. The public project record summarizes the reported model and its limits.</p>
 </div></section>
 <section aria-labelledby="numbers-title"><div class="wrap">
 <div class="eyebrow">02 / What the existing model actually shows</div>
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:35px 0 60px;color:var(--muted);f
 <article><strong>Asymmetric intervention</strong><p>A grounded brace at mass 1 distinguishes the modeled cases and raises local sensitivity rank.</p></article>
 <article><strong>Negative control · center brace</strong><p>The symmetric center intervention preserves ambiguity; changing a system is not necessarily an informative test.</p></article>
 </div>
-<p><a class="button main" href="https://github.com/RayPeloquin/SKEPTIC-1/blob/main/results/results.json">Inspect numerical results ↗</a><a class="button" href="https://github.com/RayPeloquin/SKEPTIC-1/blob/main/model.py">Read source model ↗</a><a class="button" href="combine.html?physical=skeptic-1">Plan a physical test ↗</a></p>
+<p><a class="button main" href="records/skeptic-1.html">Public record and reported results ↗</a><a class="button" href="combine.html?physical=skeptic-1">Plan a physical test ↗</a></p>
 </div></section>
 <section aria-labelledby="next-title"><div class="wrap">
 <div class="eyebrow">03 / The next experimental brick</div><h2 id="next-title">Prove the intervention is real.</h2>
@@ -85,10 +85,10 @@ footer{border-top:1px solid var(--line);padding:35px 0 60px;color:var(--muted);f
 <table aria-label="SKEPTIC-1 evidence provenance"><tbody>
 <tr><th>Project and version</th><td>SKEPTIC-1 v0.1 · original research pack dated 4 November 2026</td></tr>
 <tr><th>Ledger entry</th><td>Pilot 002 · prepared 20 November 2026; a documentation record, not a new experiment</td></tr>
-<tr><th>Original authorship</th><td>Designed and numerically modeled by Asteris Solenne / ChatGPT in response to Anubis's open-ended request; Anubis authorized publication. AI-assisted outside review supplied criticism. See the <a href="https://github.com/RayPeloquin/SKEPTIC-1/blob/main/AUTHORSHIP.md">authorship statement ↗</a>.</td></tr>
+<tr><th>Original authorship</th><td>Designed and numerically modeled by Asteris Solenne / ChatGPT in response to Anubis's open-ended request; Anubis authorized publication. AI-assisted outside review supplied criticism. See the <a href="records/skeptic-1.html">public record and contributor notes ↗</a>.</td></tr>
 <tr><th>Implemented today</th><td>Reduced-order numerical example; analytic and numerical sensitivity cross-checks; reflection-symmetry test; center-brace negative control; illustrative local profile fits</td></tr>
 <tr><th>Not implemented</th><td>A physical instrument, validated adaptive test policy, real sensor and actuation pipeline, field data, certified decision thresholds</td></tr>
-<tr><th>Reproduction</th><td><a href="https://github.com/RayPeloquin/SKEPTIC-1/blob/main/README.md">README &amp; instructions ↗</a> · <a href="https://github.com/RayPeloquin/SKEPTIC-1/blob/main/model.py">model.py ↗</a> · <a href="https://github.com/RayPeloquin/SKEPTIC-1/blob/main/requirements.txt">requirements ↗</a> · <a href="https://github.com/RayPeloquin/SKEPTIC-1/blob/main/results/spectra.csv">spectra.csv ↗</a></td></tr>
+<tr><th>Reproduction</th><td><a href="records/skeptic-1.html">Public record and reported model summary</a> · Source code, environment, and output files remain private and are not publicly available.</td></tr>
 <tr><th>Evidence status</th><td>Ideal-model calculations saved; physical performance unverified; no detection-rate or structural-safety claim</td></tr>
 <tr><th>Alternative applications</th><td>Hypotheses for transferable test-design principles only. No new use has been independently demonstrated.</td></tr>
 <tr><th>Guiding principle</th><td>Record the null result as carefully as the separation result. We do no harm.</td></tr>
@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--line);padding:35px 0 60px;color:var(--muted);f
 <details><summary>Does this establish a new diagnostic method?</summary><p>No. Boundary-condition changes, added-stiffness identification, symmetry-breaking, and optimal experiment design have established research histories. The numerical example supports this particular ideal-model illustration, not priority, general diagnostic accuracy, or patent novelty.</p></details>
 <details><summary>What should the next researcher check?</summary><p>Reproduce the existing source calculation, introduce realistic damping and sensor noise, pre-register a comparison between asymmetric, symmetric, random, fixed and passive measurements, and retain failed calibration and drift cases as first-class evidence.</p></details>
 </div></section>
-<section><div class="wrap"><div class="eyebrow">05 / The next question</div><h2>When the first answer is ambiguous,<br>change the question.</h2><p class="lead">Not every question breaks a symmetry. Not every experiment needs to succeed to teach us something. Record both.</p><a class="button main" href="https://github.com/RayPeloquin/SKEPTIC-1">Explore SKEPTIC-1 research ↗</a><a class="button" href="divergence-ledger.html">Read pilot 001 · KA PATCH ↗</a><a class="button" href="index.html#divergence-ledger">Return to the Ledger ↗</a></div></section>
+<section><div class="wrap"><div class="eyebrow">05 / The next question</div><h2>When the first answer is ambiguous,<br>change the question.</h2><p class="lead">Not every question breaks a symmetry. Not every experiment needs to succeed to teach us something. Record both.</p><a class="button main" href="records/skeptic-1.html">Open the public SKEPTIC-1 record ↗</a><a class="button" href="divergence-ledger.html">Read pilot 001 · KA PATCH ↗</a><a class="button" href="index.html#divergence-ledger">Return to the Ledger ↗</a></div></section>
 </main>
 <footer><div class="wrap">✳ &nbsp; Mimir’s Well · The Synthetic Court · <strong>We do no harm.</strong> &nbsp; <a href="legal.html">Legal &amp; Rights</a></div></footer>
 </body></html>

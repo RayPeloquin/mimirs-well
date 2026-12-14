@@ -22,7 +22,7 @@
     "status": "Ideal numerical model",
     "summary": "An asymmetric brace breaks the modeled ambiguity",
     "url": "skeptic-divergence-ledger.html",
-    "updated": "2026-11-20"
+    "updated": "2026-12-14"
   },
   {
     "number": 3,
@@ -102,7 +102,7 @@
     "status": "Overview only · no published tests",
     "summary": "Agreement between cameras must be measured.",
     "url": "third-look-divergence-ledger.html",
-    "updated": "2026-11-20"
+    "updated": "2026-12-14"
   },
   {
     "number": 11,

@@ -70,15 +70,6 @@
   "https://github.com/RayPeloquin/RAVEN-P1/blob/main/results/design-summary.json": "RAVEN-P1 · results/design-summary.json (GitHub)",
   "https://github.com/RayPeloquin/RAVEN-P1/blob/main/results/model-provenance.json": "RAVEN-P1 · results/model-provenance.json (GitHub)",
   "https://github.com/RayPeloquin/RAVEN-P1/blob/main/results/verification.json": "RAVEN-P1 · results/verification.json (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1": "SKEPTIC-1 repository on GitHub",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/AUTHORSHIP.md": "SKEPTIC-1 · AUTHORSHIP.md (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/README.md": "SKEPTIC-1 · README.md (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/SKEPTIC-1-Concept-and-Model-v0.1.pdf": "SKEPTIC-1 · SKEPTIC-1-Concept-and-Model-v0.1.pdf (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/build_report.py": "SKEPTIC-1 · build_report.py (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/model.py": "SKEPTIC-1 · model.py (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/requirements.txt": "SKEPTIC-1 · requirements.txt (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/results/results.json": "SKEPTIC-1 · results/results.json (GitHub)",
-  "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/results/spectra.csv": "SKEPTIC-1 · results/spectra.csv (GitHub)",
   "https://github.com/RayPeloquin/SPOTRECON-Parking-Scout": "SPOTRECON-Parking-Scout repository on GitHub",
   "https://github.com/RayPeloquin/SPOTRECON-Parking-Scout/blob/main/COURT-REVIEW.md": "SPOTRECON-Parking-Scout · COURT-REVIEW.md (GitHub)",
   "https://github.com/RayPeloquin/SPOTRECON-Parking-Scout/blob/main/README.md": "SPOTRECON-Parking-Scout · README.md (GitHub)",
@@ -86,8 +77,6 @@
   "https://github.com/RayPeloquin/T0-Quantum-State-Transfer/blob/main/README.md": "T0-Quantum-State-Transfer · README.md (GitHub)",
   "https://github.com/RayPeloquin/Temporal-Reflection-Chamber": "Temporal-Reflection-Chamber repository on GitHub",
   "https://github.com/RayPeloquin/Temporal-Reflection-Chamber/blob/main/README.md": "Temporal-Reflection-Chamber · README.md (GitHub)",
-  "https://github.com/RayPeloquin/Third-Look-Three-Camera": "Third-Look-Three-Camera repository on GitHub",
-  "https://github.com/RayPeloquin/Third-Look-Three-Camera/blob/main/README.md": "Third-Look-Three-Camera · README.md (GitHub)",
   "https://github.com/RayPeloquin/UI-Worlds-Adventurers-Forge": "UI-Worlds-Adventurers-Forge repository on GitHub",
   "https://github.com/RayPeloquin/UI-Worlds-Adventurers-Forge/blob/main/NOTICE.md": "UI-Worlds-Adventurers-Forge · NOTICE.md (GitHub)",
   "https://github.com/RayPeloquin/UI-Worlds-Adventurers-Forge/blob/main/docs/QUICKSTART.md": "UI-Worlds-Adventurers-Forge · docs/QUICKSTART.md (GitHub)",
@@ -272,5 +261,6 @@
   "https://patents.google.com/patent/US11381715B2/en": "US 11,381,715 B2, active screen-flash filtering",
   "https://www.nist.gov/itl/ai-risk-management-framework": "NIST AI Risk Management Framework official overview",
   "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final": "NIST SP 800-160 Vol. 2 Rev. 1 Cyber Resiliency Engineering Framework",
-  "https://www.nist.gov/programs-projects/concept-note-ai-rmf-profile-trustworthy-ai-critical-infrastructure": "NIST AI RMF Profile concept note for trustworthy AI in critical infrastructure"
+  "https://www.nist.gov/programs-projects/concept-note-ai-rmf-profile-trustworthy-ai-critical-infrastructure": "NIST AI RMF Profile concept note for trustworthy AI in critical infrastructure",
+  "https://ntrs.nasa.gov/api/citations/20210020739/downloads/FinalCopy.pdf": "Fault Detection and Diagnosis in Spacecraft Electrical Power Systems · direct NASA PDF"
 }
