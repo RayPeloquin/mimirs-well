@@ -7236,7 +7236,7 @@
     "ledger_updated": "2026-12-14",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "804a4842531918fba6bf6babfecb51edc0ec31903689ca273d11237be9a38d8d"
+    "content_sha256": "9216307adfe732567b002782fbd3b1649e5923227780332e0e71d43dafe282a1"
   },
   {
     "id": "skipjack-lf-hover-feasibility",
@@ -8058,7 +8058,7 @@
     "ledger_updated": "2026-12-14",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "090264d5c99d92396fc8c1e5fbe77db8a9496b668867f645670912d5008ef59a"
+    "content_sha256": "501a0a78d6fca82a0679a67353a32c0d81b25e358920f2066a74c0de444e5c19"
   },
   {
     "id": "thor-s-hammer",
