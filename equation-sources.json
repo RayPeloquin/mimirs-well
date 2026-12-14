@@ -1,8 +1,8 @@
 {
   "skeptic-1": {
     "evidence": "Ideal numerical mass–spring model; no measured hardware data",
-    "source": "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/model.py",
-    "sourceLabel": "SKEPTIC-1 model.py · spectrum() and matrices()",
+    "source": "https://raypeloquin.github.io/mimirs-well/records/skeptic-1.html",
+    "sourceLabel": "SKEPTIC-1 public record and reported model summary",
     "equation": "lambda_i = eigenvalue_i(K, M)\nf_i = sqrt(lambda_i) / (2*pi)",
     "statement": "Natural frequencies are calculated from the generalized stiffness–mass eigenvalues of an ideal three-mass model.",
     "symbols": [
@@ -65,7 +65,7 @@
     ],
     "caveat": "Faithful notation for scipy.linalg.eigh(K,M) and sqrt(vals)/(2*pi), not a separately printed equation in the original Python. No damping, friction, or sensor physics.",
     "witness_version": "2026-11-25-v2",
-    "reviewed_transcription_sha256": "171403329b2afa418b8093a7cb5581cc6643f303cb3c3ae9aa48cad82bda0a8e"
+    "reviewed_transcription_sha256": "c1130f0f00c017653ba9664739a894dccd03c74041a2e19a67826874376988ea"
   },
   "echo-rx": {
     "evidence": "Reduced theoretical mass-balance equation; no biological results",

@@ -7219,8 +7219,8 @@
     "id": "skeptic-1",
     "title": "SKEPTIC-1",
     "status": "Expanded record",
-    "evidence": "Published ideal model: three 0.1 kg masses connected by four nominal 1000 N/m springs. A 25% stiffness loss in either end spring produces the same unbraced frequencies: 11.431406672, 21.798818369, and 29.165501437 Hz.\n\nAdding a 500 N/m grounded brace at mass 1 separates the first modes: left-end loss 12.750896532 Hz; right-end loss 12.348867760 Hz; gap 0.402028772 Hz. A symmetric center brace leaves the two faults ambiguous, providing a negative control.\n\nStacking baseline and braced observations changes local sensitivity rank from 2 to 3 for left loss, right loss, and a uniform stiffness-scale nuisance. This is local identifiability within the selected three-parameter model, not proof of global identification.\n\nCommitted results report passed healthy-chain closed-form, analytic-versus-finite-difference sensitivity, and center-probe ambiguity checks. The source also includes reflection, failed-brace, and return-drift checks. This website update checked published outputs; it did not rerun the Python model.\n\nLimits: hardware is unbuilt; the adaptive policy and decision thresholds are not implemented or validated. No measured noise floor, repeatability, accuracy, cost, safety benefit, or statistical detection rate. Damping, friction, fixture mass, actuator hysteresis, and sensor-error physics are omitted. Uniform stiffness scale is not a validated temperature model. Wrong-hypothesis searches are local multistart optimizations, not certified global exclusions.",
-    "contributors": "Per AUTHORSHIP.md: Asteris Solenne / ChatGPT designed the concept and generated the numerical study, code, and report. Mr. Peloquin (Anubis) supplied the open-ended request and authorized publication, with no human technical design input for this concept. AI-assisted outside review supplied criticism; individual reviewers are not named in the provenance statement. This attribution does not exclude established human research, software dependencies, or the people who developed the AI systems.",
+    "evidence": "Published ideal model: three 0.1 kg masses connected by four nominal 1000 N/m springs. A 25% stiffness loss in either end spring produces the same unbraced frequencies: 11.431406672, 21.798818369, and 29.165501437 Hz.\n\nAdding a 500 N/m grounded brace at mass 1 separates the first modes: left-end loss 12.750896532 Hz; right-end loss 12.348867760 Hz; gap 0.402028772 Hz. A symmetric center brace leaves the two faults ambiguous, providing a negative control.\n\nStacking baseline and braced observations changes local sensitivity rank from 2 to 3 for left loss, right loss, and a uniform stiffness-scale nuisance. This is local identifiability within the selected three-parameter model, not proof of global identification.\n\nCommitted results report passed healthy-chain closed-form, analytic-versus-finite-difference sensitivity, and center-probe ambiguity checks. The source also includes reflection, failed-brace, and return-drift checks. This website update checked published outputs; it did not rerun the Python model.\n\nLimits: hardware is unbuilt; the adaptive policy and decision thresholds are not implemented or validated. No measured noise floor, repeatability, accuracy, cost, safety benefit, or statistical detection rate. Damping, friction, fixture mass, actuator hysteresis, and sensor-error physics are omitted. Uniform stiffness scale is not a validated temperature model. Wrong-hypothesis searches are local multistart optimizations, not certified global exclusions.\n\nPublic-source note: The SKEPTIC-1 source repository is private. Its code, results files, requirements, and report are not publicly accessible. This record summarizes the reported ideal-model results; public readers cannot inspect or independently reproduce the source package.",
+    "contributors": "The private repository's authorship statement attributes the concept, numerical study, code, and report to Asteris Solenne / ChatGPT. Mr. Peloquin supplied the open-ended request and authorized publication, with no human technical design input for this concept. AI-assisted outside review supplied criticism; individual reviewers are not named. The underlying authorship file is not publicly accessible.",
     "url": "index.html#design/skeptic-1",
     "record_status": "expanded",
     "evidence_types": [
@@ -7228,25 +7228,15 @@
     ],
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
-    "summary": "Matter that asks a second question. SKEPTIC-1 proposes a bench instrument that measures a mechanical system, applies a verified reversible stiffness probe, measures again, and checks return to baseline. The aim is to distinguish explanations that passive frequency measurements cannot separate. The published software demonstrates a reduced numerical example, not a working diagnostic system.",
-    "revision_note": "v0.1 — November 4, 2026. Public concept and ideal-model study. Source documentation reviewed November 16, 2026.",
+    "summary": "Matter that asks a second question. SKEPTIC-1 proposes a bench instrument that measures a mechanical system, applies a verified reversible stiffness probe, measures again, and checks return to baseline. The aim is to distinguish explanations that passive frequency measurements cannot separate. The ideal-model results are summarized here; the supporting source package is private and is not publicly accessible.",
+    "revision_note": "v0.1 — November 4, 2026. Public concept and ideal-model summary. Source documentation reviewed November 16, 2026; the source package remains private.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/skeptic-1.html",
-    "source_urls": [
-      "https://github.com/RayPeloquin/SKEPTIC-1",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/README.md",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/AUTHORSHIP.md",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/model.py",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/results/results.json",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/results/spectra.csv",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/requirements.txt",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/build_report.py",
-      "https://github.com/RayPeloquin/SKEPTIC-1/blob/main/SKEPTIC-1-Concept-and-Model-v0.1.pdf"
-    ],
+    "source_urls": [],
     "ledger_url": "https://raypeloquin.github.io/mimirs-well/skeptic-divergence-ledger.html",
     "ledger_updated": "2026-11-20",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "32032ea129fd110ca55c3e84d2525bf3bbe2ac1a5d17e7b752b46fbd41ba5b31"
+    "content_sha256": "b46f9424bf09de3a16f8b4d610fa75d19c11e82a5e75beb0a47864a9a533e65e"
   },
   {
     "id": "skipjack-lf-hover-feasibility",
@@ -7600,18 +7590,19 @@
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
     "summary": "A read-only energy-ledger audit adapter and synthetic power/thermal test bench, retained after a more complex warning predictor failed to improve the declared endpoint.",
-    "revision_note": "Archived outcome brief, October 21, 2026. Source reviewed November 17, 2026.",
+    "revision_note": "Archived outcome brief, October 21, 2026. Source links checked December 14, 2026.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/sr-margin-01-spacecraft-power-and-thermal-audit.html",
     "source_urls": [
       "https://ntrs.nasa.gov/citations/20240002420",
       "https://ntrs.nasa.gov/citations/20210020739",
-      "https://ntrs.nasa.gov/citations/20220002047"
+      "https://ntrs.nasa.gov/citations/20220002047",
+      "https://ntrs.nasa.gov/api/citations/20210020739/downloads/FinalCopy.pdf"
     ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "68377650e09f466ea6be39a875107f48b4781e865a7d83b5c44f1d105e30c616"
+    "content_sha256": "0f178da55a6b53e3f0906ec2699ff414779ea324fb6e0a2b6fa9ef0792fbf68a"
   },
   {
     "id": "stack-nv-sensor-family",
@@ -8050,8 +8041,8 @@
     "id": "third-look",
     "title": "Third-Look",
     "status": "Expanded record",
-    "evidence": "The public repository states that it currently contains the project overview only. Design documents, study materials, source code and test results have not yet been published there. There is no runnable implementation or installation procedure.\n\nThe overview does not establish measured performance or hardware validation. Camera count and proposed verification labels do not by themselves establish accuracy or clinical benefit.",
-    "contributors": "The public README does not identify individual design, study or implementation contributions. Project-specific attribution remains to be documented.",
+    "evidence": "The Third-Look source repository is private. Its README describes an overview only, with no runnable implementation or installation procedure. This Well record is the public project summary; design materials, study materials, source code, and test results are not publicly accessible from this page.\n\nThe overview does not establish measured performance or hardware validation. Camera count and proposed verification labels do not by themselves establish accuracy or clinical benefit.",
+    "contributors": "The source overview does not identify individual design, study, or implementation contributions. Project-specific attribution remains to be documented.",
     "url": "index.html#design/third-look",
     "record_status": "expanded",
     "evidence_types": [
@@ -8060,17 +8051,14 @@
     "publication_hold": "none",
     "publication_notice": "Standard public record; no technical-release approval implied.",
     "summary": "A three-camera concept and study exploring spatial agreement between views, landmark identity across views, and verification labels for interpreting observations.",
-    "revision_note": "Public repository overview reviewed November 17, 2026. No design or software release version is specified in the published README.",
+    "revision_note": "Private repository overview reviewed November 17, 2026. No design or software release version is specified in the source README; the public Well record is the visitor-accessible summary.",
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/third-look.html",
-    "source_urls": [
-      "https://github.com/RayPeloquin/Third-Look-Three-Camera",
-      "https://github.com/RayPeloquin/Third-Look-Three-Camera/blob/main/README.md"
-    ],
+    "source_urls": [],
     "ledger_url": "https://raypeloquin.github.io/mimirs-well/third-look-divergence-ledger.html",
     "ledger_updated": "2026-11-20",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "8143ae68fcc3577af2f1c050a341e8ca71e9c5c1544838efbbf86d27db5c5a7c"
+    "content_sha256": "2c50a301944a7fd8b93f769dd10340d8e4123b9689256ffbbe49d04d1ccb0ee0"
   },
   {
     "id": "thor-s-hammer",

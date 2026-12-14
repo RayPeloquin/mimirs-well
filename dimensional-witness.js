@@ -7,7 +7,7 @@
 const version="2026-11-25-v2";
 // Reviewed local transcription snapshots, not remote original file hashes.
 const sourcePins=Object.freeze({
-  "skeptic-1": "171403329b2afa418b8093a7cb5581cc6643f303cb3c3ae9aa48cad82bda0a8e",
+  "skeptic-1": "c1130f0f00c017653ba9664739a894dccd03c74041a2e19a67826874376988ea",
   "echo-rx": "d3bc0b1b6e23b6d22fbae02b62b49e95cc35f4d929992df4c0a9c35487a32687",
   "ghostglass": "884cd056681214e8063802314db07139ddbe021f3d4aae0c07bce4dd4086d716",
   "temporal-acoustics": "2308f4ee1e7b19591ab972ae8ab3b086e97c62769689e0512a811c3dfd8078bd",
