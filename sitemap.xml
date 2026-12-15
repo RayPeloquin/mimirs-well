@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://raypeloquin.github.io/mimirs-well/bench-demos.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/records/ac-cognition-engine.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/records/ac2-admissible-decision-architecture.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/records/acoustic-genome.html</loc></url>
@@ -390,6 +389,7 @@
   <url><loc>https://raypeloquin.github.io/mimirs-well/publication-safety.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/legal.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/combine.html</loc></url>
+  <url><loc>https://raypeloquin.github.io/mimirs-well/bench-demos.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/equation-bench.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/bagua-pattern-pairer.html</loc></url>
   <url><loc>https://raypeloquin.github.io/mimirs-well/flagglass.html</loc></url>
