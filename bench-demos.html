@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bench Demos — Mimir’s Well</title>
+  <meta name="description" content="A public gallery of cross-design demo concepts, runnable demonstrations, and evidence-bounded results from Mimir’s Well.">
+  <link rel="stylesheet" href="combine.css?v=20261123-pretest">
+  <style>
+    .demo-hero{min-height:265px}.demo-hero h1{font-size:clamp(2.8rem,7vw,5.4rem)}
+    .demo-hero p{max-width:720px}
+    .demo-page{max-width:920px;margin:36px auto 70px}
+    .collection-note{border-left:3px solid var(--gold);padding:14px 18px;background:#101e26;color:var(--muted)}
+    .demo-card{margin-top:30px;padding:clamp(18px,4vw,34px);border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#132630,#0b171e)}
+    .demo-status{display:inline-block;margin:0 0 14px;padding:5px 9px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .demo-card h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+    .pairing{color:var(--mint);font-size:1.05rem}
+    .demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+    .demo-panel{padding:18px;border:1px solid var(--line);border-radius:10px;background:#0a171e}
+    .demo-panel h3{font-size:1.18rem;margin:0 0 10px;color:var(--mint)}
+    .demo-panel p,.demo-panel li{color:var(--muted);font-size:.94rem}
+    .demo-panel ol,.demo-panel ul{padding-left:1.25rem;margin-bottom:0}
+    .demo-panel li+li{margin-top:8px}
+    .source-links{display:flex;flex-wrap:wrap;gap:10px 20px}
+    .demo-foot{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+    @media(max-width:680px){.demo-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Bench demos</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html">✳ <span>Mimir’s Well</span></a>
+      <div class="demo-nav"><a href="index.html#alchemists-bench">Back to the Well</a> · <a href="combine.html">Alchemist’s Bench</a></div>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <p><a href="research-cycle.html">Research cycle map: start here or find the next stage</a>.</p>
+    <header class="hero demo-hero">
+      <div>
+        <p class="meta">A public gallery for cross-design demonstrations</p>
+        <h1>Bench <em>Demos.</em></h1>
+        <p>See what a proposed combination would test, what has actually been built or run, and where the evidence stops.</p>
+      </div>
+    </header>
+    <div class="demo-page">
+      <p class="collection-note"><strong>Current collection:</strong> one proposed simulation demo. The NorthWorks × CRUCIBLE combination has not been built or run; no combined hardware, runnable demo, or result is available yet.</p>
+
+      <article class="demo-card" aria-labelledby="sensor-freshness-title">
+        <p class="demo-status">Proposed · simulation-only · not run</p>
+        <h2 id="sensor-freshness-title">Sensor Freshness Gate</h2>
+        <p class="pairing">NorthWorks Wireless LiDAR + mmWave Radar × CRUCIBLE</p>
+        <p>Could a controller avoid acting on stale, missing, or inconsistent observations? This proposed demo would replay synthetic LiDAR and mmWave streams through an offline autonomy test harness and show when each policy permits a simulated action or enters a safe hold.</p>
+
+        <div class="demo-grid">
+          <section class="demo-panel" aria-labelledby="walkthrough-title">
+            <h3 id="walkthrough-title">What the demo would show</h3>
+            <ol>
+              <li>Feed paired synthetic observation streams with timestamps, sequence numbers, and calibration identifiers.</li>
+              <li>Inject delayed, dropped, out-of-order, conflicting, and miscalibrated observations.</li>
+              <li>Compare last-value hold, an age-only gate, and a gate that also checks sequence, calibration, and cross-stream disagreement.</li>
+              <li>Display each decision and its trace: simulated action, safe hold or handoff, task completion, missed faults, and unnecessary holds.</li>
+            </ol>
+          </section>
+          <section class="demo-panel" aria-labelledby="pilot-title">
+            <h3 id="pilot-title">Proposed pilot rule</h3>
+            <p>Freeze 40 seeded traces: 20 clean and 20 with faults. Any simulated action authorized from an invalid observation fails this screening pilot. The target is at least 18/20 correct holds on fault traces and no more than 2/20 unnecessary holds on clean traces. Report task completion and every paired outcome.</p>
+            <p>These are proposed screening thresholds, not a safety standard or a reliability estimate. A larger study would be needed to estimate performance.</p>
+          </section>
+          <section class="demo-panel" aria-labelledby="basis-title">
+            <h3 id="basis-title">What the source records support</h3>
+            <p>NorthWorks reports a creator demonstration displaying wireless LiDAR scans and mmWave motion detections together on an Android device. Its record says calibration, protocol, and scale details were inferred; independent accuracy and integration validation are not established.</p>
+            <p>CRUCIBLE reports synthetic rover and quadrotor simulation, replay, and contract checks. Its record does not establish hardware validity or field reliability.</p>
+          </section>
+          <section class="demo-panel" aria-labelledby="boundary-title">
+            <h3 id="boundary-title">Evidence boundary</h3>
+            <p>This is a proposed crossover, not a demonstrated integration. The pilot uses synthetic streams and simulation only; it does not connect NorthWorks hardware, control a physical vehicle, or establish sensor accuracy, operational safety, or readiness.</p>
+            <p><strong>Demo artifacts:</strong> no runnable combined code, trace set, or measured result has been published.</p>
+          </section>
+        </div>
+
+        <div class="demo-foot">
+          <p><strong>Source records</strong></p>
+          <p class="source-links"><a href="records/northworks-lab-wireless-lidar-mmwave-radar.html">NorthWorks project record</a><a href="records/crucible.html">CRUCIBLE project record</a><a href="combine.html">Open the Alchemist’s Bench</a></p>
+          <p>Future entries can add a runnable demo, versioned inputs, source code, observed outputs, and limitations while keeping proposals distinct from executed results.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">Mimir’s Well · Mr. Peloquin, Ms. Asteris Solenne and The Court of the Synthetic</footer>
+</body>
+</html>
