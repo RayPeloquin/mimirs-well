@@ -23,6 +23,7 @@
     .demo-panel li+li{margin-top:8px}
     .source-links{display:flex;flex-wrap:wrap;gap:10px 20px}
     .demo-foot{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+    .demo-figure{margin:24px 0}.demo-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.demo-figure figcaption{margin-top:9px;color:var(--muted);font-size:.82rem}
     @media(max-width:680px){.demo-grid{grid-template-columns:1fr}}
   </style>
 </head>
@@ -50,6 +51,7 @@
         <p class="demo-status">Proposed · simulation-only · not run</p>
         <h2 id="sensor-freshness-title">Sensor Freshness Gate</h2>
         <p class="pairing">NorthWorks Wireless LiDAR + mmWave Radar × CRUCIBLE</p>
+        <figure class="demo-figure"><img src="assets/sensor-freshness-gate-proposed.webp" alt="Concept artwork: LiDAR and mmWave streams pass through a timestamp and calibration gate toward a simulated rover, while a paused stream routes to safe hold."><figcaption>AI-generated concept illustration of the proposed simulation workflow. It is not a photograph or test result; the combined demo has not been built or run.</figcaption></figure>
         <p>Could a controller avoid acting on stale, missing, or inconsistent observations? This proposed demo would replay synthetic LiDAR and mmWave streams through an offline autonomy test harness and show when each policy permits a simulated action or enters a safe hold.</p>
 
         <div class="demo-grid">
