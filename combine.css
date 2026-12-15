@@ -18,6 +18,7 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .site-header { border-bottom: 1px solid var(--line); background: #0b171e; }
 nav { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.bench-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 nav a { font-size: .87rem; }
 .brand { display: flex; align-items: center; gap: .45rem; font: 1.38rem Georgia, serif; text-decoration: none; }
 .brand span { color: var(--text); }
