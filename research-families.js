@@ -87,8 +87,18 @@
       patterns: [/community|golden ratio|charlotte school|small farm|city|district|market|tower|mansion|pyramid|fortress|adventurer|world|education|teacher|learning|accessib|recipe pucks|p[a-z]*wtucket|florida space coast|judgment|mimir’s well|olympus floor model|visitor|home|em[b]?er\b|social/i]
     }
   ];
+  // Specific curation overrides broad title-pattern matches when a record’s
+  // primary research question does not fit every matching family label.
+  const familyOverrides = new Map([
+    ['bridle-1 — monolithic cellular aerospike', ['aerospace-propulsion']],
+    ['aether shroud', ['field-protection']],
+    ['aether-latch memory', ['materials-making']],
+    ['cortex — neural bioreactor', ['clinical-care', 'living-systems']]
+  ]);
   function familyIdsFor(title) {
     const text = String(title || '');
+    const curated = familyOverrides.get(text.toLowerCase());
+    if (curated) return curated.slice();
     return families.filter(f => f.patterns.some(re => re.test(text))).map(f => f.id);
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { families, familyIdsFor };
