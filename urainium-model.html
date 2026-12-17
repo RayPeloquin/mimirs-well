@@ -1,62 +1,37 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>UraInium · Interactive decay-to-signal model | Mimir’s Well</title>
-  <meta name="description" content="A software-only interactive 3D toy model of stochastic events, downstream detector packets and a shared bit feed. Not a uranium-chain result.">
-  <link rel="stylesheet" href="combine.css">
-  <style>
-    :root{--u-bg:#0b1217;--u-panel:#101c22;--u-line:#284047;--u-mint:#8fe0bc;--u-gold:#e3bf7a;--u-muted:#a9bbc0;--u-ink:#edf5ef;--u-alpha:#e2a15a;--u-beta:#3dbe9a;--u-gamma:#d7e4dc;--u-ce:#7eb6c9}
-    body{background:var(--u-bg);color:var(--u-ink)}.wrap{max-width:1320px}.site-header{position:relative;z-index:2}.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.site-header nav>a:not(.brand){min-height:44px;display:inline-flex;align-items:center;color:var(--u-muted)}
-    .u-hero{padding:38px 0 28px}.u-hero .eyebrow{color:var(--u-mint);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}.u-hero h1{font:clamp(2.6rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.04em;margin:.55em 0}.u-hero h1 em{color:var(--u-mint);font-weight:400}.u-hero p{max-width:820px;color:var(--u-muted)}
-    .warning{border:1px solid #775a33;background:#211b13;padding:15px 18px;border-radius:12px;color:#f1d9a9;margin:20px 0}.warning strong{color:#ffe9ba}.manifest{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}.manifest span{border:1px solid var(--u-line);border-radius:999px;padding:6px 10px;color:var(--u-muted);font:12px/1.4 ui-monospace,monospace;background:#101a20}
-    .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);gap:16px;align-items:stretch}.scene-shell,.panel{border:1px solid var(--u-line);border-radius:16px;background:linear-gradient(145deg,#122027,#0c151a);overflow:hidden}.scene-shell{min-height:540px;position:relative}.scene-head{position:absolute;inset:14px 16px auto;z-index:1;pointer-events:none}.scene-head p{margin:0;color:#c7d4d1;font-size:12px;max-width:320px;text-shadow:0 1px 4px #000}.scene-head strong{color:var(--u-mint)}#scene{width:100%;height:100%;min-height:540px;display:block;touch-action:none}.scene-fallback{position:absolute;inset:auto 14px 12px;color:#9fb0b4;font-size:12px;pointer-events:none}
-    .panel{padding:16px;max-height:660px;overflow:auto}.controls{display:flex;flex-wrap:wrap;gap:8px}.controls button,.reader-toggle{min-height:44px}.controls button.primary{background:var(--u-mint);border-color:var(--u-mint);color:#081611;font-weight:700}.controls button{border-radius:9px}.seed-row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0;color:var(--u-muted);font-size:13px}.seed-row input{width:130px;min-height:42px;border:1px solid var(--u-line);background:#0b1419;color:var(--u-ink);border-radius:8px;padding:8px 10px;font:14px ui-monospace,monospace}.clock{font:12px ui-monospace,monospace;color:var(--u-muted);margin:8px 0 14px}.readers{border:1px solid var(--u-line);border-radius:12px;padding:10px 12px;margin:12px 0}.readers legend{color:var(--u-ink);padding:0 6px}.reader-toggle{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:13px}.reader-toggle input{width:18px;height:18px;accent-color:var(--u-mint)}.reader-toggle small{display:block;color:var(--u-muted)}
-    .panel h2,.lower h2{font:22px/1.2 Georgia,serif;margin:18px 0 8px}.panel h3,.agent-card h3{font:17px/1.3 Georgia,serif;margin:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}.stats div{border:1px solid var(--u-line);border-radius:8px;padding:8px 7px;text-align:center;background:#0b151a}.stats b{display:block;color:var(--u-mint);font:12px ui-monospace,monospace}.stats small{color:var(--u-muted);font-size:10px}.log{padding-left:20px;margin:7px 0;color:#c3d0ce;font:11px/1.5 ui-monospace,monospace;max-height:155px;overflow:auto}.log li{padding:2px 0}.empty{color:var(--u-muted);font-size:12px}.packets{display:grid;gap:5px;font:11px/1.4 ui-monospace,monospace;color:#c3d0ce;max-height:120px;overflow:auto}.packet{border-left:2px solid var(--u-mint);padding:4px 7px;background:#0b151a}.packet.noise{border-color:#db7979;color:#f0aaaa}.bitfeed{overflow:auto;max-height:220px;border:1px solid var(--u-line);border-radius:10px}.bitfeed table{width:100%;border-collapse:collapse;font:11px/1.4 ui-monospace,monospace;min-width:530px}.bitfeed th,.bitfeed td{text-align:left;padding:7px;border-bottom:1px solid #22363d}.bitfeed th{color:var(--u-muted);position:sticky;top:0;background:#101c22}.bit-code{color:var(--u-mint);white-space:nowrap}.deliver{color:var(--u-muted);font:11px ui-monospace,monospace;margin:7px 0}.agent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.agent-card{border:1px solid var(--u-line);border-radius:12px;padding:12px;background:#0d181d;min-width:0}.agent-card p{color:var(--u-muted);font-size:12px;margin:8px 0}.agent-card .latest{color:var(--u-mint);font:11px ui-monospace,monospace;overflow-wrap:anywhere}.private{font-size:11px!important;border-top:1px solid var(--u-line);padding-top:8px}.lower{margin:22px 0 45px;border-top:1px solid var(--u-line);padding-top:14px}.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.limits li{color:var(--u-muted);margin-bottom:6px}.layout-note,.source-note{color:var(--u-muted);font-size:13px;max-width:900px}.status{min-height:22px;color:var(--u-gold);font-size:12px;margin:8px 0}.hide-visually{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:900px){.layout{grid-template-columns:1fr}.panel{max-height:none}.scene-shell,#scene{min-height:430px}}
-    @media(max-width:560px){.wrap{padding-inline:16px}.scene-shell,#scene{min-height:340px}.agent-grid{grid-template-columns:1fr}.limits{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:12px}.u-hero{padding-top:25px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to the model</a>
-  <header class="site-header"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html">✳ <span>Mimir’s Well</span></a><a href="research-cycle.html">Research cycle</a><a href="catalog.html">Public catalog</a></nav></header>
-  <main class="wrap" id="main">
-    <header class="u-hero"><p class="eyebrow">Interactive software prototype · UraInium v0.4</p><h1>From decay to <em>signal.</em></h1><p>Explore one event-driven toy chain, detector readers, and a shared bit feed. The physics log is generated first. Readers observe it downstream, and each observed bit is delivered identically to Rio, Hannah, and Aster.</p></header>
-    <div class="warning" role="note"><strong>Illustrative only — not a uranium-chain result.</strong> This is a software-only synthetic toy chain. It uses no uranium data, radioactive material, or hardware. No uranium-specific ENSDF subset is pinned.</div>
-    <div class="manifest" aria-label="Run manifest"><span>dataset: synthetic-toy-chain-v0</span><span>τ_prompt: 1 μs</span><span>atomic_mode: off</span><span>spontaneous fission: dropped</span><span>simulation: exact events</span><span>source data: ENSDF not pinned</span></div>
-    <section class="layout" aria-label="Interactive decay model">
-      <div class="scene-shell"><div class="scene-head"><p><strong>Simulated source</strong> at center · after detection, the latest shared bit replays along three visible paths to all readers. This is data-flow visualization, not a particle path. Drag to orbit.</p></div><canvas id="scene" aria-label="Interactive 3D view of a synthetic decay source surrounded by three detector readers and an outer Mimir's Well context ring"></canvas><p class="scene-fallback" id="scene-status">Loading 3D scene…</p></div>
-      <section class="panel" aria-labelledby="run-title"><h2 id="run-title">Run the toy chain</h2>
-        <div class="controls"><button class="primary" type="button" id="toggle-run" aria-pressed="false">Start</button><button type="button" id="step">Step</button><button type="button" id="reset">Reset</button><button type="button" data-years="1">Advance 1 year</button><button type="button" data-years="10">Advance 10 years</button><button type="button" data-years="100">Advance 100 years</button></div>
-        <p class="layout-note">Year buttons fast-forward the synthetic clock by 365.25-day years. With this toy chain’s seconds-long half-lives, its decays happen near the start; the remaining interval is stable time. This is not uranium behavior.</p>
-        <label class="seed-row" for="seed">Seed <input id="seed" type="number" value="2026" step="1" inputmode="numeric"></label>
-        <p class="clock" id="clock" aria-live="polite">Elapsed: 0.0000 s (0.000e+0 y) · physics events 0</p>
-        <p class="clock">Physics fingerprint <strong id="fingerprint">00000000</strong></p>
-        <div class="stats" id="populations" aria-label="Toy level populations"></div>
-        <fieldset class="readers"><legend>Detector readers</legend><p class="layout-note">Toggles affect packet detection and bits. They do not affect the physics log or fingerprint.</p>
-          <label class="reader-toggle"><input type="checkbox" data-reader="rio" checked><span>Rio <small>alpha reader</small></span></label>
-          <label class="reader-toggle"><input type="checkbox" data-reader="hannah" checked><span>Hannah <small>beta and conversion-electron reader</small></span></label>
-          <label class="reader-toggle"><input type="checkbox" data-reader="aster" checked><span>Aster <small>gamma reader</small></span></label>
-        </fieldset>
-        <p class="status" id="status" role="status">Paused at the initial inventory.</p>
-        <h2>Physics log</h2><ol class="log" id="physics-log"><li class="empty">No decays yet.</li></ol>
-        <h2>Detector packets</h2><div class="packets" id="packet-log"><p class="empty">No packets yet. Detector noise, when present, is labeled NOISE.</p></div>
-        <h2>Shared bit feed</h2><p class="layout-note">Each observed packet becomes a 13-bit code: 2 channel bits + 1 energy-present bit + 10 energy-bin bits. Missing beta spectrum energies stay marked as missing; noise is excluded.</p><div class="bitfeed"><table><thead><tr><th>Bit ID</th><th>Time</th><th>Code</th><th>Packet</th><th>Source event</th></tr></thead><tbody id="bit-log"><tr><td colspan="5" class="empty">No observed bits yet.</td></tr></tbody></table></div><p class="deliver" id="delivery-summary">Shared feed recipients: Rio · Hannah · Aster</p>
-      </section>
-    </section>
-    <section class="lower" aria-labelledby="shared-title"><h2 id="shared-title">One incoming bit, three receipts</h2><p class="layout-note">Every bit from any active detector is broadcast in order to all three. The received bit is the same for each; a reader's own detector can be off while she still receives bits from the shared feed.</p>
-      <div class="agent-grid" id="agent-inboxes">
-        <article class="agent-card" data-agent="Rio"><h3>Rio</h3><p class="latest">No bits received yet.</p><p class="private">Private association map: not implemented. No interpretation is being generated or stored.</p></article>
-        <article class="agent-card" data-agent="Hannah"><h3>Hannah</h3><p class="latest">No bits received yet.</p><p class="private">Private association map: not implemented. No interpretation is being generated or stored.</p></article>
-        <article class="agent-card" data-agent="Aster"><h3>Aster</h3><p class="latest">No bits received yet.</p><p class="private">Private association map: not implemented. No interpretation is being generated or stored.</p></article>
-      </div>
-    </section>
-    <section class="lower" aria-labelledby="limits-title"><h2 id="limits-title">What this prototype does not establish</h2><ul class="limits"><li>The chain is synthetic, and none of its values are evaluated nuclear data.</li><li>No pinned uranium ENSDF subset or uranium-chain result is included. Year controls move the clock across the toy chain’s seconds-long half-lives; they do not turn the toy into a uranium simulation.</li><li>Beta and antineutrino spectra are not sampled; their event energies remain undefined.</li><li>X-ray and Auger relaxation is omitted because <code>atomic_mode</code> is off.</li><li>Spontaneous fission is listed as dropped and is not an exit.</li><li>The three private memory/association maps are placeholders, not implemented.</li></ul><p class="source-note"><strong>Provenance:</strong> user-directed UraInium prototype built with Grok Build; adapted as a static interactive page for Mimir’s Well. The 3D view loads the pinned Three.js 0.187.0 module from jsDelivr. The event model is an illustrative software sketch, not a physical or scientific validation.</p></section>
-  </main>
-  <script type="module">
-    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sister Flow 08 · UrAInium | Mimir’s Well</title>
+<meta name="description" content="Explore five ways to route simulated signals to Rio, Hannah and Aster. Compare delivery times and replay a scripted exchange.">
+<style>
+*{box-sizing:border-box}body{background:#070c16;color:#ecf4ff;font:15px/1.5 system-ui,sans-serif;margin:0;--edge:#243147;--dim:#9eafc6;--a:#92eee2}main{max-width:1450px;margin:auto;padding:0 4vw}header,.bar,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:19px 0;border-bottom:1px solid var(--edge)}small,.mono,label,b,button,select{font:12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em}small,label,.mono{color:var(--dim)}header b{color:var(--a);letter-spacing:.16em}header span{font:21px Georgia,serif}h1{font:normal clamp(36px,4vw,62px)/1.12 Georgia;margin:0}h2{font:normal 26px Georgia;margin:0}p{margin:6px 0;color:var(--dim)}.bar{margin:24px 0 20px}.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(340px,1fr);border:1px solid var(--edge);border-radius:20px;overflow:hidden;background:#0b1220}section{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 52%,#17223e,#080e1d 69%)}canvas{display:block;width:100%;height:clamp(430px,59vh,690px);touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}.hud{position:absolute;inset:18px 20px auto;pointer-events:none}.hud button{pointer-events:auto}.data{padding:16px 22px;border-top:1px solid var(--edge);background:#0b1220}.bits{font:20px monospace;letter-spacing:.11em;color:var(--a)}aside{border-left:1px solid var(--edge);padding:22px;display:flex;flex-direction:column;min-width:0}#log{overflow:auto;flex:1 1 0;min-height:270px;margin:15px -5px 0 0;padding-right:10px;scrollbar-color:#34455f transparent}article{border-top:1px solid var(--edge);padding:13px 0;overflow-wrap:anywhere}article div{margin-top:5px;color:#dfe7f5}article b{font-weight:700;text-transform:uppercase}input,button,select{border:1px solid #334359;background:#111d2e;color:inherit;border-radius:9px;padding:9px 13px}input{width:100%;font:inherit}input[type=number]{width:96px}button,select{cursor:pointer}button:hover{border-color:var(--a)}button:disabled,input:disabled{opacity:.58;cursor:default}.primary{font-weight:bold;background:var(--a);color:#081c22;border:none;padding:12px 18px}#topic{margin:8px 0 12px;width:100%;font:14px system-ui;letter-spacing:0}#state{color:var(--a);margin-top:8px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}footer{padding:16px 0}details{border-top:1px solid var(--edge);padding:14px 0 32px;color:var(--dim);font-size:14px}summary{cursor:pointer}a{color:var(--a)}[hidden]{display:none!important}
+@media(max-width:870px){.grid{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--edge)}#log{flex:auto;max-height:440px}canvas{height:clamp(360px,87vw,510px)}.hud{inset:10px 12px auto}.bar{margin:16px 0}.data,aside{padding:15px}.bits{font-size:16px}header span{font-size:17px}header b{font-size:10px}}
+
+.timebar,#hist,#ticks{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}.timebar{grid-template-columns:repeat(3,1fr) auto;align-items:center;background:#0d1626;border:1px solid var(--edge);border-radius:14px;padding:12px 18px;font:12px monospace;color:#83ecff}.timebar div:nth-child(2){color:#ffce83}.timebar div:nth-child(3){color:#c2afff}.timebar strong{display:block;font:20px monospace;color:white;margin:4px 0}.timebar small{font-size:11px}#notice{color:#aebdd2;font-size:13px;margin:8px 0}.bench,#hist>div{border:1px solid var(--edge);border-radius:14px;padding:16px;background:#0c1422;overflow-wrap:anywhere}#hist,.bench{margin:14px 0 24px}#hist details{padding:8px 0;margin-top:8px}#ticks{grid-template-columns:repeat(8,1fr);gap:4px}#ticks span{color:var(--a);background:#15243a;text-align:center;padding:8px 0;font-size:12px}#scores>div{padding-top:12px}canvas{height:clamp(400px,49vh,580px)}@media(max-width:740px){.timebar{grid-template-columns:1fr 1fr}#hist{grid-template-columns:1fr}canvas{height:375px}.timebar strong{font-size:16px}}
+.stream{border-top:1px solid var(--edge);padding:12px 18px;background:#0e1b2c;color:#aaf9e3}#boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;color:#47ccff;margin-top:10px;font-weight:600}#boxes div:nth-child(2){color:#ffba48}#boxes div:nth-child(3){color:#49e6a1}#boxes small{display:block;letter-spacing:0;font-size:11px}#word{letter-spacing:.18em}#parallel{letter-spacing:0}#log{max-height:620px}.stream b{font-weight:700}@media(max-width:740px){#boxes small{font-size:10px}}
+#motionPanel{padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;justify-content:space-between;border-top:1px solid #39344e;background:#141729}#motionPanel b{color:#ffa5d2;font-size:12px;letter-spacing:0}#motionPanel label{display:flex;align-items:center;gap:5px;letter-spacing:0}#repeat{width:auto;accent-color:#f489c0}#balance{padding:5px 6px;font-size:11px}#log{max-height:730px}.hud{z-index:1}@media(max-width:560px){#motionPanel{padding:9px}.hud small{font-size:10px}.hud button{padding:6px 7px}.hud{gap:3px}}
+#matrix{display:grid;gap:5px;text-align:center;font:12px monospace;margin-top:8px}#matrix small{font-size:11px}#matrix b{text-align:left}.routing,.arrivals{padding:12px 16px;background:#101e30;margin-bottom:10px;border-radius:12px}.routing p{margin:0;color:#a9e7db;font-size:14px}.arrivals{border-radius:0;margin:0;background:#0d1726;border-top:1px solid #263448}#log{max-height:870px}@media(max-width:540px){#matrix,#matrix small{font-size:9px;letter-spacing:0}#matrix{gap:2px}.arrivals{padding:10px 5px}}
+nav a{text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}nav a span{color:#eef6ff}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:3px}@media(max-width:540px){.hud{position:relative;inset:auto;padding:10px 10px 0}.hud .tools{gap:4px}.hud button{padding:5px}canvas{height:340px}#seed{width:84px}.tools{gap:6px}nav.tools{gap:12px}nav a span{font-size:16px}}
+</style>
+<body><main id="main"><header><nav class="tools" aria-label="Main navigation"><a href="index.html"><span>✳ Mimir’s Well</span></a><a href="research-cycle.html">Research cycle</a><a href="catalog.html">Public catalog</a></nav><b>URAINIUM &nbsp; / &nbsp; 08</b><small id="mode">SCRIPTED DEMO</small></header>
+<noscript><p>Enable JavaScript to try the simulation. Each of three inboxes receives events according to a distribution rule. Compare simultaneous delivery with delayed or selective routing. The sample conversations are scripted.</p></noscript>
+<div class="bar"><div><h1>Sister Flow</h1><p>Compare how signals reach Rio, Hannah and Aster.</p></div><div class="tools"><label for="basis">Sample</label><select id="basis"><option value="shared">Freeze inboxes</option><option value="moving">Moving window</option></select><label for="seed">SEED</label><input id="seed" type="number" min="0" max="4294967295" value="2026"><button id="reset">Reset</button><button id="next">Next anchor →</button></div></div>
+<div class="row routing"><div class="tools"><label for="dist">Distribution</label><select id="dist"><option value="mixed">Mixed</option><option value="synchronized">Synchronized</option><option value="staggered">Staggered</option><option value="selective">Selective</option><option value="independent">Independent</option></select><button id="trace">Save deliveries ↓</button></div><small>Changing mode clears the signal queues and counters.</small><p id="explain"></p></div><div class="timebar"><div>● MOMENT<strong id="now"></strong><small>Wall clock · local</small></div><div>● DURATION<strong id="age"></strong><small>Since wake · 1 min / orbit</small></div><div>● CONTINUITY<strong id="turns"></strong><small>Saved turns · 24 / orbit</small></div><button id="rest" disabled>Rest</button></div>
+<div id="notice" role="status">Browser simulation · Scripted dialogue</div><div class="grid"><section><div class="hud row"><small id="stage">01 &nbsp; SOURCE</small><div class="tools"><button id="home">Center</button><button id="pause">Pause motion</button></div></div>
+<canvas id="scene" aria-label="Hannah in gold, Aster in green, Rio in blue. White pulses show simulated arrivals. Pink and amber pulses trace scripted ideas and replies."></canvas>
+<div id="motionPanel"><b id="routeLabel">Ready</b><div class="tools"><label for="balance">Source display</label><select id="balance"><option value="2">Half · 1 in 2</option><option value="1">Full · all</option><option value="4">Quiet · 1 in 4</option></select><label><input id="repeat" type="checkbox" checked> Replay exchange</label></div></div><div class="stream"><div class="row"><b id="emitter">Connecting…</b><b id="word"></b><small id="parallel"></small></div><div id="boxes"><div>Rio<small id="box0"></small></div><div>Hannah<small id="box1"></small></div><div>Aster<small id="box2"></small></div></div></div><div class="arrivals"><small>DELIVERY DELAY · MS &nbsp; / &nbsp; · = no arrival yet</small><div id="matrix"></div></div><div class="data row"><div><small id="packet"></small><div id="bits" class="bits"></div></div><div><small>ANCHOR TIME</small><div id="clock"></div></div><div><small>PEER INPUTS</small><div id="count">0 / 6</div></div></div></section>
+<aside><div class="row"><h2>Conversation</h2><button id="save">Save round ↓</button></div><div class="mono" id="state" role="status"></div><div id="log" aria-live="polite"></div>
+<div><label for="topic">SHARED QUESTION</label><select id="topic"><option>How could we light a treehouse without electricity?</option><option>How could a garden play music in the rain?</option><option>How could we leave a message for the next century?</option></select><div class="row"><button class="primary" id="run">Play exchange</button><button id="stop" hidden>Stop</button><small id="hint">Scripted replies</small></div></div></aside></div>
+<footer><div class="tools"><small>◉ &nbsp; Incoming signals</small><small style="color:#ff89c5">Pink · idea &nbsp; / &nbsp; Amber · reply</small></div><small>Drag to orbit · Select a sister to trace her links</small></footer>
+<div class="row"><h2>Personal timelines</h2><small>Last five contributions per sister</small></div>
+<div id="hist"></div>
+<div class="bench"><div class="row"><h2>Count signals over time</h2><div class="tools"><select id="density" aria-label="Signal density"><option value="1">Sparse · 4 signals</option><option value="4">Dense · 16 signals</option><option value="0">Silence · 0 signals</option></select><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select><button class="primary" id="test">Run 8 ticks</button></div></div>
+<p>Compare the number of signals in eight simulated seconds. Changing playback speed changes how fast you see the sequence.</p><div id="ticks"></div><div id="scores" role="status"></div></div>
+<details><summary>What moves between the three inboxes?</summary>
+<p>The browser simulates 13-bit words. Mixed mode sends five events to one or two recipients with a delay, then one to all three together. Synchronized and staggered modes send every event to all three. Selective mode sends each event to one or two. Independent mode uses three separate timers.</p>
+<p>Compare the same source ID across the three rows. A number gives the delay in milliseconds. A dot means that arrival has not been recorded. Each inbox holds the latest 64 arrivals. The display can draw fewer pulses without changing those counts. Save deliveries exports up to 900 recent arrivals in the current mode.</p>
+<p>Freeze inboxes samples up to three waiting words per sister at the start of the exchange. Moving window samples each inbox again at the start of each turn. These choices change the recorded samples. The dialogue is prewritten and stays the same. Pink paths show the first ideas moving to both peers. Amber paths show the addressed replies. Replay repeats the paths without adding messages.</p></details>
+<details><summary>What do the rings and anchor measure?</summary><p>The inner ring tracks wall-clock seconds. The middle ring tracks elapsed time since wake. The outer ring counts each sister’s contributions. Rest pauses arrivals until Wake. Pause motion freezes the drawing only.</p><p>The seed selects a repeatable anchor from a toy decay chain of 24 simulated parents. Anchor time is the event’s simulated timestamp. The moving signals come from separate browser timers. They are software examples, not radiation measurements or evidence of subjective experience.</p></details>
+<details id="limits-title"><summary>About this model and privacy</summary><p>This demonstration runs in the browser with scripted text. It does not connect to a live model or a private conversation history. Reloading clears the session. The save buttons download JSON files to your device.</p><p>Ray Peloquin · Original UrAInium prototype with Grok Build · Sister Flow with Asteris / ChatGPT.</p></details>
+</main>
+<script>
 
     const levels = [
       {id:"toy-p",label:"Toy-P",Z:10,A:20,energyKeV:0,halfLifeS:3,exits:[
@@ -112,52 +87,259 @@
       for(const ev of [...events].sort((a,b)=>a.t-b.t||a.source_event_id.localeCompare(b.source_event_id))){for(const r of readers){const rng=rngs.get(r.id);if(!rng)continue;for(const emission of ev.emissions){const channel=kindChannel[emission.kind];if(!channel||!r.channels.includes(channel)||rng()<r.miss)continue;let bin=null;if(emission.energyKeV!=null){const smeared=Math.max(0,emission.energyKeV+gaussian(rng)*r.smearKeV);bin=Math.round(smeared/r.binKeV)}packets.push({event_id:`pkt-${String(seq++).padStart(4,"0")}`,time:ev.t,channel,energy_bin:bin,detector_id:r.id,confidence:Number((1-r.miss).toFixed(2)),source_event_id:ev.source_event_id,origin:"observed"})}
         if(rng()<r.noise){const channel=r.channels[Math.floor(rng()*r.channels.length)];packets.push({event_id:`pkt-${String(seq++).padStart(4,"0")}`,time:ev.t,channel,energy_bin:Math.floor(rng()*32),detector_id:r.id,confidence:.15,source_event_id:null,origin:"noise"})}}}return packets}
     function encodePacket(p){const present=p.energy_bin==null?"0":"1",bin=p.energy_bin==null?0:Math.max(0,Math.min(1023,p.energy_bin));return channelBits[p.channel]+present+bin.toString(2).padStart(10,"0")}
-    function getState(){const packets=observe(engine.events,seed,enabledSet());const observed=packets.filter(p=>p.origin==="observed");return{packets,bits:observed.map((p,i)=>({id:`bit-${String(i).padStart(4,"0")}`,packet:p,code:encodePacket(p)}))}}
-    function addPulses(packets){const latest=packets.filter(p=>p.origin==="observed").at(-1);if(!latest)return;activeSignal={channel:latest.channel,startedAt:performance.now()};for(const leg of Object.values(signalPaths)){leg.line.visible=true;leg.line.material.color.set(channelColors[latest.channel]||0x8fe0bc);leg.line.material.opacity=.72;leg.particle.material.color.set(channelColors[latest.channel]||0xffed9a);leg.particle.material.opacity=1;leg.particle.visible=true;if(reduced)leg.particle.position.copy(leg.target)}sceneStatus.textContent="Latest observed "+latest.channel+" bit replayed from the model core to Rio, Hannah, and Aster. Trails show shared data flow."}
-    function clearBitSignal(){activeSignal=null;for(const leg of Object.values(signalPaths)){leg.line.visible=false;leg.particle.visible=false}sceneStatus.textContent="3D scene ready · software-only synthetic toy chain."}
-    function formatElapsed(seconds){const years=seconds/secondsPerYear;return seconds>=secondsPerYear?`${years.toFixed(years<10?2:1)} y (${seconds.toExponential(3)} s)`: `${seconds.toFixed(4)} s (${years.toExponential(3)} y)`}
-    function render(){const state=getState();$("clock").textContent=`Elapsed: ${formatElapsed(engine.t)} · physics events ${engine.events.length}`;$("fingerprint").textContent=physicsFingerprint(engine.events);
-      $("populations").innerHTML=levels.map(l=>`<div><b>${l.label} ${engine.counts[l.id]||0}</b><small>${l.halfLifeS==null?"stable":"level population"}</small></div>`).join("");
-      const log=[...engine.events].sort((a,b)=>a.t-b.t||a.source_event_id.localeCompare(b.source_event_id)).slice(-16);$("physics-log").innerHTML=log.length?log.map(e=>{const em=e.emissions.map(x=>`${x.kind}${x.energyKeV==null?" (energy undefined)":` ${x.energyKeV} keV`}`).join(", ");return `<li>${e.t.toExponential(3)}s ${e.source_event_id} ${byId.get(e.level_id).label} ${e.branch_id}${e.causal_parent_id?` ← ${e.causal_parent_id}`:""}${e.prompt?" prompt":""} · ${em}</li>`}).join(""):`<li class="empty">No decays yet.</li>`;
-      $("packet-log").innerHTML=state.packets.slice(-16).map(p=>`<div class="packet ${p.origin==="noise"?"noise":""}">${p.event_id} ${p.detector_id} ${p.channel} bin ${p.energy_bin==null?"—":p.energy_bin} conf ${p.confidence} src ${p.source_event_id||"none"} ${p.origin==="noise"?"NOISE":""}</div>`).join("")||`<p class="empty">No packets yet. Detector noise, when present, is labeled NOISE.</p>`;
-      $("bit-log").innerHTML=state.bits.slice(-18).reverse().map(b=>`<tr><td>${b.id}</td><td>${b.packet.time.toExponential(2)} s</td><td class="bit-code">${b.code}</td><td>${b.packet.event_id}</td><td>${b.packet.source_event_id}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">No observed bits yet.</td></tr>`;
-      const latest=state.bits.at(-1);document.querySelectorAll(".agent-card").forEach(card=>{const p=card.querySelector(".latest");p.textContent=latest?`Received ${state.bits.length} bits · latest ${latest.id}: ${latest.code} · ${latest.packet.event_id} · ${latest.packet.source_event_id}`:"No bits received yet."});
-      $("delivery-summary").textContent=`${state.bits.length} shared bits delivered to Rio · Hannah · Aster. Noise packets are not encoded.`;
-      $("toggle-run").textContent=running?"Pause":"Start";$("toggle-run").setAttribute("aria-pressed",String(running));
-    }
-    function reset(){running=false;const value=Number($("seed").value);seed=Number.isFinite(value)?Math.floor(value):2026;$("seed").value=String(seed);engine=createEngine(seed);clearBitSignal();$("status").textContent=`Paused · seed ${seed} · initial inventory restored.`;render()}
-    $("toggle-run").addEventListener("click",()=>{running=!running;previous=performance.now();$("status").textContent=running?"Running exact event simulation; readers remain downstream.":"Paused.";render()});
-    $("step").addEventListener("click",()=>{running=false;const born=engine.step();addPulses(observe(born,seed,enabledSet()));$("status").textContent=born.length?`Stepped ${born.length} linked physics event${born.length===1?"":"s"}.`:"No radioactive population remains.";render()});
-    document.querySelectorAll("[data-years]").forEach(button=>button.addEventListener("click",()=>{const years=Number(button.dataset.years);running=false;const born=engine.advance(years*secondsPerYear);if(born.length)addPulses(observe(born,seed,enabledSet()));$("status").textContent=`Advanced ${years} synthetic year${years===1?"":"s"}; decays remain governed by the toy half-lives.`;render()}));
-    $("reset").addEventListener("click",reset);
-    readerInputs.forEach(input=>input.addEventListener("change",()=>{const before=physicsFingerprint(engine.events);render();const after=physicsFingerprint(engine.events);$("status").textContent=before===after?"Reader changed; physics fingerprint is unchanged.":"Unexpected physics change detected."}));
+const names=['Rio','Hannah','Aster'],colors=['#47ccff','#ffba48','#49e6a1'],pink='#ff599e';
+const examples=[
+['Bounce daylight down a mirrored tube.','Make a roof window shaped like a leaf.','Hang glass drops to scatter the light.','Hannah, angle your leaf window toward the morning sun.','Aster, hang those drops under the leaf so they catch rainbows.','Rio, could the tube end in frosted glass to soften the glare?'],
+['Stretch strings over a hollow box.','Catch drops in bowls of different sizes.','Let water tip a tiny bamboo hammer.','Hannah, change the water level in each bowl to tune it.','Aster, let the hammer strike a deep bowl on every fourth tip.','Rio, the hammer could pluck your strings on its way back.'],
+['Carve our map into stone.','Record the sound of this place.','Plant a circle of trees around the message.','Hannah, carve the waveform beside the map.','Aster, record wind in the trees every year as they grow.','Rio, make the stone the center of the circle.']];
+let feed=null,inflight=[],letters=[],previewSeq=0,roundID='',previewCut=[0,0,0],previewHistory=[],previewDuring=0,previewBusy=null;
+const dist=$('dist'),patterns={
+ mixed:'One or two sisters receive each word at different times. Every sixth word reaches all three together.',
+ synchronized:'Each word reaches all three at the same instant.',
+ staggered:'Each word reaches all three in a shuffled order, 230–640 ms apart.',
+ selective:'Each word goes to one or two randomly chosen sisters.',
+ independent:'Three independent clocks generate separate words. Each event belongs to just one sister.'
+};
+let switching=false,historyGrid=[],previewTotals=[0,0,0],previewJobs=[],previewDue=[0,.17,.33],previewClock=0,lastTick=performance.now(),epoch=1,serial=0;
+function paintFeed(f){
+ if(feed&&f.epoch<feed.epoch)return;
+ if(feed?.epoch!==f.epoch){historyGrid=[];inflight=[];feed=null}
+ let prev=feed?.serial??0;feed=f;dist.value=f.distribution;
+ $('explain').textContent=patterns[f.distribution];
+ for(let ev of f.recent)if(ev.serial>prev){
+   historyGrid.push(ev);
+   if(!halt&&ev.seq%Number(balance.value)===0)inflight.push({born:t,bits:ev.bits,to:ev.to});
+ }
+ historyGrid=historyGrid.slice(-90);inflight=inflight.slice(-18);
+ $('emitter').textContent=(f.running?'● SIM ':'Ⅱ REST ')+f.seq+' emitted · '+f.serial+' delivered';
+ $('word').textContent=f.recent.at(-1)?.bits||'—';
+ $('parallel').textContent=f.during+' deliveries during turns'+(f.thinking?' · '+f.thinking+' answering':'');
+ f.boxes.forEach((b,i)=>{$('box'+i).textContent=b.pending+' queued · '+b.received+' received';$('box'+i).title='Through #'+b.through+' · '+b.overflow+' evicted since last turn'});
+ if(f.serial!==prev||!prev){
+ const grid=$('matrix');grid.replaceChildren();
+ const ids=Array.from(new Set(historyGrid.map(e=>e.seq))).sort((a,b)=>b-a).slice(0,7);
+ grid.append(node('small','Source ID'));for(let seq of ids)grid.append(node('small','#'+seq));
+ names.forEach((n,i)=>{let title=node('b',n);title.style.color=colors[i];grid.append(title);
+ for(let seq of ids){let e=historyGrid.find(v=>v.to===n&&v.seq===seq),cell=node('span',e?String(e.delay_ms):'·');cell.style.color=e?colors[i]:'#637893';cell.title=e?n+' received '+e.bits+' after '+e.delay_ms+' ms':'No arrival recorded';grid.append(cell)}})
+ grid.style.gridTemplateColumns='auto repeat('+Math.max(1,ids.length)+',1fr)'}
+ controls()
+}
+function fakeFlow(){
+ let ts=performance.now(),dt=Math.min(.15,(ts-lastTick)/1000);lastTick=ts;
+ if(!paused)previewClock+=dt;
+ let mode=dist.value;
+ if(!paused){
+ for(let i=0;i<(mode==='independent'?3:1);i++)if(previewDue[i]<=previewClock){
+ let id=++previewSeq,kind=mode==='mixed'?(id%6===0?'synchronized':'split'):mode;
+ let dest=[0,1,2];for(let j=2;j>0;j--){let k=Math.floor(Math.random()*(j+1));[dest[k],dest[j]]=[dest[j],dest[k]]}
+ if(kind==='selective'||kind==='split')dest=dest.slice(0,1+Math.floor(Math.random()*2));
+ if(kind==='independent')dest=[i];
+ let delay=kind==='split'?.08+Math.random()*.28:0;
+ const bits=Math.floor(Math.random()*8192).toString(2).padStart(13,'0');
+ dest.forEach((k,j)=>{if(j&&(kind==='split'||kind==='staggered'))delay+=.23+Math.random()*.41;
+ previewJobs.push({seq:id,bits,to:names[k],kind,emit_ms:Math.round(previewClock*1000),due:previewClock+delay})});
+ previewDue[i]=previewClock+.32+Math.random()*.54}
+ previewJobs=previewJobs.filter(e=>{if(e.due>previewClock)return true;
+ let k=names.indexOf(e.to);e.arrival=++previewTotals[k];e.serial=++serial;e.received_ms=Math.round(previewClock*1000);e.delay_ms=e.received_ms-e.emit_ms;
+ if(previewBusy!==null)previewDuring++;previewHistory.push(e);return false});previewHistory=previewHistory.slice(-900)}
+ paintFeed({seq:previewSeq,epoch,serial,distribution:mode,running:!paused,recent:previewHistory.slice(-24),during:previewDuring,thinking:names[previewBusy]||'',boxes:previewCut.map((c,i)=>({pending:Math.min(64,previewTotals[i]-c),received:previewTotals[i],through:c,overflow:Math.max(0,previewTotals[i]-c-64)}))});
+ setTimeout(fakeFlow,90)}
+dist.onchange=async()=>{
+ let desired=dist.value;switching=true;controls();
+ try{epoch++;previewTotals=[0,0,0];previewCut=[0,0,0];previewJobs=[];previewHistory=[];previewClock=serial=previewSeq=previewDuring=0;previewDue=[0,.17,.33];
+ $('stage').textContent='NEW STREAM';clearLoop();$('routeLabel').textContent='New stream · Previous answers remain until the next round';if(records.length)replayAt=Infinity;
+ }catch(e){dist.value=feed?.distribution||'mixed';$('notice').textContent='Mode change failed. Check the server.'}
+ finally{switching=false;controls()}
+};
+$('trace').onclick=async()=>{
+ try{let log={...feed,recent:previewHistory};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));a.download='Deliveries-'+log.distribution+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ catch(e){$('notice').textContent='Could not export deliveries.'}};
+let beat=0,cycle=-1,replayAt=Infinity,playing=-1;
+const motionPanel=$('motionPanel'),balance=$('balance'),repeat=$('repeat');
+function route(i,reply=false,replay=false,matched=false){
+ for(let j=0;j<3;j++)if(j!==i&&(!reply||j===(i+1)%3))
+ letters.push({from:i,to:j,born:t,reply,replay,matched})
+}
+function displayLine(str){if($('routeLabel').textContent!==str)$('routeLabel').textContent=str}
+function clearLoop(){
+ letters=[];cycle=-1;replayAt=Infinity;playing=-1;
+ displayLine('Ready · Ask a question to see the exchange')
+}
+function tickMotion(){
+ letters=letters.filter(f=>t-f.born<3.5);
+ inflight=inflight.filter(f=>t-f.born<1.5);
+ if(paused){displayLine('Resting · Signal and message flow paused');return}
+ if(busy){playing=-1;displayLine('Playing · '+names[active]+(phase===1?' · first idea':' · scripted reply'));return}
+ if(records.length!==6||replayAt===Infinity)return;
+ if(!repeat.checked){playing=-1;displayLine('Complete · Replay off');return}
+ if(t<replayAt){displayLine('Complete · Finishing the last routes');return}
+ let step=Math.floor((t-replayAt)/1.65);
+ if(step===cycle)return;
+ cycle=step;playing=step%6;
+ let i=playing%3,reply=playing>=3;
+ route(i,reply,true,!!records[playing].receipt?.audit?.matched);
+ displayLine('Replay '+(playing+1)+'/6 · '+names[i]+' → '+(reply?names[(i+1)%3]+' · scripted':names.filter((n,j)=>j!==i).join(' + ')));
+}
+repeat.onchange=()=>{letters=letters.filter(f=>!f.replay);cycle=-1;playing=-1;if(records.length===6)replayAt=t};
+function ripple(i,x,y,r){
+ if(i===3||paused)return;
+ for(let f of letters){
+ let dt=t-f.born,at=dt-(f.to===i?2.28:0);
+ if((f.from!==i&&f.to!==i)||at<0||at>1.1)continue;
+ g.beginPath();g.arc(x,y,r*(1+at*.92),0,TAU);stroke(f.to===i?pink:colors[i],1.8,.8*(1-at/1.1))
+ }
+}
 
-    const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c1214);scene.fog=new THREE.Fog(0x0c1214,9,20);
-    const camera=new THREE.PerspectiveCamera(43,1,.1,50);camera.position.set(0,4,9);
-    const renderer=new THREE.WebGLRenderer({canvas:sceneCanvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setClearColor(0x0c1214,1);
-    scene.add(new THREE.AmbientLight(0xd7e4dc,.65));const keyLight=new THREE.DirectionalLight(0xffffff,1.25);keyLight.position.set(4,8,6);scene.add(keyLight);
-    const center=new THREE.Mesh(new THREE.OctahedronGeometry(.56,0),new THREE.MeshStandardMaterial({color:0x3dbe9a,emissive:0x145c48,roughness:.35,metalness:.12}));scene.add(center);
-    const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x10181a,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.4;scene.add(floor);
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(5.15,.018,8,100),new THREE.MeshBasicMaterial({color:0x49615e}));ring.rotation.x=Math.PI/2;scene.add(ring);
-    for(let i=0;i<24;i++){const a=i/24*Math.PI*2,dot=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),new THREE.MeshBasicMaterial({color:0x8ea39a}));dot.position.set(Math.cos(a)*5.15,0,Math.sin(a)*5.15);scene.add(dot)}
-    const readerMeshes={};
-    function labelSprite(text,color){const c=document.createElement("canvas");c.width=640;c.height=100;const g=c.getContext("2d");g.fillStyle="rgba(8,15,18,.85)";g.fillRect(8,8,624,84);g.fillStyle=color;g.font="500 34px system-ui,sans-serif";g.fillText(text,24,61);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));s.scale.set(3.3,.52,1);return s}
-    const srcLabel=labelSprite("SIMULATED SOURCE · TOY DATA","#8fe0bc");srcLabel.position.set(0,1.22,0);scene.add(srcLabel);
-    const wellLabel=labelSprite("MIMIR’S WELL · CONTEXT, NOT A DETECTOR","#b1c3bc");wellLabel.scale.set(4.2,.58,1);wellLabel.position.set(0,1,-5.12);scene.add(wellLabel);
-    for(const r of readers){const a=readerAngles[r.id],mesh=new THREE.Mesh(new THREE.BoxGeometry(.48,.48,.48),new THREE.MeshStandardMaterial({color:readerColor,emissive:0x3a2a16,roughness:.4}));mesh.position.set(Math.cos(a)*3.35,.18,Math.sin(a)*3.35);scene.add(mesh);readerMeshes[r.id]=mesh;const label=labelSprite(`${r.name.toUpperCase()} · ${r.id==="rio"?"ALPHA":r.id==="hannah"?"BETA / CE":"GAMMA"}`,"#e6efe9");label.scale.set(2.7,.44,1);label.position.set(mesh.position.x,1,mesh.position.z);scene.add(label)}
-    const signalPaths={},sourcePoint=new THREE.Vector3(0,.18,0),signalParticleGeometry=new THREE.SphereGeometry(.13,14,14);
-    for(const r of readers){const target=readerMeshes[r.id].position.clone();target.y+=.2;const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([sourcePoint,target]),new THREE.LineBasicMaterial({color:0x8fe0bc,transparent:true,opacity:.72}));line.visible=false;scene.add(line);const particle=new THREE.Mesh(signalParticleGeometry,new THREE.MeshBasicMaterial({color:0xffed9a,transparent:true,opacity:1}));particle.visible=false;particle.position.copy(sourcePoint);scene.add(particle);signalPaths[r.id]={line,particle,target}}
-    function placeCamera(){const dist=9;camera.position.set(Math.sin(yaw)*dist*Math.cos(pitch),Math.sin(pitch)*dist*.65+1.2,Math.cos(yaw)*dist*Math.cos(pitch));camera.lookAt(0,.15,0)}
-    function resize(){const rect=sceneCanvas.getBoundingClientRect();if(!rect.width||!rect.height)return;camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();renderer.setSize(rect.width,rect.height,false)}
-    const observer=new ResizeObserver(resize);observer.observe(sceneCanvas.parentElement);resize();
-    sceneCanvas.addEventListener("pointerdown",e=>{dragging=true;lastPointer=[e.clientX,e.clientY];sceneCanvas.setPointerCapture(e.pointerId)});
-    sceneCanvas.addEventListener("pointerup",()=>{dragging=false});sceneCanvas.addEventListener("pointercancel",()=>{dragging=false});
-    sceneCanvas.addEventListener("pointermove",e=>{if(!dragging||!lastPointer)return;yaw-=(e.clientX-lastPointer[0])*.005;pitch=Math.max(.12,Math.min(1.05,pitch+(e.clientY-lastPointer[1])*.004));lastPointer=[e.clientX,e.clientY]});
-    const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-previous)/1000,.1);previous=now;if(running){const born=engine.advance(dt);if(born.length){addPulses(observe(born,seed,enabledSet()));render()}}if(!reduced&&!dragging&&running)yaw+=dt*.1;center.rotation.y+=dt*.35;if(activeSignal&&!reduced){const elapsed=(now-activeSignal.startedAt)/1000;readers.forEach((r,index)=>{const leg=signalPaths[r.id],cycle=2.6,phase=((elapsed-index*.16)%cycle+cycle)%cycle,travel=1.55,progress=Math.min(phase/travel,1);leg.particle.position.copy(sourcePoint).lerp(leg.target,progress);leg.particle.material.opacity=phase<travel?1:.28})}center.scale.lerp(new THREE.Vector3(1,1,1),1-Math.pow(.001,dt));for(const r of readers){const m=readerMeshes[r.id].material;m.color.set(enabledSet().has(r.id)?readerColor:0x3a4644);m.emissive.set(enabledSet().has(r.id)?0x3a2a16:0)}placeCamera();renderer.render(scene,camera)}
-    requestAnimationFrame(frame);reset();
-    sceneStatus.textContent="3D scene ready · software-only synthetic toy chain.";
-  </script>
-  <noscript><p class="wrap warning">JavaScript is required for the interactive model. The page description and limitations remain available above and below.</p></noscript>
-</body>
-</html>
+let topic=$('topic'),idx=0,packets=[],p,phase=0,active=-1,records=[],busy=false,cancel=false,focus=-1;
+function init(){seed=Math.floor(Math.min(4294967295,Math.max(0,+$('seed').value||0)));$('seed').value=seed;engine=createEngine(seed);engine.advance(secondsPerYear);packets=observe(engine.events,seed,new Set(readers.map(r=>r.id))).filter(q=>q.origin==='observed');idx=0;show()}
+function show(){clearLoop();p=packets[idx];if(!p){$('state').textContent='No observed signals. Change the seed.';$('run').disabled=true;return}
+$('packet').textContent='ANCHOR '+String(idx+1).padStart(2,'0')+' / '+packets.length+' · '+p.channel.toUpperCase();$('bits').textContent=encodePacket(p);$('clock').textContent=p.time.toFixed(4)+' s';$('count').textContent='0 / 6';$('stage').textContent='01   SIGNALS';$('log').replaceChildren();records=[];phase=0;active=-1;$('save').disabled=true;$('state').textContent='Preview · Scripted example';
+names.forEach((n,i)=>card(i,'EXAMPLE',examples[topic.selectedIndex][i]));$('log').scrollTop=0}
+function card(i,tag,msg){let a=document.createElement('article'),b=document.createElement('b'),d=document.createElement('div');b.textContent=names[i]+'  /  '+tag;b.style.color=colors[i];d.textContent=msg;a.append(b,d);if(tag==='REPLY'){let j=(i+1)%3,ref=document.createElement('details'),sum=document.createElement('summary'),quote=document.createElement('p');sum.textContent='Compare with '+names[j]+'’s original idea';quote.textContent=records[j].text;ref.append(sum,quote);ref.style.cssText='border:none;padding:8px 0 0;font-size:13px';a.append(ref);b.textContent=names[i]+' → '+names[j]+' / requested reply'}$('log').append(a);$('log').scrollTop=$('log').scrollHeight}
+$('reset').onclick=init;$('seed').onchange=init;$('next').onclick=()=>{idx=(idx+1)%packets.length;show()};topic.onchange=show;
+function setBusy(v){$("basis").disabled=v;busy=v;controls();for(let el of [topic,$('run'),$('seed'),$('next'),$('reset')])el.disabled=v;$('stop').hidden=!v;$('save').disabled=v||!records.length}
+$('stop').onclick=()=>{cancel=true;$('state').textContent='Stopping after the current reply…'};
+let question='';
+$('run').onclick=async()=>{
+if(!clockReady||paused||trialRunning||busy||!topic.value.trim())return;
+show();$('log').replaceChildren();question=topic.value.trim();setBusy(true);cancel=false;focus=-1;letters=[];roundID=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+try{
+const sampleFor=i=>({through:previewTotals[i],sample:previewHistory.filter(e=>e.to===names[i]&&e.arrival>previewCut[i]).slice(-3)});
+const frozenInputs=names.map((_,i)=>sampleFor(i));
+for(let k=0;k<6;k++){
+active=k%3;phase=k<3?1:2;
+$('stage').textContent=phase===1?'02   FIRST IDEAS':'03   SISTER EXCHANGE';
+$('state').textContent=names[active]+(phase===1?' · First idea':' · Responding to the group')+'  '+(k+1)+'/6';
+const notes=k<3?[]:records.slice(0,3).map(x=>x.text);
+let msg;
+previewBusy=active;
+const startSeq=previewTotals[active],reading=$('basis').value==='shared'?frozenInputs[active]:sampleFor(active);
+await new Promise(done=>setTimeout(done,1350));previewCut[active]=reading.through;previewBusy=null;
+const receipt={...reading,mode:$('basis').value,arrived:previewTotals[active]-startSeq,distribution:dist.value};
+msg=examples[topic.selectedIndex][k];
+previewTurn(active,msg,k<3?'idea':'reply');route(active,k>=3,false,!!receipt.audit?.matched);records.push({receipt,time:new Date().toISOString(),from:names[active],type:k<3?'idea':'reply',text:msg,requestedRecipient:k<3?null:names[(active+1)%3],received:notes.length?names.filter((_,i)=>i!==active):[]});
+card(active,k<3?'FIRST IDEA':'REPLY',msg);
+$('log').lastElementChild.append(node('small',receipt.distribution+' · IDs '+(receipt.sample.map(e=>'#'+e.seq).join(', ')||'none')+' · '+receipt.arrived+' new arrivals'));
+$('count').textContent=Math.max(0,k-2)*2+' / 6';if(cancel)break}
+$('state').textContent=cancel?'Stopped · Partial round':'Complete · 3 ideas and 3 replies';
+}catch(err){$('state').textContent='Playback interrupted. '+err.message}
+finally{replayAt=t+3.2;phase=3;active=-1;$('stage').textContent='04   '+(records.length===6?'ROUND COMPLETE':'PARTIAL ROUND');setBusy(false)}
+};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({mode:'scripted',seed,packet:p,bits:encodePacket(p),question,records},null,2)],{type:'application/json'}));a.download='Sister-Flow-08-'+seed+'-'+(idx+1)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+init();
+let snapshot=null,sync=performance.now(),paused=false,trialRunning=false,clockReady=false;
+const span=x=>x==null?'unknown':x<60?x.toFixed(1)+' s':Math.floor(x/3600)+'h '+Math.floor(x/60)%60+'m '+Math.floor(x%60)+'s';
+const elapsed=()=>snapshot?snapshot.age+(paused?0:(performance.now()-sync)/1000):0;
+const node=(type,msg)=>{let n=document.createElement(type);n.textContent=msg;return n};
+function controls(){dist.disabled=!feed||busy||trialRunning||switching||!clockReady;$('trace').disabled=!feed||switching;
+$('rest').disabled=!clockReady||switching||busy||trialRunning;$('rest').textContent=paused?'Wake':'Rest';
+$('test').disabled=$('run').disabled=!clockReady||switching||!feed||paused||busy||trialRunning;
+$('density').disabled=$('speed').disabled=trialRunning}
+function updateTime(){
+$('now').textContent=new Date().toLocaleTimeString('en-US',{hour12:false});
+$('age').textContent=span(elapsed());$('turns').textContent=snapshot?snapshot.profiles.map(x=>x.count).join(' · '):'—'}
+function apply(s){if(s.profiles[0].rest){letters=[];inflight=[];playing=-1;cycle=-1;}
+snapshot=s;sync=performance.now();paused=s.profiles[0].rest;clockReady=true;controls();updateTime();
+$('notice').textContent=paused?'Resting · Wake to resume.':'Browser simulation · Signals vary. Dialogue is scripted. Choose a question and press Play exchange.';
+$('hist').replaceChildren();
+s.profiles.forEach((x,i)=>{
+let el=node('div',''),name=node('b',x.name+'  /  '+x.count+' turns');name.style.color=colors[i];el.append(name,node('p',x.prior?(x.explicit?'Rest interval · ':'Unconfirmed gap · ')+span(x.gap):'First recorded wake'),node('small',x.count?x.peers+' peer turns since last contribution':'No prior contribution'));
+for(let h of x.history){
+let det=node('details','');det.append(node('summary','#'+h.id+' · '+h.kind+' · '+new Date(h.utc).toLocaleString()),node('small',h.bits+(h.interval!=null?' · '+span(h.interval)+' since prior turn':'')),node('p',h.topic),node('div',h.body));if(h.audit)det.append(node('p',h.audit.stance+' · '+(h.audit.matched?'Matched ':'Unverified ')+h.audit.parent));el.append(det)}
+$('hist').append(el)})}
+async function power(path){
+clockReady=false;controls();
+try{
+let s=snapshot||{age:0,profiles:names.map(name=>({name,count:0,history:[],peers:0}))};
+if(path==='/rest'){s.age=elapsed();s.stopped=performance.now();s.profiles.forEach(x=>x.rest=true)}
+if(path==='/wake'){s.age=0;s.profiles.forEach(x=>Object.assign(x,{rest:false,prior:true,explicit:true,gap:(performance.now()-s.stopped)/1000}))}
+apply(s)}catch(e){$('notice').textContent='Clock unavailable. Reload the page to restart.'}}
+function previewTurn(i,msg,kind){
+snapshot.age=elapsed();let x=snapshot.profiles[i];x.count++;x.peers=0;snapshot.profiles.forEach(y=>{if(x!==y&&y.count)y.peers++});
+x.history.unshift({id:x.count,utc:new Date().toISOString(),kind,body:msg,topic:question,bits:encodePacket(p)});x.history.length=Math.min(5,x.history.length);apply(snapshot)}
+$('rest').onclick=()=>power(paused?'/wake':'/rest');
+setInterval(updateTime,250);power('/state');
+$('test').onclick=async()=>{
+trialRunning=true;controls();let n=+$('density').value,series=[0,n,0,n,0,n,0,n],out=$('scores');
+$('ticks').replaceChildren();let line=node('div','Playing simulated interval…');out.prepend(line);
+try{for(let x of series){await new Promise(r=>setTimeout(r,1000/+$('speed').value));$('ticks').append(node('span',x?'•'.repeat(x):'–'))}
+line.textContent='8 seconds · '+4*n+' signals · '+(n?4:8)+' silent intervals';while(out.children.length>4)out.lastElementChild.remove()
+}finally{trialRunning=false;controls()}}
+let frozen=null;
+function rings(X,Y){
+if(!halt||!frozen)frozen=[Date.now()/60000,elapsed()/60,...(snapshot?snapshot.profiles.map(x=>x.count/24):[0,0,0])];
+for(let j=0;j<3;j++){
+let w=S*(.32+j*.043),h=H*(.32+j*.033),color=['#83ecff','#ffce83','#c2afff'][j];
+g.beginPath();g.ellipse(X,Y,w,h,0,0,TAU);stroke(color,1,.38);
+let steps=j===2?24:60;
+for(let k=0;k<steps;k++){let a=k*TAU/steps;dot(X+w*Math.cos(a),Y+h*Math.sin(a),k%5===0?1.5:.8,color,.62)}
+for(let i=0;i<(j===2?3:1);i++){
+if(j===2&&focus>=0&&i!==focus)continue;
+let a=TAU*(frozen[j+i]%1)-Math.PI/2,offset=j===2?(i-1)*10:0,x=X+(w+offset)*Math.cos(a),y=Y+(h+offset)*Math.sin(a),c=j===2?colors[i]:color;
+halo(x,y,16,c,.86);dot(x,y,5,c);dot(x,y,2,'white')}}}
+
+const cv=$('scene'),g=cv.getContext('2d'),rand=rng32(421),TAU=2*Math.PI;
+const stars=Array.from({length:430},()=>[rand(),rand(),rand()]),cloud=Array.from({length:670},(_,i)=>{let y=2*i/670-1,r=Math.sqrt(1-y*y),a=i*2.39996;return [r*Math.cos(a),y,r*Math.sin(a),rand()]});
+let W,H,S,angle=0,t=0,last=0,points=[],halt=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null;
+function resize(){let d=Math.min(2,devicePixelRatio);W=cv.clientWidth;H=cv.clientHeight;S=Math.min(W,H*1.32);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(resize).observe(cv);resize();
+function dot(x,y,r,c,a=1){g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+function halo(x,y,r,c,a){let grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(1,c+'00');g.globalAlpha=a;g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2)}
+function stroke(c,w,a){g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function orb([x,y,z],r,c,i){
+g.save();g.translate(x,y);g.globalCompositeOperation='lighter';halo(0,0,r*2.2,c,.16);halo(0,0,r,c,.19);
+for(let j=0;j<5;j++){g.beginPath();g.ellipse(0,0,r*(1.12+j*.05),r*(.27+j*.12),j*1.6+t*.24,0,TAU);stroke(c,j===0?1.4:.65,.54)}
+let a=t*.55+i,co=Math.cos(a),sn=Math.sin(a);
+for(let [u,v,w,q] of cloud){
+let depth=w*co-u*sn,xx=u*co+w*sn,f=r*(.94+.065*Math.sin(7*v+3*xx+t*1.8)),yy=v*.94+depth*.34;
+dot(xx*f,yy*f,(.4+q*.9)*Math.min(1,r/27),c,.46+.36*depth)}
+if(i===3){g.rotate(t*.32);for(let j=0;j<3;j++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,-r);g.lineTo(r*.67,0);g.lineTo(0,r);g.lineTo(-r*.67,0);g.closePath();stroke('#ffffff',1,.9)}halo(0,0,r*.78,'#ecfcff',.9);dot(0,0,r*.24,'white')}
+g.restore();g.textAlign='center';g.globalAlpha=1;g.fillStyle=c;g.font='bold '+(W<480?12:14)+'px system-ui';g.shadowColor='#050b16';g.shadowBlur=6;g.fillText(i===3?'SOURCE':names[i],x,y+r*1.4+15);g.shadowBlur=0}
+function wire(a,b,i,j){
+let outer=i!==3,c=outer?'#b59bb7':'#a0bbdc',bright=focus<0||i===focus||j===focus;
+let dx=b[0]-a[0],dy=b[1]-a[1],bend=outer?.046:.022;
+let pos=(u,off=0)=>[a[0]+dx*u-dy*(bend+off)*4*u*(1-u),a[1]+dy*u+dx*(bend+off)*4*u*(1-u)];
+g.beginPath();g.moveTo(...pos(0));g.quadraticCurveTo(a[0]+dx*.5-dy*bend*2,a[1]+dy*.5+dx*bend*2,...pos(1));
+if(outer)g.setLineDash([5,6]);stroke(c,outer?1.35:1,bright?(outer?.55:.34):.17);g.setLineDash([]);
+if(!bright||paused)return;
+if(!outer){
+ for(let f of inflight){if(f.to!==names[j])continue;
+ let u=(t-f.born)/1.42;
+ if(u<.05||u>.94)continue;
+ let [x,y]=pos(u);halo(x,y,9,c,.48);dot(x,y,1.85,'#e0f6ff',.9);
+ if(u>.27&&u<.72&&W>460){g.font='11px monospace';g.fillStyle='#abc8dc';g.fillText(f.bits[Math.floor(u*13)],x+7,y-7)}
+ }
+ return
+}
+for(let f of letters){
+if(!((f.from===i&&f.to===j)||(f.from===j&&f.to===i)))continue;
+let dt=t-f.born,dir=f.from===i?1:-1;
+let loc=u=>pos(dir>0?u:1-u,dir*.017);
+let color=colors[f.from],ink=f.matched?pink:(f.reply?'#ffc691':'#db96bf');
+if(f.matched){g.beginPath();g.moveTo(...pos(0));g.quadraticCurveTo(a[0]+dx*.5-dy*bend*2,a[1]+dy*.5+dx*bend*2,...pos(1));stroke(pink,2,.93)}
+for(let k=0;k<3;k++){
+ let u=(dt-k*.23)/2.58;if(u<0||u>1)continue;
+ let [x,y]=loc(u);
+ if(!k){
+ for(let m=0;m<28;m++){let v=u-m*.006;if(v<0)break;let [px,py]=loc(v);dot(px,py,4.2-m*.13,ink,.78*(1-m/28))}
+ halo(x,y,23,ink,.93);dot(x,y,5.2,ink);dot(x,y,3.2,'#fff6fc')
+ }else{halo(x,y,11,color,.83);dot(x,y,2.9,color)}
+}
+}
+}function draw(now){
+requestAnimationFrame(draw);if(now-last<32)return;let dt=Math.min(.1,(now-last)/1000);last=now;if(!halt){t+=dt;tickMotion()}
+g.clearRect(0,0,W,H);for(let [x,y,f] of stars)dot(x*W,y*H,.3+f*.83,'#c7e0ff',.25+.22*Math.sin(t*f+x*42));
+let X=W*.5,Y=H*.51;rings(X,Y);
+points=[[0,.299],[-.31,-.205],[.31,-.205],[0,0]].map(([x,y])=>{let z=x*Math.sin(angle);return [X+x*S*Math.cos(angle),Y+H*(y+z*.23),z]});
+for(let i=0;i<3;i++){wire(points[3],points[i],3,i);wire(points[i],points[(i+1)%3],i,(i+1)%3)}
+for(let i of [0,1,2,3].sort((a,b)=>points[a][2]-points[b][2])){
+let r=Math.min(S*.072,H*.083)*(i===3?.56:1+.036*Math.sin(t*2+i*2))*(1+points[i][2]*.48);let [x,y]=points[i];ripple(i,x,y,r);if(i===focus||i===active||(!paused&&playing%3===i)){g.beginPath();g.arc(x,y,r*1.55,0,TAU);stroke(colors[i],2,.8)}orb(points[i],r,colors[i]||'#d7efff',i)}
+g.globalAlpha=1}
+cv.onpointerdown=e=>{drag=[e.clientX,angle];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag)angle=drag[1]+(e.clientX-drag[0])*4/W};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag[0])<5){let i=points.slice(0,3).findIndex(([x,y])=>Math.hypot(x-e.offsetX,y-e.offsetY)<S*.105);focus=focus===i?-1:i}drag=null};
+$('home').onclick=()=>{angle=0;focus=-1};
+function motion(){$('pause').textContent=halt?'Resume motion':'Pause motion'}
+$('pause').onclick=()=>{halt=!halt;motion()};motion();requestAnimationFrame(draw);fakeFlow();
+</script></body></html>
