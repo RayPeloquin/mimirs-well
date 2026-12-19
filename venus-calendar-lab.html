@@ -1,0 +1,53 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Venus Calendar Lab · Mimir’s Well</title>
+<style>
+*{box-sizing:border-box}body{background:#09161d;color:#eef4ef;margin:auto;padding:4vw;max-width:1140px;font:16px/1.5 system-ui}small,legend{color:#94bdbb;letter-spacing:2px;font:12px monospace}h1,h2{font:normal clamp(32px,5vw,54px) Georgia;margin:8px 0}h2{font-size:25px}main{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:4%}canvas{width:100%;display:block}figure{margin:0;text-align:center}section,details{background:#10242d;border:1px solid #28414a;padding:20px;border-radius:16px}p,figcaption{color:#b5c9cc;font-size:14px}button,select{border:1px solid #47616b;background:#193540;color:white;padding:10px 12px;font:inherit;border-radius:9px;cursor:pointer}button:hover,button:focus-visible{border-color:#fdce87}#play{background:#f4c580;color:#132630;min-width:82px}input{accent-color:#f4c580}input[type=range]{width:100%;margin:20px 0}label{display:inline-block;margin:5px;font-size:14px}b,a,.gold{color:#ffd18a}.blue{color:#65e4df}.flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap}strong{font:28px Georgia}#day{margin-left:auto}table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #2c434c}td+td,th+th{text-align:right}summary{cursor:pointer}details{margin-top:18px}#jump button{font-size:13px}#result{min-height:44px} @media(max-width:780px){main{display:block}section{margin-top:18px}body{padding:16px}canvas{max-width:460px;margin:auto}section{padding:14px}}
+</style>
+<body><small><a href="index.html#research-archive">← MIMIR’S WELL</a> / ASTRONOMY LAB</small><h1>The five returns of Venus</h1>
+<noscript><p>Enable JavaScript for the interactive plot. The geometry, calculations and sources are available below.</p></noscript><main><figure><canvas width=1000 height=1000 id=plot aria-label="Circular plot of successive Earth–Venus alignments, starting at the top and advancing counterclockwise"></canvas>
+<label class=gold><input id=ideal type=checkbox checked> Maya counts</label><label class=blue><input id=mean type=checkbox checked> Modern means</label><label><input id=trail type=checkbox> All returns</label>
+<figcaption>Each vertex marks Earth’s direction from the Sun at a modeled inferior conjunction. Lines connect events in time. The moving dots track Earth between events.</figcaption></figure>
+<section><div class=flex><small>ELAPSED TIME</small><strong id=day></strong></div>
+<input type=range id=time min=0 max=37960 value=2920 aria-label="Elapsed whole days">
+<div class=flex><button id=play>Play</button><button id=prev aria-label="Previous 584-day mark">−584</button><button id=next aria-label="Next 584-day mark">+584</button><select id=speed aria-label="Days per second"><option>146</option><option selected>584</option><option>2920</option></select> d/s</div>
+<p>Jump to a calendar milestone</p><div class=flex id=jump></div>
+<h2>Calendar returns</h2><table><thead><tr><th>Period</th><th>Full cycles</th><th>Days into next</th></tr></thead><tbody id=counts></tbody></table>
+<p id=result></p><small>AT MATCHING EVENT NUMBERS</small><p id=gap></p>
+<button id=export>Export event data ↓</button></section></main>
+<details open><summary>Where does the golden ratio enter?</summary>
+<p>Mark the same Venus event every 584 days on a circle representing 365 days. The first five marks land on days <b>0, 219, 73, 292 and 146</b>. In sorted order they are exactly 73 days apart. The sixth mark returns to zero. Each step travels 216° around the circle, equivalent to 144° in reverse.</p>
+<p>Connect the marks in chronological order for a star, or around the rim for a pentagon. The star’s edge divided by the pentagon’s side is sin(72°) / sin(36°) = <b>1.618033989</b>. This follows from five evenly spaced points. The time ratio 584 / 365 is 1.6. The diagram alone cannot establish that Maya astronomers intended to encode φ or π.</p></details>
+<details><summary>Model assumptions, drift and sources</summary>
+<p>Day zero is an arbitrary common conjunction. The gold trace projects the calendrical periods onto a uniform circle. The dashed cyan trace uses a 365.256-day sidereal year and a mean 583.92-day synodic period. Both use angle = 360° × event number × synodic period / year, reduced modulo 360°. One trace can reach a vertex before the other. The plot shows the latest five completed intervals per trace unless All returns is enabled.</p>
+<p>Timing lead compares equal event numbers. Angular lag compares their directions at their respective event times. Neither is a prediction of an actual sighting. The model omits orbital eccentricity, inclination, visibility, historical corrections and changes in orbital periods. It does not reconstruct the original Venus table’s start date. The 260-day count is a separate phase counter.</p>
+<p>5 × 584 = 8 × 365 = 2,920. Each block advances 60 days through the 260-day count. After 13 blocks the advance is 780 days, three whole counts. Thus 37,960 = 65 × 584 = 104 × 365 = 146 × 260.</p>
+<p><a href="https://www.scielo.org.mx/j/ecm/a/7Q457grhY64mrDVGYnM3C9p/?lang=en">Dresden Codex Venus table study</a> · <a href="https://maya.nmai.si.edu/calendar/calendar-system">Smithsonian calendar guide</a> · <a href="https://history.arc.nasa.gov/hist_pdfs/nasa_sp461.pdf">NASA Venus data</a> · <a href="https://www.eso.org/public/outreach/eduoff/vt-2004/Education/edu1app5.html">ESO on the fivefold pattern</a></p></details>
+<script>
+const $=s=>document.getElementById(s),c=$('plot').getContext('2d'),fmt=n=>n.toLocaleString('en-US'),tau=2*Math.PI,models=[[584,365,'#ffd18a','ideal'],[583.92,365.256,'#65e4df','mean']];
+let day=2920,frame,last,clock;
+function pt(x,r=190){return [250-r*Math.sin(tau*x),250-r*Math.cos(tau*x)]}
+function dot(p,r,color){c.fillStyle=color;c.beginPath();c.arc(...p,r,0,tau);c.fill()}
+function draw(d){
+day=Math.round(Math.min(37960,Math.max(0,d)));$('time').value=day;$('day').textContent=fmt(day)+' days';
+c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,500,500);c.textAlign='center';c.textBaseline='middle';c.font='14px monospace';
+for(let i=0;i<365;i++){c.strokeStyle=i%73?'#33515c':'#c0d4d3';c.beginPath();c.moveTo(...pt(i/365,202));c.lineTo(...pt(i/365,i%73?206:214));c.stroke();if(i%73===0){c.fillStyle='#b8cdcf';c.fillText(i+'d',...pt(i/365,232))}}
+c.beginPath();c.arc(250,250,190,0,tau);c.strokeStyle='#47616b';c.stroke();
+let glow=c.createRadialGradient(250,250,6,250,250,62);glow.addColorStop(0,'#ffb54666');glow.addColorStop(1,'#ffb54600');dot([250,250],63,glow);dot([250,250],12,'#ffdc94');
+for(let [p,y,col,id] of models){
+if(!$(id).checked)continue;
+let n=Math.floor(day/p);c.save();c.strokeStyle=col;c.lineWidth=2.2;if(id==='mean')c.setLineDash([6,5]);
+for(let i=$('trail').checked?0:Math.max(0,n-5);i<=n;i++){
+c.globalAlpha=i<n-5?.18:1;let a=pt(i*p/y);dot(a,4,col);if(i<n){c.beginPath();c.moveTo(...a);c.lineTo(...pt((i+1)*p/y));c.stroke()}}
+c.restore();dot(pt(day/y),id==='ideal'?9:5,col)}
+$('counts').innerHTML=[['Tzolk’in',260],['Haab',365],['Venus',584]].map(([name,p])=>'<tr><td>'+name+' · '+p+'</td><td>'+Math.floor(day/p)+'</td><td>'+(day%p||'<b>Return</b>')+'</td></tr>').join('');
+let n=Math.floor(day/584);$('result').textContent=day===0?'Shared starting point. Press Play to trace the first star.':day===37960?'All three counts return together after 13 eight-year blocks.':day%2920===0?'Star closed. The 260-day count is '+day%260+' days past its starting phase.':'Next eight-year closure at day '+fmt((Math.floor(day/2920)+1)*2920)+'.';
+$('gap').textContent='At event '+n+', the modern mean reaches conjunction '+(n*.08).toFixed(2)+' days earlier. Its direction lags by '+(n*360*(584/365-583.92/365.256)).toFixed(2)+'°.'}
+function stop(){cancelAnimationFrame(frame);frame=null;$('play').textContent='Play'}
+function seek(d){stop();draw(d)}
+function tick(t){clock+=Math.min(t-last,150)*Number($('speed').value)/1000;last=t;draw(clock);if(day>=37960)stop();else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(frame)return stop();clock=day===37960?0:day;last=performance.now();$('play').textContent='Pause';frame=requestAnimationFrame(tick)};
+$('time').oninput=e=>seek(+e.target.value);$('prev').onclick=()=>seek((Math.ceil(day/584)-1)*584);$('next').onclick=()=>seek((Math.floor(day/584)+1)*584);
+for(let [n,name] of [[0,'Start'],[2920,'8 years'],[18980,'52 years'],[37960,'104 years']]){let b=document.createElement('button');b.textContent=name;b.onclick=()=>seek(n);$('jump').append(b)}
+for(let id of ['ideal','mean','trail'])$(id).onchange=()=>{if(!$('ideal').checked&&!$('mean').checked)$(id==='ideal'?'mean':'ideal').checked=true;draw(day)};
+$('export').onclick=()=>{let rows=['event,calendar_day,mean_day,calendar_angle_deg,mean_angle_deg,tzolkin_offset,haab_offset'];for(let i=0;i<=65;i++)rows.push([i,i*584,(i*583.92).toFixed(2),i*216%360,(i*360*583.92/365.256%360).toFixed(6),i*584%260,i*584%365].join(','));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='Venus-events.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw(day)
+</script></body></html>
