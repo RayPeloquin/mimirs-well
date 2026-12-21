@@ -24,17 +24,14 @@
     const top = elt('div', 'ledger-entry__top');
     top.append(elt('span', 'ledger-entry__id', String(item.number).padStart(3,'0') + ' / DIVERGENCE RECORD'));
     if (!featured) top.append(elt('span', 'ledger-entry__date', 'Updated ' + item.updated));
-    const heading = elt('h3', 'ledger-entry__title');
-    const anchor = elt('a', '', item.title);
-    anchor.href = item.url;
-    heading.append(anchor);
+    const heading = elt('h3', 'ledger-entry__title', item.title);
     const group = elt('p', 'ledger-entry__meta', item.category + ' · ' + item.evidence);
     const status = elt('p', 'ledger-entry__status', item.status);
     const summary = elt('p', 'ledger-entry__summary', item.summary);
     card.append(top, heading, group, status, summary);
-    const link = elt('a', 'ledger-entry__read', 'Read the record →');
+    const link = elt('a', 'ledger-entry__read', 'Read ' + item.title + ' →');
     link.href = item.url;
-    link.setAttribute('aria-label', 'Read Divergence Record ' + String(item.number).padStart(3,'0') + ': ' + item.title);
+    link.setAttribute('aria-label', 'Read ' + item.title + ' · Divergence Record ' + String(item.number).padStart(3,'0'));
     card.append(link);
     return card;
   }

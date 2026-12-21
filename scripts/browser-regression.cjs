@@ -295,7 +295,10 @@ const root = path.resolve(__dirname, '..');
     await staticPage.goto(base+'/');
     assert.deepEqual(external,[]);
     assert.equal(await staticPage.locator('#expanded-grid [data-featured]:visible').count(),10);
-    assert.ok(await staticPage.getByText(/With JavaScript off, all 10 projects appear/).isVisible());
+    assert.ok(await staticPage.locator('#family-grid a[href="catalog.html"]').isVisible());
+    assert.equal(await staticPage.locator('#ledger-preview article').count(),6);
+    assert.ok(await staticPage.locator('#ledger-preview article').evaluateAll(cards =>
+      cards.every(card => card.querySelector('a').textContent.includes(card.querySelector('h3').textContent))));
     assert.ok(await staticPage.locator('#trio-feature').isVisible());
     assert.equal(await staticPage.locator('#expanded-grid > :nth-child(2) h3').textContent(),'CRUCIBLE');
     assert.equal(await staticPage.locator('#expanded-grid #trio-feature').count(),0);
