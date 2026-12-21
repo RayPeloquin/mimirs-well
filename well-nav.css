@@ -1,0 +1,39 @@
+#well-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 .35rem;
+  padding: .35rem clamp(.35rem, 2vw, 2rem);
+  background: #101b24;
+  border-bottom: 1px solid #52616a;
+  box-sizing: border-box;
+}
+#well-nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .3rem .65rem;
+  color: #ecf3f4;
+  font: 600 .91rem/1.3 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: .3rem;
+}
+#well-nav a:first-child { color: #efd093; font: bold 1.13rem Georgia, serif; }
+#well-nav a[aria-current] { background: #304452; text-decoration: underline; text-underline-offset: .27em; }
+#well-nav a:hover, #well-nav a:focus-visible { background: #354e5c; color: white; }
+#well-nav a:focus-visible { outline: 2px solid #ffd78b; outline-offset: -2px; }
+@media (max-width: 48rem) {
+  #well-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .15rem; }
+  #well-nav a { padding: .25rem; font-size: .84rem; }
+  #well-nav a:first-child { font-size: 1rem; }
+}
+@media print { #well-nav { display: none; } }

@@ -28,7 +28,7 @@ test('project-card count has distinct titles and all expanded records attach', (
   assert.equal(counts.pending_review, titles.length - expanded.length);
   assert.match(read('README.md'), /\[Catalog manifest\]\(catalog-manifest\.html\)/);
   assert.match(read('WORKBENCH.md'), /\*\*Current inventory:\*\* \[Catalog manifest\]\(catalog-manifest\.html\)/);
-  assert.ok(html.includes('<a href="ledger.html">THE LEDGER</a>'), 'Ledger not in main nav');
+  assert.ok(html.includes('<a href="ledger.html">Ledger</a>'), 'Ledger not in main nav');
 });
 
 test('published local source references exist and remain distinct from private notes', () => {

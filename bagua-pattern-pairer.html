@@ -87,11 +87,10 @@
     $("copy-record").addEventListener("click",copyRecord);$("download-record").addEventListener("click",downloadRecord);update();
   })();
   </script>
-</head>
+<link rel="stylesheet" href="well-nav.css"></head>
 <body>
   <a class="skip-link" href="#main">Skip to the pattern tool</a>
-  <header class="site-header"><nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="index.html">✳ <span>Mimir’s Well</span></a>
+  <div id="well-nav" role="navigation" aria-label="Site"><a href="index.html">✳ Mimir’s Well</a><a href="catalog.html">Catalog</a><a href="combine.html">Alchemist’s Bench</a><a href="ledger.html">Ledger</a><a href="evidence-archive.html">Evidence</a><a href="sitemap.html">Site map</a></div><header class="site-header"><nav class="wrap" aria-label="Related links">
     <a href="combine.html">Alchemist’s Bench</a><a href="equation-bench.html">Equation Bench</a>
   </nav></header>
   <main class="pattern-main" id="main">
@@ -160,7 +159,6 @@
       </label>
     </section>
 
-    
     <section class="panel" id="well-forge" aria-labelledby="forge-title">
       <h2 id="forge-title">Turn the spark into a Well candidate</h2>
       <p>Choose two public records and state the bridge you want to examine. Their catalog status and evidence notes are shown as recorded; choosing them together does not imply they work together.</p>
