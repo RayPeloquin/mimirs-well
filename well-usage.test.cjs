@@ -32,6 +32,10 @@ test('Usage counts public page names and distinct actions without text, credenti
   assert.deepEqual(requests.map(r=>r.url.searchParams.get('p')),['/mimirs-well/','project-crucible','projects-show-more']);
   for(const {url,opts} of requests){
     assert.equal(url.hostname,'test-only.goatcounter.com');
+    // Fetch rejects no-cors with any redirect mode other than follow.
+    const request=new Request(url,opts);
+    assert.equal(request.mode,'no-cors');
+    assert.equal(request.redirect,'follow');
     assert.equal(opts.credentials,'omit');
     assert.equal(opts.referrerPolicy,'no-referrer');
     assert.doesNotMatch(url.href,/secret|private/);
