@@ -248,7 +248,7 @@
     "id": "aegis-twin-v0-6",
     "title": "AEGIS-TWIN v0.6",
     "status": "Expanded record",
-    "evidence": "Stage-0 design brief and generated exterior/cutaway illustrations only. No prototype, validated protection, strength amplification, neural interface, sensory restoration, clinical performance, universal fit, or human-use testing is established.\n\nPublished exoskeleton and sensory feedback research motivates the approach but does not validate AEGIS-TWIN. RESTORE may investigate existing clinical nerve–muscle interfaces, including AMI-type connections; Dave-specific compatibility is unknown.",
+    "evidence": "Stage-0 design brief and generated exterior/cutaway illustrations only. No prototype, validated protection, strength amplification, neural interface, sensory restoration, clinical performance, universal fit, or human-use testing is established.\n\nPublished exoskeleton and sensory feedback research motivates the approach but does not validate AEGIS-TWIN. RESTORE may investigate existing clinical nerve–muscle interfaces, including AMI-type connections; Individual compatibility is unknown.",
     "contributors": "Mr. Peloquin and Asteris Solenne / ChatGPT: concept direction. The record documents AI-assisted critical review. Individual reviewer contributions remain undocumented.",
     "url": "index.html#design/aegis-twin-v0-6",
     "record_status": "expanded",
@@ -270,7 +270,7 @@
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "6844d1085bd46690b00128473eb186637a518736e6af21c2da75c9ca6f15dada"
+    "content_sha256": "ec9912cc7674db0bcfe4632c405e1153cf38b50b33d2375605e1f8b575d124c8"
   },
   {
     "id": "aegis-veil-veilkeeper",

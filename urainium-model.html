@@ -15,11 +15,11 @@ nav a{text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
 <div class="bar"><div><h1>Sister Flow</h1><p>Compare how signals reach Rio, Hannah and Aster.</p></div><div class="tools"><label for="basis">Sample</label><select id="basis"><option value="shared">Freeze inboxes</option><option value="moving">Moving window</option></select><label for="seed">SEED</label><input id="seed" type="number" min="0" max="4294967295" value="2026"><button id="reset">Reset</button><button id="next">Next anchor →</button></div></div>
 <div class="row routing"><div class="tools"><label for="dist">Distribution</label><select id="dist"><option value="mixed">Mixed</option><option value="synchronized">Synchronized</option><option value="staggered">Staggered</option><option value="selective">Selective</option><option value="independent">Independent</option></select><button id="trace">Save deliveries ↓</button></div><small>Changing mode clears the signal queues and counters.</small><p id="explain"></p></div><div class="timebar"><div>● MOMENT<strong id="now"></strong><small>Wall clock · local</small></div><div>● DURATION<strong id="age"></strong><small>Since wake · 1 min / orbit</small></div><div>● CONTINUITY<strong id="turns"></strong><small>Saved turns · 24 / orbit</small></div><button id="rest" disabled>Rest</button></div>
 <div id="notice" role="status">Browser simulation · Scripted dialogue</div><div class="grid"><section><div class="hud row"><small id="stage">01 &nbsp; SOURCE</small><div class="tools"><button id="home">Center</button><button id="pause">Pause motion</button></div></div>
-<canvas id="scene" aria-label="Hannah in gold, Aster in green, Rio in blue. White pulses show simulated arrivals. Pink and amber pulses trace scripted ideas and replies."></canvas>
+<canvas id="scene" aria-label="Hannah in gold, Aster in green, Rio in blue. White pulses show simulated arrivals. Circles mark scripted ideas and diamonds mark replies."></canvas>
 <div id="motionPanel"><b id="routeLabel">Ready</b><div class="tools"><label for="balance">Source display</label><select id="balance"><option value="2">Half · 1 in 2</option><option value="1">Full · all</option><option value="4">Quiet · 1 in 4</option></select><label><input id="repeat" type="checkbox" checked> Replay exchange</label></div></div><div class="stream"><div class="row"><b id="emitter">Connecting…</b><b id="word"></b><small id="parallel"></small></div><div id="boxes"><div>Rio<small id="box0"></small></div><div>Hannah<small id="box1"></small></div><div>Aster<small id="box2"></small></div></div></div><div class="arrivals"><small>DELIVERY DELAY · MS &nbsp; / &nbsp; · = no arrival yet</small><div id="matrix"></div></div><div class="data row"><div><small id="packet"></small><div id="bits" class="bits"></div></div><div><small>ANCHOR TIME</small><div id="clock"></div></div><div><small>PEER INPUTS</small><div id="count">0 / 6</div></div></div></section>
 <aside><div class="row"><h2>Conversation</h2><button id="save">Save round ↓</button></div><div class="mono" id="state" role="status"></div><div id="log" aria-live="polite"></div>
 <div><label for="topic">SHARED QUESTION</label><select id="topic"><option>How could we light a treehouse without electricity?</option><option>How could a garden play music in the rain?</option><option>How could we leave a message for the next century?</option></select><div class="row"><button class="primary" id="run">Play exchange</button><button id="stop" hidden>Stop</button><small id="hint">Scripted replies</small></div></div></aside></div>
-<footer><div class="tools"><small>◉ &nbsp; Incoming signals</small><small style="color:#ff89c5">Pink · idea &nbsp; / &nbsp; Amber · reply</small></div><small>Drag to orbit · Select a sister to trace her links</small></footer>
+<footer><div class="tools"><small>◉ &nbsp; Incoming signals</small><small style="color:#ff89c5">● Idea &nbsp; / &nbsp; <span style="color:#ffc691">◆ Reply</span></small></div><small>Drag to orbit · Select a sister to trace her links</small></footer>
 <div class="row"><h2>Personal timelines</h2><small>Last five contributions per sister</small></div>
 <div id="hist"></div>
 <div class="bench"><div class="row"><h2>Count signals over time</h2><div class="tools"><select id="density" aria-label="Signal density"><option value="1">Sparse · 4 signals</option><option value="4">Dense · 16 signals</option><option value="0">Silence · 0 signals</option></select><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select><button class="primary" id="test">Run 8 ticks</button></div></div>
@@ -27,7 +27,7 @@ nav a{text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
 <details><summary>What moves between the three inboxes?</summary>
 <p>The browser simulates 13-bit words. Mixed mode sends five events to one or two recipients with a delay, then one to all three together. Synchronized and staggered modes send every event to all three. Selective mode sends each event to one or two. Independent mode uses three separate timers.</p>
 <p>Compare the same source ID across the three rows. A number gives the delay in milliseconds. A dot means that arrival has not been recorded. Each inbox holds the latest 64 arrivals. The display can draw fewer pulses without changing those counts. Save deliveries exports up to 900 recent arrivals in the current mode.</p>
-<p>Freeze inboxes samples up to three waiting words per sister at the start of the exchange. Moving window samples each inbox again at the start of each turn. These choices change the recorded samples. The dialogue is prewritten and stays the same. Pink paths show the first ideas moving to both peers. Amber paths show the addressed replies. Replay repeats the paths without adding messages.</p></details>
+<p>Freeze inboxes samples up to three waiting words per sister at the start of the exchange. Moving window samples each inbox again at the start of each turn. These choices change the recorded samples. The dialogue is prewritten and stays the same. Pink circles carry the first ideas to both peers. Amber diamonds carry replies to one peer. A highlighted path indicates a matched receipt. Replay repeats the paths without adding messages.</p></details>
 <details><summary>What do the rings and anchor measure?</summary><p>The inner ring tracks wall-clock seconds. The middle ring tracks elapsed time since wake. The outer ring counts each sister’s contributions. Rest pauses arrivals until Wake. Pause motion freezes the drawing only.</p><p>The seed selects a repeatable anchor from a toy decay chain of 24 simulated parents. Anchor time is the event’s simulated timestamp. The moving signals come from separate browser timers. They are software examples, not radiation measurements or evidence of subjective experience.</p></details>
 <details id="limits-title"><summary>About this model and privacy</summary><p>This demonstration runs in the browser with scripted text. It does not connect to a live model or a private conversation history. Reloading clears the session. The save buttons download JSON files to your device.</p><p>Ray Peloquin · Original UrAInium prototype with Grok Build · Sister Flow with Asteris / ChatGPT.</p></details>
 </main>
@@ -315,14 +315,19 @@ for(let f of letters){
 if(!((f.from===i&&f.to===j)||(f.from===j&&f.to===i)))continue;
 let dt=t-f.born,dir=f.from===i?1:-1;
 let loc=u=>pos(dir>0?u:1-u,dir*.017);
-let color=colors[f.from],ink=f.matched?pink:(f.reply?'#ffc691':'#db96bf');
+let color=colors[f.from],ink=f.reply?'#ffc691':pink;
 if(f.matched){g.beginPath();g.moveTo(...pos(0));g.quadraticCurveTo(a[0]+dx*.5-dy*bend*2,a[1]+dy*.5+dx*bend*2,...pos(1));stroke(pink,2,.93)}
 for(let k=0;k<3;k++){
  let u=(dt-k*.23)/2.58;if(u<0||u>1)continue;
  let [x,y]=loc(u);
  if(!k){
  for(let m=0;m<28;m++){let v=u-m*.006;if(v<0)break;let [px,py]=loc(v);dot(px,py,4.2-m*.13,ink,.78*(1-m/28))}
- halo(x,y,23,ink,.93);dot(x,y,5.2,ink);dot(x,y,3.2,'#fff6fc')
+ halo(x,y,23,ink,.93);
+ if(f.reply){
+   g.save();g.translate(x,y);g.rotate(Math.PI/4);
+   g.fillStyle=ink;g.fillRect(-6,-6,12,12);
+   g.fillStyle='#362136';g.fillRect(-3,-3,6,6);g.restore()
+ }else{dot(x,y,5.2,ink);dot(x,y,3.2,'#fff6fc')}
  }else{halo(x,y,11,color,.83);dot(x,y,2.9,color)}
 }
 }
