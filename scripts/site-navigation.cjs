@@ -1,4 +1,7 @@
 'use strict';
+const { createHash } = require('node:crypto');
+const { readText } = require('./test-text.cjs');
+const usageRevision = createHash('sha256').update(readText(require('node:path').join(__dirname,'../well-usage.js'))).digest('hex').slice(0,12);
 const routes = [
   ['index.html', '✳ Mimir’s Well'],
   ['catalog.html', 'Catalog'],
@@ -17,8 +20,8 @@ function withNavigation(name, html) {
   const css = '<link rel="stylesheet" href="' + prefix + 'well-nav.css">';
   const excluded = ['legal.html','scriptorium.html','scriptorium-notebook.html','test-worksheet.html'];
   const usage = prefix || excluded.includes(name) ? '' :
-    '<script defer src="well-usage.js" data-page="' + name + '"></script>';
-  html = html.replace(/<script defer src="well-usage\.js" data-page="[^"]+"><\/script>/g,'');
+    '<script defer src="well-usage.js?v=' + usageRevision + '" data-page="' + name + '"></script>';
+  html = html.replace(/<script defer src="well-usage\.js(?:\?v=[a-f0-9]+)?" data-page="[^"]+"><\/script>/g,'');
   // Replace only the shared strip. Preserve skip links and page-specific navigation.
   html = html.replace(/<div id="well-nav"[^>]*>[\s\S]*?<\/div>/, '')
     .replace(/<link rel="stylesheet" href="(?:\.\.\/)?well-nav.css">/, '');
