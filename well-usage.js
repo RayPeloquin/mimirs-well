@@ -29,7 +29,7 @@
     url.searchParams.set('p', label);
     if (event) url.searchParams.set('e','1');
     fetch(url, {method:'GET', mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
-      keepalive:true, cache:'no-store', redirect:'error'})
+      keepalive:true, cache:'no-store', redirect:'follow'})
       .then(()=>report('Request sent. Confirm the count in GoatCounter.'))
       .catch(()=>report('Request blocked or network unavailable.'));
   }
