@@ -28,6 +28,7 @@
     const url = new URL('https://' + site + '.goatcounter.com/count');
     url.searchParams.set('p', label);
     if (event) url.searchParams.set('e','1');
+    if (label === 'well-visit') url.searchParams.set('t','Estimated visits across the Well');
     fetch(url, {method:'GET', mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
       keepalive:true, cache:'no-store', redirect:'follow'})
       .then(()=>report('Request sent. Confirm the count in GoatCounter.'))
@@ -46,6 +47,8 @@
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange', start);
     send('/mimirs-well/' + (page==='index.html'?'':page), false);
+    // A shared event path lets GoatCounter deduplicate this visit across pages.
+    send('well-visit');
     document.addEventListener('click', e=>{
       if (!e.isTrusted) return;
       const item=e.target.closest('button,a[href]');

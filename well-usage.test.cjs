@@ -29,7 +29,7 @@ test('Usage counts public page names and distinct actions without text, credenti
   click('','https://private.example/');
   click('load-more');
   click('load-more');
-  assert.deepEqual(requests.map(r=>r.url.searchParams.get('p')),['/mimirs-well/','project-crucible','projects-show-more']);
+  assert.deepEqual(requests.map(r=>r.url.searchParams.get('p')),['/mimirs-well/','well-visit','project-crucible','projects-show-more']);
   for(const {url,opts} of requests){
     assert.equal(url.hostname,'test-only.goatcounter.com');
     // Fetch rejects no-cors with any redirect mode other than follow.
@@ -41,12 +41,14 @@ test('Usage counts public page names and distinct actions without text, credenti
     assert.doesNotMatch(url.href,/secret|private/);
   }
   const bench=simulate('combine.html');
-  bench.click('download');
-  assert.equal(bench.requests[1].url.searchParams.get('p'),'bench-download-brief');
+  assert.equal(bench.requests[1].url.searchParams.get('p'),'well-visit');
   assert.equal(bench.requests[1].url.searchParams.get('e'),'1');
+  bench.click('download');
+  assert.equal(bench.requests[2].url.searchParams.get('p'),'bench-download-brief');
+  assert.equal(bench.requests[2].url.searchParams.get('e'),'1');
   const catalog=simulate('catalog.html');
   catalog.events.input({isTrusted:true,target:{matches:()=>true,value:'private'}});
-  assert.equal(catalog.requests[1].url.searchParams.get('p'),'catalog-filter');
+  assert.equal(catalog.requests[2].url.searchParams.get('p'),'catalog-filter');
 });
 test('Usage skips privacy signals, opted out browsers, offline copies and automation',()=>{
   for(const option of [{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},
