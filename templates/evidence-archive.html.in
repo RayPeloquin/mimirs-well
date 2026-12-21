@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence archive · Mimir’s Well</title>
+<meta name="description" content="Download the Well’s preserved research receipts, compare run history and check source files against their SHA-256 digests.">
+<link rel="stylesheet" href="catalog-browser.css">
+<style>
+nav,.links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;align-items:center}
+header{margin:2rem 0;padding:clamp(1rem,4vw,2.4rem);border:1px solid var(--line);background:linear-gradient(120deg,#112e32,#101c2c);border-radius:1rem}
+.kicker,th{font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+header p,section>p{max-width:76ch}.primary{display:inline-block;background:var(--mint);color:var(--bg);padding:.65rem 1rem;border-radius:.4rem;text-decoration:none;font-weight:700}
+h2{font-size:2rem;margin:1.6rem 0 .4rem}.stats,.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
+.stats p{margin:0;border-left:2px solid var(--line);padding-left:1rem;color:var(--muted)}.stats b{display:block;font:2.45rem Georgia,serif;color:var(--ink)}
+.shelf article{padding:1rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel)}h3{margin:.3rem 0;font-size:1.1rem}
+.ok{color:var(--mint)}.warn{color:#ffce8c}summary{cursor:pointer;color:var(--mint)}
+details{margin:1.1rem 0}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:.68rem .4rem;border-bottom:1px solid var(--line)}tr:target{background:#34422e}
+.scroll{overflow:auto}.scroll table{min-width:41rem}caption{text-align:left;color:var(--muted)}footer{margin-top:2rem}
+</style></head><body>
+<nav><a class="brand" href="index.html">Mimir’s Well</a><a href="chronicle.html">The Chronicle</a><a href="diogenes-lantern.html">Diogenes’ Lantern</a><a href="publication-safety.html">Publication safeguards</a></nav>
+<main>
+<header><div class="kicker">Research records · Latest receipt {{date}} UTC</div>
+<h1>Evidence archive</h1>
+<p>Inspect a run, check its source revision or take a copy of the collection. The Well keeps these files in version control after temporary workflow downloads expire.</p>
+<div class="links"><a class="primary" href="evidence/well-evidence.zip" download>Download archive (ZIP)</a><a href="evidence/manifest.json">Manifest (JSON)</a><a href="evidence/SHA256SUMS.txt">SHA-256 list</a></div>
+<details><summary>Verify your copy</summary><p>Compare the output of <code>sha256sum well-evidence.zip</code> or PowerShell <code>Get-FileHash well-evidence.zip</code> to this SHA-256 value.</p><code>{{digest}}</code>
+<p>After extraction, run <code>sha256sum -c SHA256SUMS</code> from the extracted folder. The ZIP includes the original workflow ZIPs under <code>originals/</code>, their JSON receipts, the manifest and supporting files. Matching hashes confirm byte integrity. They cannot establish scientific validity or independent replication.</p></details></header>
+<div class="stats"><p><b>{{count}}</b>Lantern receipts</p><p><b>{{runs}}</b>Distinct runs preserved</p><p><b>{{missing}}</b>Runs with metadata only</p></div>
+<section><h2>Research and software records</h2>
+<div class="shelf">
+<article><h3>Chronicle replays</h3><p>The authors reran fixed synthetic examples to check repeatability. The expanded suite includes deliberately altered cases.</p><a href="research/chronicle/run-receipt.json">First receipt</a> · <a href="research/chronicle/v2/receipt.json">Expanded receipt</a> · <a href="research/chronicle/v2/error-controls-receipt.json">Error controls</a></article>
+<article><h3>Temporal Acoustics</h3><p>Historical simulation report. Five of eight strong solid inclusions triggered the cavity score. The archive preserves this counterexample alongside the original results.</p><a href="chronicle.html#archived-temporal-acoustics">Read limitations</a> · <a href="research/chronicle/archive-index.json">File index</a></article>
+<article><h3>Website checks</h3><p>These dated receipts record software tests and deployment comparisons. They say nothing about the performance of a proposed physical design.</p><a href="verification-receipt.html">Regression check</a> · <a href="trial-v-receipt.html">Trial V</a></article>
+</div></section>
+<section><h2>Diogenes’ Lantern</h2>
+<p>Each receipt records a search of public metadata and a replay of fixed software checks. Leads can repeat. The count describes unreviewed citations. A completed search does not confirm a finding.</p>
+<p><a href="#artifact-16240020096">Run 25</a> preserves both the partial search and its later retry. The uncertainty query received an HTTP 429 rate limit on the first attempt. Each receipt has a separate artifact ID.</p>
+<details id="gaps"><summary>View {{missing}} runs without original receipts</summary><p>Only workflow metadata was available for these runs at capture. The recorded outcome describes the job. No missing receipt has been reconstructed.</p><ul>{{gaps}}</ul></details>
+<div class="scroll" role="region" aria-label="Scrollable receipt table" tabindex="0"><table>
+<caption>Newest observation first. Run numbers open GitHub. JSON files open directly from the Well.</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">Observed UTC</th><th scope="col">Receipt status</th><th scope="col">Leads</th><th scope="col">Original receipt</th></tr></thead>
+<tbody>{{rows}}</tbody></table></div></section>
+<footer><a href="https://github.com/RayPeloquin/mimirs-well/commits/main/evidence/manifest.json">Snapshot history</a> · <a href="https://github.com/RayPeloquin/mimirs-well/blob/main/docs/evidence-archive.md">Preservation method</a> · <a href="index.html">Back to the Well</a></footer>
+</main></body></html>
