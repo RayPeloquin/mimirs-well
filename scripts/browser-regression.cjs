@@ -529,6 +529,19 @@ const root = path.resolve(__dirname, '..');
     await staticPage.goto(base+'/');
     await staticPage.locator('main a[href="research-cycle.html"]').first().click();
     assert.ok(staticPage.url().endsWith('/research-cycle.html'));
+    for (const route of ['index.html','catalog.html','records/ac-cognition-engine.html','combine.html','ledger.html','evidence-archive.html','sitemap.html']) {
+      await staticPage.goto(base+'/'+route);
+      const menu = staticPage.locator('#well-nav a');
+      assert.equal(await menu.count(), 6);
+      for (const width of [320,390,1280]) {
+        await staticPage.setViewportSize({width,height:844});
+        assert.ok(await menu.evaluateAll(links=>links.every(a=>{
+          const r=a.getBoundingClientRect();
+          return r.left>=-1 && r.right<=innerWidth+1 && r.height>=43 && a.scrollWidth<=r.width+1;
+        })), route+' navigation at '+width);
+      }
+    }
+    console.log('PASS shared navigation without JavaScript on phone and desktop');
     const cycleStages=['scriptorium.html','orrery.html','guided-alchemy.html','dimensional-witness.html','equation-bench.html','test-queue.html','chronicle.html','ledger.html','combine.html','how-to-misread.html'];
     for(const route of cycleStages){await staticPage.goto(base+'/research-cycle.html');const stage=staticPage.locator('main a[href="'+route+'"]').first();assert.ok(await stage.isVisible(),route+' missing from body map');await stage.click();assert.ok(staticPage.url().endsWith('/'+route));const back=staticPage.locator('main a[href="research-cycle.html"]').first();assert.ok(await back.isVisible(),route+' missing body return');await back.click();assert.ok(staticPage.url().endsWith('/research-cycle.html'));}
     for(const width of [320,390,768]){await staticPage.setViewportSize({width,height:844});assert.ok(await staticPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Cycle map overflow '+width);}

@@ -1,0 +1,25 @@
+'use strict';
+const routes = [
+  ['index.html', '✳ Mimir’s Well'],
+  ['catalog.html', 'Catalog'],
+  ['combine.html', 'Alchemist’s Bench'],
+  ['ledger.html', 'Ledger'],
+  ['evidence-archive.html', 'Evidence'],
+  ['sitemap.html', 'Site map']
+];
+
+function withNavigation(name, html) {
+  const prefix = name.startsWith('records/') ? '../' : '';
+  const links = routes.map(([file, label]) =>
+    '<a href="' + prefix + file + '"' + (file === name ? ' aria-current="page"' : '') + '>' + label + '</a>'
+  ).join('');
+  const bar = '<div id="well-nav" role="navigation" aria-label="Site">' + links + '</div>';
+  const css = '<link rel="stylesheet" href="' + prefix + 'well-nav.css">';
+  // Replace only the shared strip. Preserve skip links and page-specific navigation.
+  html = html.replace(/<div id="well-nav"[^>]*>[\s\S]*?<\/div>/, '')
+    .replace(/<link rel="stylesheet" href="(?:\.\.\/)?well-nav.css">/, '');
+  const start = /(<body[^>]*>\s*(?:<a class="skip(?:-link)?"[^>]*>[^<]*<\/a>\s*)?)/i;
+  if (!start.test(html) || !html.includes('</head>')) throw Error('Missing page structure in ' + name);
+  return html.replace('</head>', css + '</head>').replace(start, '$1' + bar);
+}
+module.exports = { withNavigation };
