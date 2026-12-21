@@ -44,14 +44,29 @@ test('unfamiliar and unreviewed titles are not silently forced into a family', (
   assert.deepEqual(familyIdsFor('Unidentified project 2027'), []);
 });
 
-test('all current source titles remain discoverable, with explicit unmapped remainder', () => {
-  const src = readText('catalog.js');
-  const groupMatches = [...src.matchAll(/\["(safety|biology|physics|infrastructure|robotics|community|defense)","([^"]+)","((?:\\.|[^"\\])*)"\]/g)];
-  const titles = groupMatches.flatMap(m => JSON.parse('"' + m[3] + '"').split('\n').map(s => s.split(' — ')[0]));
-  assert.ok(titles.length > 300, 'Recovered catalog should be available for classification');
-  const mapped = titles.filter(title => familyIdsFor(title).length > 0);
-  assert.ok(mapped.length / titles.length > 0.7, 'Existing work should have useful family coverage');
-  assert.ok(mapped.length < titles.length, 'Unmapped projects should remain visible as a review queue');
+test('complete project titles map to valid families in the static catalog', () => {
+  const {currentTitles} = require('./scripts/inventory.cjs');
+  const titles = currentTitles();
+  const catalog = readText('catalog.html');
+  const rows = [...catalog.matchAll(/class="catalog-entry"[^>]*data-families="([^"]+)"/g)];
+  assert.equal(rows.length, titles.length);
+  const entries = JSON.parse(readText('catalog.json'));
+  assert.deepEqual(entries.map(r => r.title).sort(), titles.slice().sort());
+  entries.forEach((record,i) => {
+    const found = familyIdsFor(record.title);
+    assert.ok(found.length, 'Review family mapping for ' + record.title);
+    assert.ok(found.every(id => ids.has(id)), record.title);
+    assert.equal(new Set(found).size, found.length);
+    assert.deepEqual(rows[i][1].split(' '), found, record.title);
+  });
+  assert.ok(!catalog.includes('value="unmapped"'));
+});
+
+test('archive titles use the full name and retain the unknown-title fallback', () => {
+  assert.deepEqual(familyIdsFor('Little Gatekeeper'), ['clinical-care']);
+  assert.deepEqual(familyIdsFor('HFH Generalization Specification'), ['court-governance']);
+  assert.deepEqual(familyIdsFor('QF-01 — Numerical research'), ['physics-quantum']);
+  assert.deepEqual(familyIdsFor('QF-01 — Different study'), []);
 });
 
 test('homepage keeps the Registry and catalog filters alongside the family explorer', () => {
