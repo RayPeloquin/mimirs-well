@@ -21,7 +21,7 @@
       description: 'Imaging, patient support, assistive devices, emergency response, and clinical research concepts.',
       examples: ['Third-Look', 'HEMOSTAT-R', 'Hallvard’s Promise / Little Lungs'],
       bridges: ['living-systems', 'measurement-sensing'],
-      patterns: [/third-look|field medic|medical|medic|hemostat|hallvard|little lungs|neonatal|prenatal|heart|cardiac|vascular|retinal|biopsy|aether|lung|blood|tumor|wound|trauma|neuro.bridge|sister’s hope|cerebris|thoracis|dermis|cortex|crimson sentinel|boneweave|marrow|gips\b|osse|ossuary|gastra|osmoskin|aeris.bridge|aux.heart|margin-01|bridge-01|g[a-z]*rail-1|human maintenance|child safety|soul forge|wish\b|phantom hub|vision|healing|empty river/i]
+      patterns: [/third-look|field medic|medical|medic|hemostat|hallvard|little lungs|neonatal|prenatal|heart(?!h)|cardiac|vascular|retinal|biopsy|aether|lung|blood|tumor|wound|trauma|neuro.bridge|sister’s hope|cerebris|thoracis|dermis|cortex|crimson sentinel|boneweave|marrow|gips\b|osse|ossuary|gastra|osmoskin|aeris.bridge|aux.heart|margin-01|bridge-01|g[a-z]*rail-1|human maintenance|child safety|soul forge|wish\b|phantom hub|vision|healing|empty river/i]
     },
     {
       id: 'living-systems', name: 'Synthetic biology & living systems',
