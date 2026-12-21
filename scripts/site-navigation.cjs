@@ -15,11 +15,15 @@ function withNavigation(name, html) {
   ).join('');
   const bar = '<div id="well-nav" role="navigation" aria-label="Site">' + links + '</div>';
   const css = '<link rel="stylesheet" href="' + prefix + 'well-nav.css">';
+  const excluded = ['legal.html','scriptorium.html','scriptorium-notebook.html','test-worksheet.html'];
+  const usage = prefix || excluded.includes(name) ? '' :
+    '<script defer src="well-usage.js" data-page="' + name + '"></script>';
+  html = html.replace(/<script defer src="well-usage\.js" data-page="[^"]+"><\/script>/g,'');
   // Replace only the shared strip. Preserve skip links and page-specific navigation.
   html = html.replace(/<div id="well-nav"[^>]*>[\s\S]*?<\/div>/, '')
     .replace(/<link rel="stylesheet" href="(?:\.\.\/)?well-nav.css">/, '');
   const start = /(<body[^>]*>\s*(?:<a class="skip(?:-link)?"[^>]*>[^<]*<\/a>\s*)?)/i;
   if (!start.test(html) || !html.includes('</head>')) throw Error('Missing page structure in ' + name);
-  return html.replace('</head>', css + '</head>').replace(start, '$1' + bar);
+  return html.replace('</head>', css + usage + '</head>').replace(start, '$1' + bar);
 }
 module.exports = { withNavigation };
