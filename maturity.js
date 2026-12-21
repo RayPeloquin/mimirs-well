@@ -34,6 +34,11 @@ function update() {
 }
 form.addEventListener('input',update);
 form.addEventListener('submit',event=>event.preventDefault());
-form.addEventListener('reset',()=>queueMicrotask(update));
+form.addEventListener('reset',event=>{
+  event.preventDefault();
+  form.elements.family.value='';
+  form.elements.q.value='';
+  update();
+});
 form.hidden=false;
 update();
