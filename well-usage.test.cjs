@@ -55,5 +55,5 @@ test('The notebook, worksheet, privacy controls and static records never load th
     ...fs.readdirSync('records').filter(f=>f.endsWith('.html')).map(f=>'records/'+f)])
     assert.ok(!readText(f).includes('well-usage.js'),f);
   for(const f of ['index.html','catalog.html','maturity.html','combine.html','equation-bench.html','evidence-archive.html'])
-    assert.equal(readText(f).split('src="well-usage.js" data-page="'+f+'"').length,2);
+    assert.equal(readText(f).replace(/\?v=[a-f0-9]{12}/g,'').split('src="well-usage.js" data-page="'+f+'"').length,2);
 });
