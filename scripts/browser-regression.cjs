@@ -318,6 +318,15 @@ const root = path.resolve(__dirname, '..');
     );
     assert.deepEqual(readers,data.map(record=>({id:record.id,title:record.title,status:record.record_status})));
     assert.equal(await page.locator('#pending-total').textContent(),String(pendingCount));
+    const byFamily = require('../research-families.js').familyIdsFor;
+    const cardFamilies = await page.locator('#projects [data-record-id]').evaluateAll(cards =>
+      cards.map(card => [card.dataset.recordId,card.dataset.families]));
+    const familyMap = new Map(cardFamilies);
+    for (const record of data) {
+      assert.equal(familyMap.get(record.id),byFamily(record.title).join(' '),record.title);
+    }
+    assert.equal(await page.locator('#family option[value="unmapped"]').count(),0);
+    console.log('PASS homepage research families match all catalog titles');
     assert.ok((await staticPage.locator('#projects > .sectionhead').textContent())
       .includes(`${data.length} distinct project cards: ${reviewedCount} expanded records and ${pendingCount} awaiting source review`));
     console.log('PASS all interactive project IDs, titles and review statuses match the public catalog');

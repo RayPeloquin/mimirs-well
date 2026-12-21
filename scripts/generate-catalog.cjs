@@ -41,7 +41,7 @@ assert.equal(new Set(ledgerRecords.map(record => record.url)).size, ledgerRecord
 
 const { families, familyIdsFor } = require('../research-families.js');
 const familyNames = new Map(families.map(({ id, name }) => [id, name]));
-familyNames.set('unmapped', 'Awaiting family mapping');
+if (entries.some(entry => !familyIdsFor(entry.title).length)) familyNames.set('unmapped', 'Awaiting family mapping');
 
 const ledgerAliases = {
   1: 'ka-patch-bioenergy-jewelry',
@@ -421,7 +421,7 @@ output('catalog.html', `<!doctype html>
 <title>Project catalog · Mimir’s Well</title><link rel="stylesheet" href="catalog-browser.css"><script defer src="catalog-browser.js?v=artwork-20261127"></script></head>
 <body><a class="brand" href="index.html#projects">✳ Mimir’s Well</a>
 <main><h1>Project catalog</h1>
-<p>Browse ${entries.length} projects. Research families group related questions. Review status tracks source review. Evidence type reflects the published Ledger where a project has an entry.</p>\n<p class="catalog-safety">Some energy-system records have technical-source publication holds or review-watch status. Public summaries are not technical-release approvals. <a href="publication-safety.html">See the publication safety policy</a>.</p>
+<p>Browse ${entries.length} projects. Research families group related questions. Assignments are provisional while source review is pending. Evidence type reflects the published Ledger where a project has an entry.</p>\n<p class="catalog-safety">Some energy-system records have technical-source publication holds or review-watch status. Public summaries are not technical-release approvals. <a href="publication-safety.html">See the publication safety policy</a>.</p>
 <p><a href="illustrated-designs.html">Browse illustrated designs</a> · artwork availability is separate from source review and evidence.</p>
 ${illustrationIndex}
 <form id="catalog-controls" hidden>

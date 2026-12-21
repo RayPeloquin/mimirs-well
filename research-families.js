@@ -90,6 +90,55 @@
   // Specific curation overrides broad title-pattern matches when a record’s
   // primary research question does not fit every matching family label.
   const familyOverrides = new Map([
+    // Based on the published project descriptions.
+    ['adaptive pulse process control / appc', ['materials-making', 'water-energy']],
+    ['ambassador anti-jamming satellite navigation system', ['measurement-sensing', 'aerospace-propulsion']],
+    ['arbor / seed', ['court-governance']],
+    ['areopagus', ['court-governance']],
+    ['atcb', ['court-governance']],
+    ['confluence-01 — synthetic sense', ['measurement-sensing', 'embodiment-interfaces']],
+    ['crystal damping loop', ['measurement-sensing', 'materials-making']],
+    ['crystal security', ['measurement-sensing', 'field-protection']],
+    ['echo bowl', ['measurement-sensing', 'physics-quantum']],
+    ['edge reflex mesh — local control and safety reflexes', ['field-protection', 'court-governance']],
+    ['emh — field guide gloves', ['clinical-care', 'embodiment-interfaces']],
+    ['euplectella node a / node b', ['materials-making']],
+    ['fqsc-01', ['physics-quantum']],
+    ['fsams-skin — eva concept', ['aerospace-propulsion', 'field-protection']],
+    ['ghost fiber', ['measurement-sensing', 'physics-quantum']],
+    ['governed acoustofluidic system', ['materials-making', 'clinical-care']],
+    ['jaguar mode', ['field-protection', 'embodiment-interfaces']],
+    ['janus-10', ['community-learning', 'court-governance']],
+    ['nexus bridge', ['embodiment-interfaces', 'clinical-care']],
+    ['odin’s ravens', ['field-protection', 'measurement-sensing']],
+    ['rotatable pattern filter glasses', ['embodiment-interfaces', 'measurement-sensing']],
+    ['truth resolution stack', ['court-governance']],
+    ['veil-e-edison-01', ['measurement-sensing', 'physics-quantum']],
+    ['vhg - vigilant hibernation grid', ['measurement-sensing', 'field-protection']],
+    ['vowed self-continuity engine', ['court-governance']],
+    // Provisional navigation for archive titles still awaiting source review.
+    ['ah-1 / sh-1 — underground campus', ['water-energy', 'materials-making']],
+    ['buoyant impulse pod', ['water-energy']],
+    ['burst-mode subsurface actuation', ['materials-making']],
+    ['gaian needle-mole', ['materials-making', 'measurement-sensing']],
+    ['hbftune — eeg concept', ['measurement-sensing', 'embodiment-interfaces']],
+    ['heimdall-qpl', ['physics-quantum']],
+    ['hephaestus — autonomous forge', ['materials-making']],
+    ['hfh generalization specification', ['court-governance']],
+    ['hr-01 — human router', ['embodiment-interfaces', 'measurement-sensing']],
+    ['laaf pinn', ['physics-quantum', 'court-governance']],
+    ['little gatekeeper', ['clinical-care']],
+    ['mercurius / echo mercurius', ['court-governance']],
+    ['paleoframe-1', ['living-systems']],
+    ['parseval — coolant system', ['water-energy']],
+    ['poseidon’s trident', ['field-protection']],
+    ['qf-01 — numerical research', ['physics-quantum']],
+    ['tb-01m grootslang', ['materials-making']],
+    ['telluric accelerator / mass driver', ['aerospace-propulsion', 'physics-quantum']],
+    ['telluric transmitter', ['measurement-sensing']],
+    ['torus vault', ['aerospace-propulsion', 'materials-making']],
+    ['vsrl-01 — accelerator', ['physics-quantum']],
+    // Corrections to keyword matches.
     ['bridle-1 — monolithic cellular aerospike', ['aerospace-propulsion']],
     ['aether shroud', ['field-protection']],
     ['aether-latch memory', ['materials-making']],
@@ -144,9 +193,9 @@
   select.setAttribute('aria-label', 'Filter by research family');
   select.append(new Option('All research families', 'all'));
   for (const f of families) select.append(new Option(f.name + ' (' + counts.get(f.id) + ')', f.id));
-  select.append(new Option('Awaiting family mapping (' + unmapped + ')', 'unmapped'));
+  if (unmapped) select.append(new Option('Awaiting family mapping (' + unmapped + ')', 'unmapped'));
   const initial = new URLSearchParams(window.location.search).get('family');
-  select.value = initial === 'unmapped' || byId.has(initial) ? initial : 'all';
+  select.value = (unmapped && initial === 'unmapped') || byId.has(initial) ? initial : 'all';
   controls.insertBefore(select, document.getElementById('stage'));
 
   function make(tag, className, text) {
@@ -172,7 +221,9 @@
   }
   const summary = document.getElementById('family-overview');
   const mapped = cards.length - unmapped;
-  if (summary) summary.textContent = mapped + ' of ' + cards.length + ' project cards have at least one proposed family connection; ' + unmapped + ' await mapping. Membership organizes inquiry, not readiness or scientific validation.';
+  if (summary) summary.textContent = mapped + ' of ' + cards.length + ' projects have a research family.' +
+    (unmapped ? ' ' + unmapped + ' await mapping.' : '') +
+    ' Projects can appear in several families. Assignments are provisional while source review is pending.';
   if (unmapped) {
     const article = make('article', 'family-card family-unmapped');
     article.append(make('span', 'family-count', unmapped + ' cards'), make('h3', '', 'Awaiting family mapping'), make('p', '', 'Archive entries without an assigned research family remain available for review and discovery.'));
