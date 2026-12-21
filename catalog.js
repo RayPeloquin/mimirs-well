@@ -47,7 +47,7 @@ const top=document.createElement('div');top.className='cardtop';const thirdIndex
 const stage=document.createElement('span');stage.className='stage';stage.textContent='Public repository';
 const h=document.createElement('h3');h.textContent=showcaseTitles.h;
 const p=document.createElement('p');p.textContent='Three-camera wound-imaging handpiece research. Explore the design, development record and limitations.';
-const a=document.createElement('a');a.href='https://github.com/RayPeloquin/Third-Look-Three-Camera';a.textContent='Open project repository ↗';third.append(top,stage,h,p,a);grid.append(third);
+const a=document.createElement('a');a.href='https://github.com/RayPeloquin/Third-Look-Three-Camera';a.textContent=h.textContent+' repository ↗';third.append(top,stage,h,p,a);grid.append(third);
 // AEGIS-TWIN v0.6 has a public overview, but its safety and human-interface work is still conceptual.
 const aegis=document.createElement('article');aegis.className='card';aegis.dataset.category='robotics';aegis.dataset.stage='repository';
 const aegisTop=document.createElement('div');aegisTop.className='cardtop';

@@ -34,8 +34,6 @@ button:hover{background:#203840}
 .ledger-entry__top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;color:var(--gold);font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em}
 .ledger-entry__date{color:var(--muted);letter-spacing:0}
 .ledger-entry__title{font-size:26px;margin:16px 0 8px}
-.ledger-entry__title a{text-decoration:none;color:var(--ink)}
-.ledger-entry__title a:hover{text-decoration:underline;color:var(--mint)}
 .ledger-entry__meta{font-size:12px;color:var(--mint);margin:0 0 10px}
 .ledger-entry__status{color:var(--gold);font-size:12px;margin:0 0 12px}
 .ledger-entry__summary{color:var(--muted);font-size:14px;margin:0 0 20px}
