@@ -1,8 +1,7 @@
 // Only public, build-time page names and fixed event labels leave the site.
-// Empty until the owner has verified the private dashboard.
 (() => {
   'use strict';
-  const site = '';
+  const site = 'mimirs-well';
   const page = document.currentScript.dataset.page;
   if (!site || location.origin !== 'https://raypeloquin.github.io' ||
       !location.pathname.startsWith('/mimirs-well/') ||
