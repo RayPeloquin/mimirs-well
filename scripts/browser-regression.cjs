@@ -546,6 +546,28 @@ const root = path.resolve(__dirname, '..');
       }
     }
     console.log('PASS shared navigation without JavaScript on phone and desktop');
+    await staticPage.goto(base+'/maturity.html');
+    assert.equal(await staticPage.locator('details li').count(), data.length);
+    await staticPage.locator('#numerical summary').click();
+    assert.ok(await staticPage.locator('#numerical li a').first().isVisible());
+    await page.goto(base+'/maturity.html');
+    for (const width of [320,390,1280]) {
+      await page.setViewportSize({width,height:844});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Dashboard overflow '+width);
+    }
+    const projectSearch=page.getByRole('searchbox');
+    await projectSearch.fill('CRUCIBLE');
+    assert.equal(await page.locator('details li:visible').count(),1);
+    assert.equal(await page.locator('details li:visible a').first().getAttribute('href'),'records/crucible.html');
+    await projectSearch.fill('no match 0000000');
+    assert.match(await page.locator('#tally').textContent(),/No matches/);
+    await page.getByRole('button',{name:'Clear filters'}).click();
+    await page.locator('select[name="family"]').selectOption('court-governance');
+    const filtered=await page.locator('details li:not([hidden])').count();
+    assert.ok(filtered>0 && filtered<data.length);
+    await page.getByRole('button',{name:'Clear filters'}).click();
+    assert.equal(await page.locator('details li:not([hidden])').count(),data.length);
+    console.log('PASS dashboard layout, static drill-down, project search and research family filters');
     const cycleStages=['scriptorium.html','orrery.html','guided-alchemy.html','dimensional-witness.html','equation-bench.html','test-queue.html','chronicle.html','ledger.html','combine.html','how-to-misread.html'];
     for(const route of cycleStages){await staticPage.goto(base+'/research-cycle.html');const stage=staticPage.locator('main a[href="'+route+'"]').first();assert.ok(await stage.isVisible(),route+' missing from body map');await stage.click();assert.ok(staticPage.url().endsWith('/'+route));const back=staticPage.locator('main a[href="research-cycle.html"]').first();assert.ok(await back.isVisible(),route+' missing body return');await back.click();assert.ok(staticPage.url().endsWith('/research-cycle.html'));}
     for(const width of [320,390,768]){await staticPage.setViewportSize({width,height:844});assert.ok(await staticPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Cycle map overflow '+width);}
