@@ -1466,13 +1466,14 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/cmh-01-contractile-heart-material-research.html",
     "source_urls": [
       "https://doi.org/10.1109/70.481753",
-      "https://doi.org/10.1089/soro.2019.0154"
+      "https://doi.org/10.1089/soro.2019.0154",
+      "https://openalex.org/W3089041650"
     ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "3db6103b8c4b5e519ae5f994fd171e581bcfea769715ccedf5b62df5c8183028"
+    "content_sha256": "c50f03f6223593d330b1568ae13d149c895c2db61fefaa5d24bc23cf114a5a30"
   },
   {
     "id": "conduct-architecture",
@@ -1815,14 +1816,17 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/deep-earth-listening-earth-stethoscope.html",
     "source_urls": [
       "https://data.openei.org/submissions/10824",
+      "https://catalog.data.gov/dataset/bradys-geothermal-field-das-earthquake-data",
       "https://gdr.openei.org/submissions/924",
-      "https://doi.org/10.1093/gji/ggy102"
+      "https://catalog.data.gov/dataset/bradys-geothermal-field-nodal-seismometer-data",
+      "https://doi.org/10.1093/gji/ggy102",
+      "https://openalex.org/W2789734212"
     ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "3d19febc24e3fe922ad4e4acaa88a425cf08a863d1ea8d0e5dd7e1e602054b0e"
+    "content_sha256": "2f1e6d3dbe88cf95fccc0dd84b15e1246c1237cfd0f8c9573bae2265126d2bc3"
   },
   {
     "id": "dermis-bioreactor-cradle",
@@ -2569,13 +2573,14 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/field-medic-guided-hand-support.html",
     "source_urls": [
       "https://doi.org/10.3389/frobt.2021.716598",
+      "https://elib.dlr.de/189619/1/frobt-08-716598%281%29.pdf",
       "https://arxiv.org/abs/2401.11709"
     ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "120f9c30ca45cb91d963c74482fbaf68b3d902a2aa8b82c4ecbeff9b99c21234"
+    "content_sha256": "9ba6047084c6ede79aa6b567790b120af6482c20850be67d735d7bb9f3eb28e1"
   },
   {
     "id": "fireground-fusion-hud",
@@ -4245,13 +4250,13 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/knock-moth-pool-tile-mapping.html",
     "source_urls": [
       "https://github.com/RayPeloquin/mimirs-well/blob/main/public-notes/knock-moth.md",
-      "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/ltbp/16007/16007.pdf#page=268"
+      "https://rosap.ntl.bts.gov/view/dot/35722/dot_35722_DS1.pdf#page=268"
     ],
     "ledger_url": "https://raypeloquin.github.io/mimirs-well/knock-moth-pool-tile-mapping-divergence-ledger.html",
     "ledger_updated": "2026-11-27",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "35ed92c5ba63058f9580d087f2182345302b2e8f2a78f14de8fbf18e759b9c8f"
+    "content_sha256": "c5592cb33dd2cac3b653d15064f9f292553c46cc652769c146f890638ee78123"
   },
   {
     "id": "laaf-pinn",
@@ -4628,6 +4633,7 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/margin-01-focused-ultrasound-drug-delivery-research.html",
     "source_urls": [
       "https://doi.org/10.1073/pnas.2103280118",
+      "https://openalex.org/W3197755130",
       "https://doi.org/10.1038/s41467-024-45818-7",
       "https://doi.org/10.1038/s41598-020-65617-6"
     ],
@@ -4635,7 +4641,7 @@
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "6ac926529cb3e3866c0d8484c1e90e275ac6f60619aae1ab9de097f3b5948792"
+    "content_sha256": "b057c860f289899c5893d9c2e8874df617ea392d3ea07a344651fe5504ca1098"
   },
   {
     "id": "medi-goo",
@@ -6404,13 +6410,14 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/quantum-slice-teleporter.html",
     "source_urls": [
       "https://raypeloquin.github.io/mimirs-well/research-plates.html#quantum-slice-study",
-      "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation"
+      "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation",
+      "https://quantum.country/teleportation"
     ],
     "ledger_url": null,
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "17155538807baac2dc19691c98a9415c718596528637724db8bcfa5f2102f884"
+    "content_sha256": "f7ffb4357fd2e5ac4e2d029ba32d30239b400950b227b0724506359e178c43eb"
   },
   {
     "id": "quantum-sovereign-stack",
@@ -6556,13 +6563,14 @@
       "https://github.com/RayPeloquin/RAVEN-P1/blob/main/results/design-summary.json",
       "https://github.com/RayPeloquin/RAVEN-P1/blob/main/results/verification.json",
       "https://github.com/RayPeloquin/RAVEN-P1/blob/main/results/model-provenance.json",
-      "https://doi.org/10.1126/science.1089427"
+      "https://doi.org/10.1126/science.1089427",
+      "https://openalex.org/W1969644422"
     ],
     "ledger_url": "https://raypeloquin.github.io/mimirs-well/raven-p1-divergence-ledger.html",
     "ledger_updated": "2026-11-20",
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "63e663651f73b859f1a2f8335c6e700e0199facb7fee1ad583ee565665bab104"
+    "content_sha256": "803ca3d6acd100cd47ece30a99bc702c1231cc2ac23cf98a6bda9cff1fcb8842"
   },
   {
     "id": "reality-overlay-stack",
@@ -6793,6 +6801,7 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/roman-concrete-finite-reserve-self-healing-model.html",
     "source_urls": [
       "https://doi.org/10.1126/sciadv.add1602",
+      "https://hdl.handle.net/1721.1/147056",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC9821858/",
       "https://doi.org/10.2138/am-2017-5993CCBY",
       "https://documentation.pflotran.org/theory_guide/mode_richards.html"
@@ -6801,7 +6810,7 @@
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "2cc05c7c10ff26bc685e81c877978fa91acc7c51b3d27046f7c0787796b67d01"
+    "content_sha256": "cee7cd01f894bbb721bc3a1d7ff0092867c74c0a4b6d0a6b9cfd2d16fead30c1"
   },
   {
     "id": "rotatable-pattern-filter-glasses",
