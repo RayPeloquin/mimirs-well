@@ -3,13 +3,23 @@
   'use strict';
   const site = 'mimirs-well';
   const page = document.currentScript.dataset.page;
+  // Local diagnostic output only. Nothing from the URL is sent.
+  let notice;
+  function report(message) {
+    if (location.hash !== '#usage-check') return;
+    notice ??= document.createElement('p');
+    notice.textContent = 'Visit counter · ' + message;
+    notice.setAttribute('role','status');
+    document.body.prepend(notice);
+  }
   if (!site || location.origin !== 'https://raypeloquin.github.io' ||
       !location.pathname.startsWith('/mimirs-well/') ||
-      !/^[a-z0-9_-]+\.html$/i.test(page) ||
-      navigator.globalPrivacyControl || navigator.doNotTrack === '1' || navigator.webdriver) return;
+      !/^[a-z0-9_-]+\.html$/i.test(page)) return report('Outside the public site.');
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return report('Privacy signal honored.');
+  if (navigator.webdriver) return report('Automated browser excluded.');
   try {
-    if (localStorage.getItem('mimirs-well:exclude') === 'yes') return;
-  } catch { return; }
+    if (localStorage.getItem('mimirs-well:exclude') === 'yes') return report('Browser excluded.');
+  } catch { return report('Storage unavailable.'); }
 
   const seen = new Set();
   function send(label, event = true) {
@@ -19,7 +29,9 @@
     url.searchParams.set('p', label);
     if (event) url.searchParams.set('e','1');
     fetch(url, {method:'GET', mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer',
-      keepalive:true, cache:'no-store', redirect:'error'}).catch(()=>{});
+      keepalive:true, cache:'no-store', redirect:'error'})
+      .then(()=>report('Request sent. Confirm the count in GoatCounter.'))
+      .catch(()=>report('Request blocked or network unavailable.'));
   }
   const actions = {
     'combine.html': {'copy':'bench-copy-brief','download':'bench-download-brief'},
@@ -57,6 +69,7 @@
       });
     }
   }
+  report('Waiting for a visible page.');
   document.addEventListener('visibilitychange',start);
   start();
 })();
