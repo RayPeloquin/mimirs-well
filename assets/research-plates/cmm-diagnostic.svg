@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="1280" viewBox="0 0 900 1280" role="img" aria-labelledby="title desc">
+<title id="title">CMM-Olympus v0.2.1 — Diagnostic substrate</title>
+<desc id="desc">Conceptual grouping of proposal checks, state, evidence and drift detection above the authority boundary. Governance review decides how to respond. The arrangement does not specify execution order.</desc>
+<defs>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#19313b" stroke-width="1"/></pattern>
+  <g id="tray" stroke="#79dbcf" stroke-width="2" stroke-linejoin="round">
+    <path d="M-142 0V21L0 88 142 21V0" fill="#163e49"/>
+    <path d="M0 67V88M-142 0 0-67 142 0 0 67Z" fill="#102f3a"/>
+    <path d="M-115 0 0-54 115 0 0 54Z M-57-27 57 27M57-27-57 27" fill="none" stroke="#37737c"/>
+  </g>
+  <g id="block" stroke="#a5f3df" stroke-width="2" stroke-linejoin="round">
+    <path d="M-42 0V-32L0-52 42-32V0L0 20Z" fill="#20606a"/>
+    <path d="M-42-32 0-12 42-32 0-52Z" fill="#4a9999"/>
+    <path d="M0-12V20" fill="none"/>
+  </g>
+  <g id="lead"><path d="M363 0H414" stroke="#79dbcf" stroke-width="2"/><circle cx="414" r="4" fill="#79dbcf"/></g>
+  <style>
+    text {font-family:DejaVu Sans,sans-serif;fill:#eef7f6}
+    .label {font-size:33px;font-weight:bold}
+    .body {font-size:26px;fill:#c3d7dd}
+    .tag {font-size:22px;letter-spacing:3px;fill:#85dfd3}
+    .gold {fill:#f1c780}
+  </style>
+</defs>
+<rect width="900" height="1280" fill="#081720"/>
+<rect x="24" y="24" width="852" height="1232" rx="14" fill="url(#grid)" stroke="#35525d" stroke-width="2"/>
+<text x="60" y="85" class="tag">MIMIR’S WELL   /   DESIGN STUDY</text>
+<text x="840" y="85" text-anchor="end" class="tag">v0.2.1</text>
+<text x="56" y="161" font-size="65" font-weight="bold">CMM-Olympus</text>
+<text x="60" y="210" font-size="32" fill="#b5d3d9">Diagnostic substrate architecture</text>
+<path d="M60 245H840" stroke="#416270" stroke-width="2"/>
+<path d="M75 349V914M359 349V914M217 280V930" stroke="#568995" stroke-width="2" stroke-dasharray="6 8"/>
+<g transform="translate(217 350)">
+  <use xlink:href="#tray"/>
+  <path d="M-69 0V-61L16-101 56-81V20L25 35V-36L-32-9V17Z" fill="#22505c" stroke="#94e3d8" stroke-width="3"/>
+  <path d="M-69-61-32-44 56-81M-32-44V-9M-32-9-3 5 25-9" stroke="#94e3d8" stroke-width="2" fill="none"/>
+</g>
+<use xlink:href="#lead" y="350"/>
+<text x="440" y="327" class="label">Forge Gate</text>
+<text x="440" y="373" class="body">Check submissions against</text>
+<text x="440" y="408" class="body">policy and format rules.</text>
+<g transform="translate(217 527)">
+  <use xlink:href="#tray"/><use xlink:href="#block" x="-47"/><use xlink:href="#block" x="47"/><use xlink:href="#block" y="24"/>
+</g>
+<use xlink:href="#lead" y="527"/>
+<text x="440" y="504" class="label">State blocks</text>
+<text x="440" y="550" class="body">Keep versioned records of</text>
+<text x="440" y="585" class="body">governance commitments.</text>
+<g transform="translate(217 704)">
+  <use xlink:href="#tray"/><use xlink:href="#block" x="-66" y="13"/><use xlink:href="#block" y="-16"/><use xlink:href="#block" x="66" y="-45"/>
+</g>
+<use xlink:href="#lead" y="704"/>
+<text x="440" y="681" class="label">Evidence ladder</text>
+<text x="440" y="727" class="body">Link supporting evidence</text>
+<text x="440" y="762" class="body">to the states it describes.</text>
+<g transform="translate(217 881)">
+  <use xlink:href="#tray"/>
+  <path d="M-101 0H-55L-37-31-8 24 23-63 48 0H98" stroke="#acffee" stroke-width="6" stroke-linejoin="round" fill="none"/>
+</g>
+<use xlink:href="#lead" y="881"/>
+<text x="440" y="858" class="label">Semantic drift</text>
+<text x="440" y="904" class="body">Flag changes in meaning</text>
+<text x="440" y="939" class="body">across policies and usage.</text>
+<path d="M60 1012H260M640 1012H840" stroke="#f1c780" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="450" y="1021" text-anchor="middle" class="tag gold">AUTHORITY BOUNDARY</text>
+<text x="60" y="1091" class="label gold">Governance review</text>
+<text x="60" y="1136" class="body">CMM flags a concern. Reviewers decide what to do.</text>
+<path d="M60 1173H840" stroke="#416270" stroke-width="2"/>
+<text x="60" y="1220" class="tag">CONCEPT ONLY   /   DIAGNOSTIC USE</text>
+</svg>
