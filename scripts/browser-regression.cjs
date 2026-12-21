@@ -295,6 +295,7 @@ const root = path.resolve(__dirname, '..');
     await staticPage.goto(base+'/');
     assert.deepEqual(external,[]);
     assert.equal(await staticPage.locator('#expanded-grid [data-featured]:visible').count(),10);
+    await staticPage.locator("#research-archive > summary").click();
     assert.ok(await staticPage.locator('#family-grid a[href="catalog.html"]').isVisible());
     assert.equal(await staticPage.locator('#ledger-preview article').count(),6);
     assert.ok(await staticPage.locator('#ledger-preview article').evaluateAll(cards =>
