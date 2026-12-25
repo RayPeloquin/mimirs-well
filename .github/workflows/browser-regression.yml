@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   browser:
     runs-on: ubuntu-24.04
@@ -21,13 +22,20 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/browser-regression.cjs
-      - name: Commit generated catalog and navigation updates
+      - name: Propose generated catalog and navigation updates
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          if ! git diff --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -u
-            git commit -m "chore: regenerate catalog and navigation"
-            git push
-          fi
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/generated-catalog
+          delete-branch: true
+          commit-message: "chore: regenerate catalog and navigation"
+          title: "Regenerate catalog and static navigation"
+          body: "Automated output from scripts/generate-catalog.cjs after the regression suite passed. Merge this PR to publish synchronized generated pages."
+          add-paths: |
+            *.html
+            catalog.json
+            catalog.csv
+            catalog-manifest.json
+            catalog.sha256
+            sitemap.xml
+            equation-sources.json
