@@ -18,7 +18,7 @@ function withNavigation(name, html) {
   ).join('');
   const bar = '<div id="well-nav" role="navigation" aria-label="Site">' + links + '</div>';
   const css = '<link rel="stylesheet" href="' + prefix + 'well-nav.css">';
-  const excluded = ['legal.html','scriptorium.html','scriptorium-notebook.html','test-worksheet.html'];
+  const excluded = ['legal.html','scriptorium.html','scriptorium-notebook.html','test-worksheet.html','childrens-hospitals.html'];
   const usage = prefix || excluded.includes(name) ? '' :
     '<script defer src="well-usage.js?v=' + usageRevision + '" data-page="' + name + '"></script>';
   html = html.replace(/<script defer src="well-usage\.js(?:\?v=[a-f0-9]+)?" data-page="[^"]+"><\/script>/g,'');
