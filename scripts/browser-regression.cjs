@@ -601,7 +601,24 @@ const root = path.resolve(__dirname, '..');
     assert.ok(await staticPage.getByRole('link',{name:'the static equation index'}).isVisible());
     await staticPage.goto(base+'/combine.html');
     assert.ok(await staticPage.getByRole('link',{name:'complete static catalog'}).isVisible());
+    await staticPage.goto(base+'/dependency-atlas.html');
+    assert.equal(await staticPage.locator('li[data-state]').count(),require('../catalog.json').length);
+    assert.ok(await staticPage.locator('#p-ghostglass').isVisible());
     await staticContext.close();
+    const atlasPage = await browser.newPage();
+    await atlasPage.route('https://**/*', route=>route.abort());
+    for(const width of [360,1200]){
+      await atlasPage.setViewportSize({width,height:800});
+      await atlasPage.goto(base+'/dependency-atlas.html');
+      assert.ok(await atlasPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await atlasPage.selectOption('form select','Mapped');
+      await atlasPage.fill('form input','ghostglass');
+      assert.equal(await atlasPage.locator('li:visible').count(),1);
+      await atlasPage.locator('li:visible a').click();
+      assert.ok(atlasPage.url().endsWith('#p-ghostglass'));
+    }
+    await atlasPage.close();
+    console.log('PASS Dependency Atlas mobile, desktop and static directory');
     console.log('PASS JS-free catalog parity, stable records, Bench reading paths, no automatic counter request');
     assert.deepEqual(errors,[]);
   } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
