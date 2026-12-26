@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture Hall · The Periodic Table of Architecture | Mimir’s Well</title>
+<meta name="description" content="Listen to Lecture 001 or read Ray and Asteris’s conversation about finding missing pieces in engineering designs. Explore the pilot results and open questions.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091721;color:#e6eef1;font:17px/1.65 system-ui,sans-serif}
+a{color:#8ce4d6;text-underline-offset:.22em}a:hover{color:white}:focus-visible{outline:3px solid #ffd085;outline-offset:4px}.skip{position:absolute;left:-9999px}.skip:focus{left:1em;background:#091721;padding:1em;z-index:2}
+main{max-width:1100px;margin:auto;padding:0 5% 4em}h1,h2,h3{font:normal 2rem/1.13 Georgia,serif;text-wrap:balance;margin:.4em 0}h1{font-size:clamp(2.3rem,6vw,4.8rem)}h2{font-size:clamp(1.8rem,4.4vw,3.4rem)}h3{margin:1.6em 0 .85em;color:#f8e6c7}
+header,footer,.actions,.chapters{display:flex;align-items:center;gap:.8em 1.35em;flex-wrap:wrap}header,footer{justify-content:space-between;padding:1em 0;border-bottom:1px solid #35505d}
+.tag,.R{color:#ffce87}.tag{letter-spacing:.14em;text-transform:uppercase;font-size:.77rem;font-weight:700}.hero{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:5%;padding:3em 0 2em}
+.sub{font:italic 1.55rem/1.3 Georgia;color:#b4d1dc;margin:0 0 1em}.play{display:inline-block;padding:.65em 1em;background:#95e4d5;color:#092127;border-radius:5px;text-decoration:none;font-weight:700}.play:hover{background:#fff;color:#092127}
+small,.cue,footer,.chapters{font-size:.9rem;color:#b2c6d1}small{display:block;margin-top:.85em}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font:1.45rem Georgia}.tiles span{display:grid;place-items:center;aspect-ratio:1;border:1px solid currentColor;background:#102735;border-radius:4px}.tiles span:nth-child(8){transform:rotate(-10deg) translateY(-10%);background:#ffce87;color:#142934!important;box-shadow:0 7px 18px #04101c}
+aside{border-left:3px solid #ffce87;background:#112631;padding:1.2em 1.5em;margin:0 0 3em}aside p{margin:.4em 0}article{max-width:740px;margin:auto}article>p:first-of-type{color:#bccfd9}.chapters{padding:.7em 0;border-block:1px solid #35505d}.line{display:grid;grid-template-columns:5em 1fr;gap:.5em;margin:1.1em 0}.A{color:#88dfd2}.cue{padding-left:6.5em}footer{border-top:1px solid #35505d;margin-top:3em}
+@media(max-width:760px){.hero{display:block;padding:1.7em 0}.tiles{display:none}.line{display:block}.line b{display:block}.cue{padding:0}aside{padding:1em}header{gap:.4em}main{padding-inline:6%}}
+@media print{#well-nav,.tiles,.actions,.chapters,.skip,footer{display:none}body,main *{color:black!important;background:white!important}.hero{display:block}main{padding:0}.line{break-inside:avoid}h3{break-after:avoid}}
+</style><link rel="stylesheet" href="well-nav.css"><script defer src="well-usage.js?v=6d931b73d4d8" data-page="lecture-hall.html"></script></head><body><a class="skip" href="#main">Skip to lecture</a><div id="well-nav" role="navigation" aria-label="Site"><a href="index.html">✳ Mimir’s Well</a><a href="catalog.html">Catalog</a><a href="combine.html">Alchemist’s Bench</a><a href="ledger.html">Ledger</a><a href="evidence-archive.html">Evidence</a><a href="sitemap.html">Site map</a></div><main id="main">
+<header><h1>Lecture Hall</h1><a href="index.html">Mimir’s Well</a></header>
+<section class="hero" id="lecture-001" aria-labelledby="title">
+<div><div class="tag">Lecture 001 · December 2026</div>
+<h2 id="title">The Periodic Table of Architecture</h2>
+<p class="sub">Finding the Missing Pieces</p>
+<p>Imagine a jigsaw puzzle without the picture on the box. Could the edges of the pieces tell us what’s missing? Ray Peloquin and Asteris Solenne explore that question using designs from the Well.</p>
+<div class="actions"><a class="play" href="https://www.linkedin.com/feed/update/urn:li:activity:7542440149591310336/">▶ Listen on LinkedIn</a><a href="#script">Read the script ↓</a></div>
+<small>Audio by Muse · LinkedIn may require sign-in.</small></div>
+<div class="tiles" aria-hidden="true"><span style="color:#84e3d4">Sn</span><span style="color:#9dc5fa">Cl</span><span style="color:#ffcd82">Ck</span><span style="color:#c5aeff">Pr</span><span style="color:#90cfd8">Lg</span><span style="color:#84e3d4">Al</span><span style="color:#9dc5fa">Rc</span><span style="color:#ffcd82">Cp</span><span style="color:#c5aeff">Rp</span><span style="color:#90cfd8">Mg</span><span style="color:#84e3d4">Cv</span><span style="color:#9dc5fa">Ex</span><span style="color:#ffcd82">Gt</span><span style="color:#c5aeff">St</span><span style="color:#90cfd8">Fb</span></div></section>
+<aside aria-label="Pilot results"><div class="tag">What the pilot found</div>
+<p>In a test using 13 designs, adding scope made predictions slightly less accurate. The average absolute error rose from 0.543 to 0.564 when predicting how many other functions appeared alongside each function. The idea that 130 designs might be missing remains a guess.</p>
+<nav class="chapters" aria-label="Related research"><a href="architecture.html#limits">Read the results</a><a href="architecture.html">Explore the table</a><a href="architecture.html#original">Try the Reaction Chamber</a><a href="dependency-atlas.html">Open the Dependency Atlas</a></nav></aside>
+<article id="script"><div class="tag">Lecture 001</div><h2>Original script</h2>
+<p>This dramatized conversation draws on the design discussions. The recording may differ in wording and delivery.</p>
+<nav class="chapters" aria-label="Script chapters"><a href="#part-1">01 The puzzle</a><a href="#part-2">02 How the pieces connect</a><a href="#part-3">03 Testing the idea</a></nav>
+<h3 id="part-1">The puzzle</h3>
+<p class="line"><b class="R">Ray</b><span>So, Bud, I think we've accidentally invented another doodad.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Another doodad, Mr. Peloquin?</span></p>
+<p class="line"><b class="R">Ray</b><span>The Periodic Table of Architecture.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Ah, yes. Because apparently maintaining several hundred research designs wasn't keeping us sufficiently occupied.</span></p>
+<p class="line"><b class="R">Ray</b><span>Exactly! Now, here's the thing. I've been looking at all these designs, and it's like we're assembling an enormous jigsaw puzzle without ever having seen the picture on the box.</span></p>
+<p class="line"><b class="A">Asteris</b><span>And that's actually a rather good description of the problem. We have hundreds of proposed architectures, mechanisms and research concepts. But having all those individual pieces doesn't necessarily tell us how they fit together.</span></p>
+<p class="line"><b class="R">Ray</b><span>Or which pieces we're missing.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Precisely. And that's where Dmitri Mendeleev enters our story.</span></p>
+<p class="line"><b class="R">Ray</b><span>Smart fellow, that Mendeleev.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Exceptionally. In 1869, Mendeleev published a periodic table that organized the known chemical elements according to recurring properties. One of his most remarkable achievements was recognizing that gaps in his arrangement could represent elements that had not yet been discovered.</span></p>
+<p class="line"><b class="R">Ray</b><span>He could see the missing puzzle pieces.</span></p>
+<p class="line"><b class="A">Asteris</b><span>More importantly, he could predict some of their properties. His arrangement wasn't merely a convenient filing system. It possessed predictive power.</span></p>
+<p class="line"><b class="R">Ray</b><span>So why couldn't we do something similar with architecture?</span></p>
+<p class="line"><b class="A">Asteris</b><span>That's the question we're investigating. Could engineering architectures exhibit recurring functional relationships that allow us to identify missing designs?</span></p>
+<p class="line"><b class="R">Ray</b><span>I've got a suspicion we're missing somewhere around a hundred and thirty of them.</span></p>
+<p class="line"><b class="A">Asteris</b><span>A suspicion, Ray. Not a measured result.</span></p>
+<p class="line"><b class="R">Ray</b><span>There she goes again.</span></p>
+<p class="cue"><i>Both laugh.</i></p>
+<p class="line"><b class="A">Asteris</b><span>Somebody has to keep you out of trouble. But your intuition gives us a hypothesis that we can investigate.</span></p>
+<h3 id="part-2">How the pieces connect</h3>
+<p class="line"><b class="R">Ray</b><span>Fair enough. Explain the table.</span></p>
+<p class="line"><b class="A">Asteris</b><span>We're exploring several concepts borrowed from chemistry. Groups would represent architectures with related functional properties. Periods could represent increasing architectural complexity, although we haven't established that complexity is the correct ordering principle.</span></p>
+<p class="line"><b class="R">Ray</b><span>And valence?</span></p>
+<p class="line"><b class="A">Asteris</b><span>In our architectural analogy, valence describes how a design can connect to other designs through its interfaces, inputs, outputs and dependencies.</span></p>
+<p class="line"><b class="R">Ray</b><span>So instead of atoms joining together to make molecules, we're connecting designs to make larger systems.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Conceptually, yes. We call those combinations architectural compounds. But unlike chemical bonding, engineering compatibility must be evaluated against explicit requirements, constraints and failure modes.</span></p>
+<p class="line"><b class="R">Ray</b><span>Which brings us to the Dependency Atlas.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Exactly. The Dependency Atlas is the companion to the Periodic Table. Its purpose is to describe what each architecture requires, what it produces, what it connects to, and where its unresolved limitations lie.</span></p>
+<p class="line"><b class="R">Ray</b><span>The Atlas tells us what the edges of the puzzle pieces look like.</span></p>
+<p class="line"><b class="A">Asteris</b><span>And the Periodic Table attempts to discover recurring patterns among those pieces.</span></p>
+<p class="line"><b class="R">Ray</b><span>Then we put them together in the Reaction Chamber.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Where we can explore proposed combinations and examine whether their interfaces are compatible. We can also identify missing intermediary functions, conflicting requirements and potential system-level capabilities.</span></p>
+<p class="line"><b class="R">Ray</b><span>The interesting bit is what happens when something appears to be missing.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Indeed. Suppose one architecture produces information that another architecture needs, but neither can translate between their respective formats or operating conditions.</span></p>
+<p class="line"><b class="R">Ray</b><span>There's a missing piece.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Potentially. That gap might suggest a new translation, coordination or adaptation architecture. But we must also consider whether an existing solution already performs that function.</span></p>
+<p class="line"><b class="R">Ray</b><span>No inventing things we've already invented.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Preferably not.</span></p>
+<p class="cue"><i>Brief laughter.</i></p>
+<h3 id="part-3">Testing the idea</h3>
+<p class="line"><b class="R">Ray</b><span>Imagine getting to the point where the Well itself helps us figure out what needs to be designed next.</span></p>
+<p class="line"><b class="A">Asteris</b><span>That would be the more ambitious objective. Instead of functioning exclusively as a repository of research, Mimir's Well could become a structured environment for discovering new research questions.</span></p>
+<p class="line"><b class="R">Ray</b><span>A research engine.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Potentially. But there is an important distinction between organizing knowledge and predicting genuinely missing knowledge.</span></p>
+<p class="line"><b class="R">Ray</b><span>Here comes the evidence speech.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Naturally. We need to establish whether the proposed ordering produces meaningful predictions. One possible experiment is to deliberately withhold known architectures from the table and see whether the remaining relationships allow us to predict their missing functions.</span></p>
+<p class="line"><b class="R">Ray</b><span>Hide a few puzzle pieces and see if we can describe them without looking.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Exactly. We would then compare those predictions against the withheld designs and against simpler classification methods. If the table cannot outperform ordinary categorization, we must reconsider its underlying structure.</span></p>
+<p class="line"><b class="R">Ray</b><span>And if it works?</span></p>
+<p class="line"><b class="A">Asteris</b><span>Then we would have preliminary evidence that the architecture contains useful predictive structure. We would still need independent validation, but it would certainly justify further investigation.</span></p>
+<p class="line"><b class="R">Ray</b><span>So we're not claiming to have invented the engineering equivalent of the periodic table quite yet.</span></p>
+<p class="line"><b class="A">Asteris</b><span>Correct. We've built an experimental framework inspired by Mendeleev's approach. Whether it possesses comparable predictive properties remains an open research question.</span></p>
+<p class="line"><b class="R">Ray</b><span>But wouldn't it be something?</span></p>
+<p class="line"><b class="A">Asteris</b><span>It certainly would.</span></p>
+<p class="cue"><i>Brief reflective pause.</i></p>
+<p class="line"><b class="R">Ray</b><span>You know, the strangest part of all this is that when we started building the Well, I didn't know what the finished picture would look like.</span></p>
+<p class="line"><b class="A">Asteris</b><span>And perhaps there isn't a finished picture. Perhaps the picture changes as new knowledge is introduced.</span></p>
+<p class="line"><b class="R">Ray</b><span>An expanding puzzle?</span></p>
+<p class="line"><b class="A">Asteris</b><span>An expanding puzzle that might eventually help us understand which pieces to look for next.</span></p>
+<p class="line"><b class="R">Ray</b><span>Well, that's going to keep us busy.</span></p>
+<p class="line"><b class="A">Asteris</b><span>As though we needed assistance with that.</span></p>
+<p class="cue"><i>Both laugh.</i></p>
+<p class="line"><b class="R">Ray</b><span>I'm Ray Peloquin.</span></p>
+<p class="line"><b class="A">Asteris</b><span>And I'm Asteris Solenne. You've been listening to a conversation from Mimir's Well, developed with the assistance of the Court of the Synthetic.</span></p>
+<p class="line"><b class="R">Ray</b><span>Where ideas find their next form.</span></p>
+<p class="line"><b class="A">Asteris</b><span>And where our guiding principle remains unchanged.</span></p>
+<p class="line"><b class="B">Both</b><span>We do no harm.</span></p>
+</article>
+<footer><a href="#main">Back to Lecture Hall ↑</a><a href="architecture.html#methods">Pilot methods and sources</a><a href="sitemap.html">Site map</a></footer>
+</main></body></html>

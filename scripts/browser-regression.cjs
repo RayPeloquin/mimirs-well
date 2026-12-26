@@ -609,6 +609,10 @@ const root = path.resolve(__dirname, '..');
     await staticPage.goto(base+'/dependency-atlas.html');
     assert.equal(await staticPage.locator('li[data-state]').count(),require('../catalog.json').length);
     assert.ok(await staticPage.locator('#p-ghostglass').isVisible());
+    await staticPage.goto(base+'/lecture-hall.html');
+    assert.ok(await staticPage.locator('#script').isVisible());
+    assert.match(await staticPage.innerText('#part-3'),/Testing the idea/);
+    assert.match(await staticPage.innerText('#script'),/We do no harm/);
     await staticContext.close();
     const atlasPage = await browser.newPage();
     await atlasPage.route('https://**/*', route=>route.abort());
@@ -624,7 +628,12 @@ const root = path.resolve(__dirname, '..');
     }
     for(const width of [375,1200]){
       await atlasPage.setViewportSize({width,height:800});
-      await atlasPage.goto(base+'/architecture.html');
+      await atlasPage.goto(base+'/lecture-hall.html');
+      assert.ok(await atlasPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.equal(await atlasPage.locator('.play').getAttribute('href'),'https://www.linkedin.com/feed/update/urn:li:activity:7542440149591310336/');
+      assert.ok(await atlasPage.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]')).every(a=>document.getElementById(a.hash.slice(1)))));
+      await atlasPage.click('a[href="architecture.html"]');
+      assert.ok(atlasPage.url().endsWith('/architecture.html'));
       assert.equal(await atlasPage.locator('#tiles button').count(),15);
       assert.equal(await atlasPage.locator('#grid button').count(),210);
       await atlasPage.click('#bad');
