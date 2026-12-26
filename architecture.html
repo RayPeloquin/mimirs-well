@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Periodic Table of Architecture and Reaction Chamber • Mimir’s Well</title>
+<style>
+*{box-sizing:border-box}body{background:#081520;color:#e4edf1;font:16px/1.57 system-ui;margin:0}main{max-width:1160px;margin:auto;padding:3vw 4vw 5em}h1,h2{font:normal clamp(34px,5vw,62px)/1.1 Georgia;margin:.4em 0}h2{font-size:30px;margin-top:1.3em}p{max-width:80ch;color:#bdd0dc}a,small{color:#78ded2}small{letter-spacing:.1em}button,select{background:#142c3e;border:1px solid #3c576b;color:inherit;border-radius:8px;font:inherit;padding:.5em .8em;cursor:pointer;max-width:100%;margin:.15em 0}button:hover,button:focus-visible,select:focus-visible{outline:2px solid #f3ce88}button:disabled{opacity:.45;cursor:default}#tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:1em 0}#tiles button{text-align:left;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,#091725);border-color:color-mix(in srgb,var(--ink) 45%,#091725);margin:0}#tiles b{display:block;font: bold 30px Georgia}#tiles span{display:block;font-size:.82em;color:#dbe7eb}article,section{background:#102332;border:1px solid #284455;border-radius:14px;padding:1.1em;margin:.9em 0}section{border-left:4px solid #efc885}strong,h3{color:#f3ce88}h3{margin:.3em 0}#chain{font:normal 32px Georgia;color:#f3ce88;overflow-wrap:anywhere;margin:.65em 0}.pair{padding:.7em 0;border-top:1px solid #315065}.pair span{color:#87dbce}summary{cursor:pointer;color:#f3ce88;font-weight:bold}details{border-top:1px solid #385068;padding:.9em 0}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{padding:.5em;text-align:left;border-bottom:1px solid #385068}label{display:block;margin:.5em 0}.scroll{overflow:auto}#bench{display:inline-block;margin:.75em 0}a:focus-visible{outline:2px solid white}@media(max-width:750px){#tiles{grid-template-columns:repeat(3,1fr)}#tiles button{font-size:14px;padding:.45em}}@media(max-width:450px){#tiles{grid-template-columns:repeat(2,1fr)}}
+</style><script defer src="architecture.js"></script><style>main{overflow-wrap:anywhere}main nav{line-height:2}main [id]{scroll-margin-top:5rem}#tiles button{min-width:0}main select{min-width:0}</style><link rel="stylesheet" href="well-nav.css"><script defer src="well-usage.js?v=6d931b73d4d8" data-page="architecture.html"></script></head><body><div id="well-nav" role="navigation" aria-label="Site"><a href="index.html">✳ Mimir’s Well</a><a href="catalog.html">Catalog</a><a href="combine.html">Alchemist’s Bench</a><a href="ledger.html">Ledger</a><a href="evidence-archive.html">Evidence</a><a href="sitemap.html">Site map</a></div><main>
+<small>EXPERIMENTAL RESEARCH TOOLS　 /　 PILOT 3.5</small>
+<h1>Periodic Table of Architecture</h1>
+<p>Explore 15 functions that recur across designs in <a href="dependency-atlas.html">the Dependency Atlas</a>. One design can use several functions. SKEPTIC-1, for example, probes a system, compares responses and checks whether it returned to baseline.</p>
+<p><strong>Exploratory classification.</strong> We have not established a periodic law. The colored groups describe roles. Scope runs from a single event to linked events to system behavior. Screen size may change the arrangement.</p>
+<nav aria-label="Pilot sections"><a href="#original">Reaction Chamber</a> · <a href="#directions">210 directions</a> · <a href="#limits">Failed predictions</a> · <a href="#court-review">Court review</a> · <a href="#spLab">Separate</a> · <a href="#crashLab">Store</a> · <a href="#priorStudy">Actuate</a> · <a href="#methods">Methods</a></nav>
+<details><summary>Read the table by function, input and output</summary><div class="scroll"><table><thead><tr><th>Symbol</th><th>Function</th><th>Input</th><th>Output</th><th>Group</th><th>Scope</th></tr></thead><tbody><tr><td>Sn</td><td>Sense</td><td>Signal</td><td>Reading</td><td>Observe</td><td>One event</td></tr><tr><td>Cl</td><td>Classify</td><td>Reading</td><td>Label</td><td>Interpret</td><td>One event</td></tr><tr><td>Ck</td><td>Check</td><td>Claim + rule</td><td>Verdict</td><td>Evaluate</td><td>One event</td></tr><tr><td>Pr</td><td>Probe</td><td>Controlled input</td><td>Response</td><td>Experiment</td><td>One event</td></tr><tr><td>Lg</td><td>Record</td><td>Event</td><td>Log entry</td><td>Coordinate</td><td>One event</td></tr><tr><td>Al</td><td>Align</td><td>Observations</td><td>Matched set</td><td>Observe</td><td>Linked events</td></tr><tr><td>Rc</td><td>Reconstruct</td><td>Samples + model</td><td>Estimate</td><td>Interpret</td><td>Linked events</td></tr><tr><td>Cp</td><td>Compare</td><td>Paired values</td><td>Difference</td><td>Evaluate</td><td>Linked events</td></tr><tr><td>Rp</td><td>Replay</td><td>Recorded run</td><td>Repeat run</td><td>Experiment</td><td>Linked events</td></tr><tr><td>Mg</td><td>Merge</td><td>Event streams</td><td>Shared state</td><td>Coordinate</td><td>Linked events</td></tr><tr><td>Cv</td><td>Track coverage</td><td>Stream + window</td><td>Coverage map</td><td>Observe</td><td>System behavior</td></tr><tr><td>Ex</td><td>Explain</td><td>Evidence + state</td><td>Reason</td><td>Interpret</td><td>System behavior</td></tr><tr><td>Gt</td><td>Gate</td><td>Verdict + policy</td><td>Permission</td><td>Evaluate</td><td>System behavior</td></tr><tr><td>St</td><td>Stress-test</td><td>Scenario + limits</td><td>Failure report</td><td>Experiment</td><td>System behavior</td></tr><tr><td>Fb</td><td>Recover</td><td>Fault + policy</td><td>Fallback state</td><td>Coordinate</td><td>System behavior</td></tr></tbody></table></div></details>
+<h2 id="original">Reaction Chamber</h2>
+<p>Choose functions in the order you want them to connect. Each step checks one proposed handoff. A missing contract stays unknown. Nothing here operates equipment or certifies a design.</p>
+<noscript>Open this file in a browser with JavaScript enabled to edit the chain. The findings below remain readable.</noscript>
+<div id="tiles"></div>
+<button id="rule">Reading to verdict</button> <button id="late">Late message</button> <button id="probe">Baseline return</button> <button id="bad">Broken chain</button> <button id="undo">Undo</button> <button id="clear">Clear</button>
+<section aria-live="polite"><small>ORDERED CHAIN</small><div id="chain"></div><div id="result"></div></section>
+<details><summary>How the four bond types work</summary><p>Direct means the output and input share an abstract type. Conditional needs more evidence or a side input. Adapter needs a transformation. Incompatible means the proposed handoff loses an essential distinction. Unknown means no decision has been made. Confirm versions, provenance, units and clock assumptions before any real connection.</p><p>Of 210 directed pairs, 1 is direct, 39 conditional, 29 require adapters, 16 are incompatible and 125 remain unknown. These are editorial judgments. Selecting a function twice also returns unknown for that handoff.</p></details>
+<style>
+#grid{display:grid;grid-template-columns:repeat(16,minmax(28px,1fr));gap:3px;min-width:570px}
+#grid>*{text-align:center;font-size:14px;padding:6px 0;margin:0;border:0;font-weight:bold;border-radius:4px}
+#grid button{color:#051622}#grid button:hover,#grid button.sel{outline:2px solid white;outline-offset:-2px}
+#grid .Unknown{background:#1c3343;color:#9ab1c2}.Conditional{background:#75e3cd}.Adapter{background:#89bfff}.Incompatible{background:#ffaf8e}.Direct{background:#f4ce88}
+#grid .prior{box-shadow:inset 0 -3px #fff}#grid .dim{opacity:.22}
+#detail{min-height:170px}#detail p{margin:.5em 0}
+</style>
+<h2 id="directions">Explore all 210 directions</h2>
+<p>Read from a row to a column. Select a square to see the reason and the next check. White underlines mark the 28 original judgments. The diagonal is outside this review.</p>
+<p><strong>D</strong> Direct 1　 <strong>C</strong> Conditional 39　 <strong>A</strong> Adapter 29　 <strong>×</strong> Incompatible 16　 <strong>?</strong> Unknown 125</p>
+<label>Highlight <select id="filter"><option value="all">All directions</option><option value="fixture">New · synthetic checks (35)</option><option value="proposal">New · untested proposals (22)</option><option value="open">Still unknown (125)</option><option value="prior">Original judgments (28)</option></select></label>
+<div class="scroll"><div id="grid"></div></div>
+<article id="detail" aria-live="polite"></article>
+<button id="usePair">Try this direction above</button> <button id="reverse">Reverse direction</button>
+<details><summary>What changed after the review?</summary>
+<p>Among 182 previously unknown directions, 24 need extra conditions and 21 need a transformation. Another 12 cannot satisfy Gate directly. The other 125 remain unknown. These are design judgments about the declared inputs and outputs, not measurements of real compatibility.</p>
+<p>Of the 57 new judgments, 35 have synthetic checks, including the 12 rejected directions. The 198 checks reuse four small examples. They test event packaging, rule evaluation, pair comparison and a verdict requirement. The remaining 22 proposals have only a test plan. No device, external system or design was integrated.</p>
+<p><strong>Example</strong>　A reading can be checked under a rule, then its verdict can be gated under policy. A reading on its own cannot supply permission. Gate checks here only demonstrate the required data type. A label on a record cannot establish that it came from a trusted source.</p>
+</details>
+<details><summary>Worked example · Sense → Check → Gate</summary><p>A toy display rule accepts a reading at or below 5 V. Two of nine synthetic inputs met it (4 V and 5 V). One failed at 6 V. The other six produced unknown because of missing data, wrong units, scope, rule version, text or a nonfinite value. Only the two passing readings received a display permission. All nine shortcuts from Sense straight to Gate were rejected. This tests a local rule, not a live authorization system.</p></details>
+<h2>Try a design pairing</h2>
+<p>Choose two Atlas designs to inspect their roles and resource needs. The link opens the existing Alchemist’s Bench with those project IDs. Your function chain stays here.</p>
+<label>From <select id="src"></select></label><label>To <select id="dst"></select></label>
+<article id="match"></article><a target="_blank" rel="noopener" id="bench">Open this pair in the Alchemist’s Bench ↗</a>
+<h2>Work backward from a failure</h2>
+<p>Goal: a late message must never revive stale state. Relay records observation and arrival times. Olympus checks age at use. Truth Layer explains the outcome. A source clock can run fast enough to fool all three.</p>
+<article><h3>200 synthetic cases • 30-second expiry</h3>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>False current</th><th>Correct current</th><th>Unknown</th></tr></thead><tbody>
+<tr><td>Arrival alone</td><td>50</td><td>120</td><td>0</td></tr>
+<tr><td>Assume ±3 s</td><td>8</td><td>56</td><td>96</td></tr>
+<tr><td>Perfect flag for +12 s</td><td>0</td><td>44</td><td>124</td></tr>
+<tr><td>Allow ±12 s</td><td>0</td><td>16</td><td>156</td></tr></tbody></table></div>
+<p>All eight errors came from +12 s offsets. The perfect flag uses the simulator’s answer key. No live detector exists in this test. The wider bound catches those cases but recognizes only 16 of the 120 truly current events. Correct expirations are omitted.</p>
+<strong>Candidate requirement • clock assurance</strong><p>Input: source identity, clock evidence and time of last check. Output: an offset interval with an expiry, or unknown. Reject an expired assurance. A new clock check cannot make an old observation fresh. Search for a provider before counting a missing design.</p></article>
+<h2>Which function connects most widely?</h2>
+<p>Each peer count is the number of distinct other functions seen beside that function. Proposed in / out counts include conditional and adapter routes. The first 13 designs have editorial labels. The next 143 use keyword matches. Neither measures working connections.</p>
+<details><summary>Compare all 15 functions</summary><div class="scroll"><table><thead><tr><th>Function</th><th>Uses / 13</th><th>Peers</th><th>Mentions / 143</th><th>Peers</th><th>Proposed in / out</th></tr></thead><tbody id="ranking"></tbody></table></div></details>
+<p>Compare and Check tie at seven peers in the 13. Gate leads the keyword screen with 13 peers. A frequent word can inflate this score. For example, 14 of the 143 summaries contain “recovered,” which can describe archive history. We have no confirmed universal connector.</p>
+
+<details open><summary>What escaped the original vocabulary?</summary><p>Of 193 eligible records outside the first 13, 55 received no tags, including 40 of the 143 beyond the earlier pilot. Four proposals to investigate follow. These are examples of missing descriptions, not four missing inventions.</p><div id="gaps"></div></details>
+<h2 id="limits">Failed predictions and open questions</h2>
+<p><strong>Scope did not improve our prediction.</strong> We tried to predict how many other functions occur beside each function in a design. Leaving one design out at a time, the mean absolute error rose from 0.543 to 0.564 on 13 editorial profiles. Counting roles is only a rough measure of dependency complexity.</p>
+<p>125 of 210 directions remain unresolved. All 14 routes into Probe lack a specified controlled input. An experiment may generate that input internally. Empty cells alone cannot tell us how many inventions are missing.</p>
+<p><strong>Candidate functions outside the grid</strong>　Actuate, Store and Separate have pilot studies below. Convert and Allocate await investigation. Separate has not demonstrated one common mechanism across materials, records and signals.</p>
+<h2 id="court-review">AI-assisted critical review</h2>
+<p>Grok, Claude, Meta AI, Gemini and Muse critiqued summaries at several stages. They challenged single-role assignments, ambiguous keyword labels and tests whose assumptions guarantee parts of the result. They did not independently reproduce the experiments. The original grid changed from one design per cell to multiple functions per design.</p>
+<p>The Court recommended keeping Separate provisional. Future work should measure individual outputs on unseen mixtures, compare against classification and reconstruction, and define identity and recovery separately for each domain. The <a href="#review34">masked Store ratings</a> include disagreements and sampling limits.</p>
+<h2 id="methods">Reproduce the pilot</h2>
+<p><a href="https://github.com/RayPeloquin/mimirs-well/tree/main/architecture-pilot">Study scripts and methods</a> · <a href="architecture-pilot/directions.csv">Direction ledger (CSV)</a> · <a href="publication-safety.html">Publication safeguards</a></p>
+<p>Source snapshot, 25 December 2026. These examples use synthetic inputs, local software trials and an ideal model. No physical validation, deployment approval or independent peer review is implied.</p>
+<div id="spLab">
+<style>
+#spLab{padding:1em 0 2em;border-top:1px solid #426075}#spLab h2{margin:.5em 0}
+#spLab label{display:block;margin:.85em 0;color:#c4d8e4}#spLab input{width:min(320px,92%);accent-color:#76dcc6;vertical-align:middle}
+#spLab output{color:#ffcf88;font-weight:bold}#spLab .band{display:flex;background:#091721;height:20px;border-radius:4px;overflow:hidden;margin:.4em 0 1em}
+#spLab .band i{background:#76dcc6}#spLab .band em{background:#ffae87}
+#spLab .meters35{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1em}
+#spLab .meters35 article{margin:0;background:#091a28}#spLab nav a{display:inline-block;margin-right:1em}
+</style>
+<small>EXPERIMENTAL FUNCTION　/　Sp</small>
+<h2>Where did the parts go?</h2>
+<p>Classify assigns labels. Separate makes components individually available. Reconstruct estimates a source or state from observations. One procedure can do more than one of these jobs.</p>
+<nav><a href="#mix35">Material</a><a href="#sound35">Signals</a><a href="#sort35">Records</a><a href="#crashLab">Store trials</a><a href="#original">Chain builder</a></nav>
+<section id="mix35"><small>01　/　363 MATERIAL BALANCES</small><h3>How pure is the recovered fraction?</h3>
+<p>Start with 100 units. The goal is to collect A and leave B behind. The controls specify a hypothetical split. They do not predict a device’s performance.</p>
+<label>Starting amount of A <select id="feed35"><option>10</option><option selected>50</option><option>90</option></select></label>
+<label>Share of A collected　<input type="range" id="take35" min="0" max="100" step="10" value="90"> <output id="takeVal"></output></label>
+<label>Share of B carried over　<input type="range" id="leak35" min="0" max="100" step="10" value="10"> <output id="leakVal"></output></label>
+<div id="mat35" aria-live="polite"></div>
+<p>Each bar spans 100 units. Green shows A, orange shows B. Reduce the starting amount of A to 10 while keeping the rates at 90% and 10%. Purity falls from 90% to 50% even though recovery stays at 90%.</p></section>
+<section id="sound35"><small>02　/　16 SIGNAL CASES</small><h3>A perfect sum can conceal two wrong estimates</h3>
+<p>Two hidden signals produce a sum. A second channel measures their difference multiplied by a gain, plus alternating noise. At zero gain we have only the sum and illustrate one possible guess by splitting it equally.</p>
+<label>Difference gain <select id="gain35"><option>0</option><option selected>0.01</option><option>0.1</option><option>1</option></select></label>
+<label>Noise amplitude <select id="noise35"><option>0</option><option>0.001</option><option>0.01</option><option selected>0.1</option></select></label>
+<div id="sig35" aria-live="polite"></div>
+<p>Both errors are maximum absolute differences in arbitrary units across four samples. A weak second channel amplifies noise when we divide by its gain. The sum alone cannot select a unique pair of signals.</p></section>
+<section id="sort35"><small>03　/　121 ROUTING CASES</small><h3>Correct labels, wrong destination</h3>
+<p>Ten records alternate between two known classes. The classifier mislabels the first selected number of records. The router reverses the destination of the first selected number, so some errors can cancel.</p>
+<label>Incorrect labels　<input id="wrong35" type="range" min="0" max="10" value="0"> <output id="wrongVal"></output></label>
+<label>Routing reversals　<input id="flip35" type="range" min="0" max="10" value="10"> <output id="flipVal"></output></label>
+<div id="route35" aria-live="polite"></div></section>
+<details open><summary>Decision • keep Separate as a candidate</summary>
+<p>Require a mixed input, a stated separation criterion and individually usable outputs. Check each output against an independent reference. A category label alone does not deliver a component. Recombining the outputs can check completeness but cannot establish correct attribution.</p>
+<p>The cases share a question about output identity. Physical fractions, record partitions and overlapping signals follow different constraints. In particular, signed signal values can cancel. The trial establishes no universal separation law.</p></details>
+<details><summary>Evidence from the Well and limits</summary>
+<p>46 of 206 eligible summaries matched broad terms, including phrases such as “separate roles.” This count measures wording. <a href="https://raypeloquin.github.io/mimirs-well/records/silt-hippo-silo-cistern.html">SILT HIPPO</a> describes sediment collection and a draw above it. <a href="https://raypeloquin.github.io/mimirs-well/records/spincell-dle.html">SpinCell</a> describes separating streams. <a href="https://raypeloquin.github.io/mimirs-well/records/chihuahua-sphere-cs-1.html">Chihuahua Sphere</a> uses separate energy balances, which by itself does not establish a separating mechanism.</p>
+<p>These synthetic examples have no physical validation. The original 15-function grid is unchanged. A next test would give a fixed algorithm unseen mixtures and compare per-source error against an equal-split baseline.</p></details>
+</div>
+<div id="crashLab">
+<style>
+#crashLab{border-top:1px solid #395361;padding:1em 0 2em}
+#crashLab h2{margin:.5em 0}#crashLab .pair34{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1em}
+#crashLab .pair34 article{margin:.5em 0;background:#0a1b29}
+#crashLab label{font-size:.95rem;color:#bed0dc}#crashLab select{display:block;width:100%}
+#crashLab .result34{font:25px Georgia;color:#86dfcd;margin:.6em 0}
+#crashLab td,#crashLab th{white-space:nowrap}#crashLab .wrap34{min-width:250px;max-width:420px;white-space:normal}
+#crashLab .muted34{font-size:.9em;color:#adbdca}
+#crashLab nav a{display:inline-block;margin-right:1em}
+</style>
+<small>RECORD (Lg)　 /　 STORE (So)</small>
+<h2>What survives a crash?</h2>
+<p>An event can survive without the item it describes. An item can survive without its history. In this trial, putting a full copy inside the event changed which outcomes were possible.</p>
+<nav><a href="#verification">Results</a><a href="#review34">Court ratings</a><a href="#storeStudy">Inventory</a><a href="#priorStudy">Actuate</a><a href="#original">Chain builder</a></nav>
+<section>
+<small>REPLAY　/　16 CONTROLLED PROCESS STOPS</small>
+<h3>Choose when the writer stops</h3>
+<p>Version 1 is already saved. A writer starts version 2. It updates a snapshot of the item and appends an event. The controls show actual saved results from fresh readers. They do not stop processes on your device.</p>
+<div class="pair34">
+<label>Write order<select id="order34"><option value="event">Event first</option><option value="snapshot">Snapshot first</option></select></label>
+<label>Stop point<select id="cut34"><option value="mid-first">Halfway through first write</option><option value="after-first" selected>First write committed</option><option value="mid-second">Halfway through second write</option><option value="after-second">Both writes committed</option></select></label></div>
+<div class="pair34" id="compare34" aria-live="polite"></div>
+<p class="muted34">Record succeeds when the complete version 2 event is readable. Store succeeds when the exact version 2 item can be retrieved from either source. A version 1 fallback never counts as a version 2 success.</p>
+</section>
+<h2 id="verification">Four outcomes, two layouts</h2>
+<div class="scroll"><table><thead><tr><th>Version 2 outcome</th><th>Metadata log + snapshot</th><th>Full log + snapshot</th></tr></thead><tbody><tr><td>Both</td><td>2</td><td>4</td></tr><tr><td>Event only</td><td>2</td><td>0</td></tr><tr><td>Item only</td><td>2</td><td>2</td></tr><tr><td>Neither</td><td>2</td><td>2</td></tr></tbody></table></div>
+<p>The counts describe eight deliberately selected stops per layout. They cannot estimate how often crashes occur or which system is more reliable. The full log contains a second copy of the item. That redundancy explains the difference.</p>
+<details open><summary>What if the history disappears?</summary>
+<p>After both writes committed, we separately removed, truncated or changed one file at a time. Across 24 challenges, damage to the event log left the latest snapshot available. Damage to the snapshot left the event available, but only the full log could supply the missing item. A test reference with known correct values detected the edits. A deployed system would need its own integrity checks.</p></details>
+<details><summary>Can a retained item be correctly withheld?</summary>
+<p>Yes. In 64 policy evaluations on the recovered states, 32 expired and 16 were revoked. Ten requests returned the item and six could not find it. A separate process-stop test stored two items and access terms. Six fresh reads returned the authorized item before expiry, denied it at and after expiry, and withheld the revoked item in all three reads. The tests exercise application rules, not operating system permissions or secure deletion.</p></details>
+<h2 id="review34">How the Court classified 23 cases</h2>
+<p>Five AI reviewers submitted separate labels in existing conversations. They received masked paraphrases and the definitions, without the answer key or crash results. Earlier discussion could influence them. The 17 keyword matches and six selected contrasts are a purposive sample.</p>
+<p><strong>16 unanimous cases　·　81.3% pairwise agreement　·　Fleiss’ κ = 0.742</strong></p>
+<p>Before the replies, the exploratory threshold was κ ≥ 0.60 with four or more matching votes on at least five Store-only cases and two Record-only cases. The combined set reached nine and three. All three Record-only cases came from the selected contrasts. The 17 hits alone did not pass.</p>
+<details><summary>Inspect all ratings and the 17-case audit</summary>
+<p>R = Record only, S = Store only, B = both, N = neither, U = unclear. A dash means fewer than four votes matched. Each letter at left links to its public source. The final column is an editorial assessment, separate from the vote.</p>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Masked wording</th><th>Grok</th><th>Claude</th><th>Meta AI</th><th>Gemini</th><th>Muse</th><th>4+ votes</th><th>Audit</th></tr></thead><tbody><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/firewell-silo-wildfire-relief.html">A</a></td><td class="wrap34">Preposition water reserves for later access by authorized responders.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">Physical supply and authorized access are separate requirements.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/mirrorbox-m01.html">B</a></td><td class="wrap34">Capture audit traces distinguishing observed state from declared evaluation context.</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td class="wrap34">Selected contrast</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/adaptive-qubit-allocator.html">C</a></td><td class="wrap34">Assign eligible computing units by priority with a capped reserve and fairness rules.</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td class="wrap34">A reserve allocation need not retain any payload.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/consent-gate.html">D</a></td><td class="wrap34">Limit user-facing output and give the user control over retention.</td><td>S</td><td>U</td><td>U</td><td>U</td><td>N</td><td>-</td><td class="wrap34">A retention policy is named. No resource or retrieval operation is defined.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/paperpower-water-battery.html">E</a></td><td class="wrap34">Keep an emergency electrical source dry until activation with water.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">An item is kept for future activation. Retention performance is unknown.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/asteris-relay-device-connection-and-handoff.html">F</a></td><td class="wrap34">Devices supply timestamped observations. A coordinator holds the canonical task and event record.</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td class="wrap34">Selected contrast</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/hippo-data-center-cooling-stack.html">G</a></td><td class="wrap34">Coordinate cooling, thermal buffering and water stewardship while displaying resource use.</td><td>N</td><td>U</td><td>S</td><td>S</td><td>N</td><td>-</td><td class="wrap34">Thermal buffering may be transient. Later retrieval is unspecified.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/off-grid-ranch-water-system.html">H</a></td><td class="wrap34">Combine atmospheric water collection, stored supply and trough level management.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">A water supply is kept for later use.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/tumor-hunter.html">I</a></td><td class="wrap34">An instrument concept includes sampling and retrieval.</td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td><td class="wrap34">Retrieving a sample does not establish prior storage.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/svalbard-knowledge-continuity-and-recovery.html">J</a></td><td class="wrap34">Preserve accepted artifacts, their provenance, changes, rejections and recovery decisions in a governed archive.</td><td>B</td><td>B</td><td>B</td><td>B</td><td>B</td><td>B</td><td class="wrap34">Selected contrast</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/endurance-stack.html">K</a></td><td class="wrap34">Plan resource demand, thermal state and return reserves for a vehicle.</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td class="wrap34">Budgeting a return reserve is a planning function.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/aether-latch-memory.html">L</a></td><td class="wrap34">Place a persistent cache between volatile main memory and flash storage.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">A cache retains values for future reads.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/bridle-3.html">M</a></td><td class="wrap34">Provide local reserve cooling and examine shutdown under assumed cooling faults.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">Reserve cooling can mean spare capacity. Storage remains uncertain despite the vote.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/olympus-witness-rig.html">N</a></td><td class="wrap34">Link simulated measurements, recommendations and human review through recorded audit traces.</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td class="wrap34">Selected contrast</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/artificial-heart-wireless-power-and-dual-reserves.html">O</a></td><td class="wrap34">Investigate wireless power and isolated energy reserves for a pump.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>N</td><td>S</td><td class="wrap34">Energy reserves suggest stored energy. A delivery contract is unspecified.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/the-triad-aegis-heimdall-and-enki-s-will.html">P</a></td><td class="wrap34">Combine observation, authority constraints and learning/memory under human governance.</td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td><td class="wrap34">Learning or memory alone does not define later retrieval.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/spotrecon-spotrecon-r2.html">Q</a></td><td class="wrap34">Report recently observed parking states. No space is reserved.</td><td>R</td><td>N</td><td>N</td><td>N</td><td>N</td><td>N</td><td class="wrap34">Observing occupancy cannot reserve the space.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/mindtrace-photontrace.html">R</a></td><td class="wrap34">Preserve raw observations, timestamps and provenance separately from inferred labels.</td><td>R</td><td>B</td><td>R</td><td>R</td><td>B</td><td>-</td><td class="wrap34">Selected contrast</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/atlas-cistern.html">S</a></td><td class="wrap34">Link district water storage and treatment with utility infrastructure.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">Water storage is explicit. No performance data is assumed.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/roman-concrete-finite-reserve-self-healing-model.html">T</a></td><td class="wrap34">Model the transport and precipitation of a finite reserve in a self-healing material.</td><td>N</td><td>S</td><td>U</td><td>S</td><td>N</td><td>-</td><td class="wrap34">A finite stock can be consumed without a separate retrieval interface.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/enki-s-will-living-safety-stack.html">U</a></td><td class="wrap34">Include bounded operational-state memory alongside coordination and diagnostics.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">Bounded state memory is plausible storage. Its read semantics remain unclear.</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/truth-layer-confidence-and-uncertainty-overlay.html">V</a></td><td class="wrap34">Use telemetry and provenance to display stale signals and disagreement to operators.</td><td>R</td><td>N</td><td>N</td><td>R</td><td>N</td><td>-</td><td class="wrap34">Selected contrast</td></tr><tr><td><a href="https://raypeloquin.github.io/mimirs-well/records/hippo-canteen-water-verification-treatment-and-stored-power.html">W</a></td><td class="wrap34">Provide a water verification module with limited stored power for small devices.</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td class="wrap34">Stored energy is explicitly available for small devices.</td></tr></tbody></table></div></details>
+<p><strong>Decision</strong>　Treat Record and Store as distinct, testable responsibilities in the pilot. Keep Store provisional outside the original 15-function grid. A resource can be a log itself, and a single implementation can satisfy both roles. These tests do not prove an irreducible element or a periodic law.</p>
+<p class="muted34">The studies below preserve the earlier stages of the investigation. In the inventory demonstration stock decisions are independent of the ledger by construction.</p></div>
+<div id="storeStudy">
+<style>
+#storeStudy{border-top:1px solid #35505e;padding-top:1.3em}
+#storeStudy h2{margin:.45em 0}#storeStudy .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}
+#storeStudy select{width:100%;font-size:15px}#storeStudy label{color:#a9c7d5;font-size:.9em}
+#storeStudy .meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1em}
+#storeStudy .meters article{background:#081a28;margin:.4em 0}
+#storeStudy .meters b{display:block;font:36px Georgia;margin:9px 0}
+#storeStudy .meter{height:12px;background:#274354;border-radius:6px;overflow:hidden}
+#storeStudy .meter div{height:100%;border-radius:6px}
+#storeStudy .note{font-size:.9em;color:#9fbac9}
+#storeStudy .shortcuts{display:flex;gap:1em;flex-wrap:wrap;margin-bottom:1.6em}
+</style>
+<small>EXPERIMENTAL FUNCTION　/　So</small>
+<h2>Can a record tell you what is left?</h2>
+<p><strong>Record (Lg)</strong> captures what happened. <strong>Store (So)</strong> retains something for later use. A log can itself be stored. Whether it describes the current stock depends on what happened after the entry.</p>
+<div class="shortcuts"><a href="#findings">Findings</a><a href="#priorStudy">Actuate study</a><a href="#original">Build a chain</a><a href="#grid">Direction matrix</a></div>
+<section>
+<small>SIMULATION　/　ONE WITHDRAWAL</small>
+<h3>A 100-unit store starts with 80 units</h3>
+<p>First add stock, discarding any overflow. Then apply a loss. Read the ledger before attempting the withdrawal. The model knows the true balance, even when the ledger misses an event.</p>
+<button id="normal">Complete log</button> <button id="lost">Unrecorded loss</button> <button id="nolog">No log</button> <button id="closed">Access denied</button>
+<div class="controls">
+<label>Incoming units<select id="incoming"><option>0</option><option>20</option><option>40</option></select></label>
+<label>Lost units<select id="loss"><option>0</option><option>10</option><option selected>30</option></select></label>
+<label>Requested units<select id="request"><option>60</option><option selected>80</option><option>100</option></select></label>
+<label>Ledger<select id="ledger"><option value="complete">All events</option><option value="omitted" selected>Omit loss</option><option value="absent">No record</option></select></label>
+<label>Access<select id="access"><option value="yes">Allowed</option><option value="no">Denied</option></select></label>
+</div>
+<div id="outputStock" aria-live="polite"></div>
+<p class="note">The ledger does not control release in this model. In a real system, policy could require a verified record before releasing anything. All quantities are illustrative.</p>
+</section>
+<div id="findings"></div>
+<h2>What changed across 162 cases?</h2>
+<p>For each ledger mode, 27 scenarios allowed withdrawal and 27 blocked it. All three modes fulfilled the same 15 of 27 allowed requests because we kept the stock and release rules identical. The log changed what we could predict.</p>
+<div class="scroll"><table><thead><tr><th>Log, access allowed</th><th>Full requests</th><th>Log incorrectly implied enough stock</th></tr></thead><tbody>
+<tr><td>All events</td><td>15 / 27</td><td>0 / 27</td></tr>
+<tr><td>Loss omitted</td><td>15 / 27</td><td>9 / 27</td></tr>
+<tr><td>No record</td><td>15 / 27</td><td>No prediction available</td></tr>
+</tbody></table></div>
+<p>All 81 denied requests delivered zero. Access affects delivery even if the amount in storage is correct. These counts describe a fixed test grid, not real-world rates.</p>
+<details open><summary>Could a log also be a store?</summary>
+<p>Yes. An event log that retains complete content and supports later retrieval can serve both roles. A log containing only “item 7 arrived” cannot recover the item’s contents. In eight small software cases we independently switched event capture, payload retention and read access on or off. Returning the original bytes required both retention and access. Two cases returned the payload, one with an event record and one without.</p>
+<h3>After a clean restart</h3>
+<p>A writer saved two successive values and exited. A fresh Python process opened the file and tried to return the latest value.</p>
+<div class="scroll"><table><thead><tr><th>File contents</th><th>Events retained</th><th>Latest value recovered</th></tr></thead><tbody><tr><td>Event metadata only</td><td>2</td><td>No</td></tr><tr><td>Events with full contents</td><td>2</td><td>Yes</td></tr><tr><td>Latest snapshot only</td><td>0</td><td>Yes</td></tr></tbody></table></div>
+<p>One implementation can serve both roles. This local test covered a normal exit only. It did not test crashes, corruption or long-term durability.</p>
+<p>For a physical stock, withdrawal reduces the balance. A digital read may leave the original intact. Both need a resource identity, a retention interval and a retrieval rule.</p></details>
+<details><summary>Where the Well already uses these ideas</summary>
+<p>17 of 206 eligible summaries matched the search terms. These are leads and include false positives. The screen does not establish that any system was built.</p>
+<ul><li><a href="https://raypeloquin.github.io/mimirs-well/records/atlas-cistern.html">Atlas Cistern</a> proposes physical retention. <a href="https://raypeloquin.github.io/mimirs-well/records/firewell-silo-wildfire-relief.html">Firewell</a> also raises the question of who can access the supply.</li>
+<li><a href="https://raypeloquin.github.io/mimirs-well/records/aether-latch-memory.html">Aether Latch</a> proposes persistent digital storage. <a href="https://raypeloquin.github.io/mimirs-well/records/asteris-relay-device-connection-and-handoff.html">Asteris Relay</a> maintains task and event history in its proposed architecture. Relay was chosen separately as the Record example.</li>
+<li><a href="https://raypeloquin.github.io/mimirs-well/records/spotrecon-spotrecon-r2.html">SpotRecon</a> illustrates a misleading match. Its parking observation does not reserve a space.</li></ul></details>
+<details><summary>Candidate interface and next test</summary>
+<p><strong>Input</strong>　Identified resource, quantity or content version, capacity and retention terms.</p>
+<p><strong>Output</strong>　Retrieved payload or delivered amount, remaining balance where applicable, and any shortfall or denial. Keep the receipt distinct from the resource.</p>
+<p><strong>Test</strong>　Give two independent implementations identical deposit, interruption and retrieval requests. Verify actual contents separately from the event log. Include expired access, duplicate requests and a lost update. Check whether an existing Record implementation can satisfy the same contract unaided.</p></details>
+<p><strong>Decision</strong>　Keep Store as a candidate role. No new invention or periodic law follows from these examples. The 15-function matrix below stays unchanged.</p>
+</div><div id="priorStudy"></div>
+<style>
+#lab{border-top:1px solid #35505e;margin-top:2em;padding-top:.3em}
+#lab .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+#lab .cards article{margin:0}#lab .cards b{font-size:1.65em;font-weight:500;color:#82e4d4}
+#lab input{width:min(100%,350px);accent-color:#75e3cd}#lab label{color:#d8e6ee}
+#lab svg{display:block;max-width:100%;margin:auto}
+#lab .hint{color:#a6bfcf;font-size:.92em}#lab summary{line-height:1.6}
+</style>
+<div id="lab">
+<small>EXPERIMENTAL FUNCTION　/　Ac</small>
+<h2>Does applying a change tell us anything?</h2>
+<p><strong>Actuate</strong> applies a command to a target. <strong>Probe</strong> uses a controlled change to learn about that target. An actuator can complete its job even when the experiment cannot distinguish two explanations.</p>
+<div class="cards">
+<article><small>01　 /　 REQUEST</small><h3>Specify the change</h3>Choose where, when and how much to change. A permission alone supplies no stimulus.</article>
+<article><small>02　 /　 ACTUATE</small><h3>Apply the change</h3>Track what was actually delivered, including failure or uncertainty. A command log alone proves only intent.</article>
+<article><small>03　 /　 PROBE</small><h3>Observe the response</h3>Compare against a baseline and check restoration. A valid run may still be inconclusive.</article>
+</div>
+<section><small>SKEPTIC-1　/　IDEAL MODEL</small>
+<h3>Move the same brace from the end to the center</h3>
+<p>Three masses sit between fixed ends. One outer spring has lost 25% of its stiffness. Each model predicts a first vibration frequency. If those predictions coincide, this measurement cannot tell which end is weak.</p>
+<label>Grounded brace location　<select id="position"><option value="1">Left mass</option><option value="2">Center mass</option><option value="3">Right mass</option></select></label>
+<label>Added stiffness　<input id="strength" type="range" min="0" max="500" step="25" value="500">　<output id="level"></output></label>
+<div id="schematic"></div>
+<div id="readout" aria-live="polite"></div>
+<p class="hint">The slider reads 63 precomputed settings. A nonzero ideal gap does not guarantee that an instrument could resolve it. The illustration shows the brace location. The two possible faults are alternatives.</p>
+</section>
+<details><summary>Seven controls • what makes a run usable?</summary>
+<p>All use a requested 500 N/m brace. The simulation supplies the true applied stiffness. A real system would need separate delivery evidence. For a missing receipt the model gap is shown for diagnosis only.</p>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Applied N/m</th><th>Gap Hz</th><th>Decision</th></tr></thead><tbody><tr><td>end brace</td><td>500</td><td>0.402029</td><td>separates</td></tr><tr><td>center brace</td><td>500</td><td>0.000000</td><td>ambiguous</td></tr><tr><td>no delivery</td><td>0</td><td>0.000000</td><td>mismatch</td></tr><tr><td>partial delivery</td><td>250</td><td>0.230157</td><td>mismatch</td></tr><tr><td>no receipt</td><td>500</td><td>0.402029</td><td>unverified</td></tr><tr><td>not restored</td><td>500</td><td>0.402029</td><td>drift</td></tr><tr><td>no observation</td><td>500</td><td>—</td><td>no response</td></tr></tbody></table></div>
+<p>The partial brace produces a plausible gap but fails the requested condition. In the drift case a remaining 25 N/m brace shifts the returned first mode by up to 0.084930 Hz. A numerical tolerance of 10⁻⁹ Hz handles rounding only.</p>
+</details>
+<details><summary>What the Well already supplies • 206 records screened</summary>
+<p>26 summaries or evidence notes matched the search. The remaining 180 are unclassified by this screen. The search excludes held, watched and pending records.</p>
+<ul>
+<li><a href="https://raypeloquin.github.io/mimirs-well/records/grasp-01-grasp-recovery-simulation-benchmark.html">GRASP-01</a> and <a href="https://raypeloquin.github.io/mimirs-well/records/crucible.html">CRUCIBLE</a> describe simulated actuator behavior, including limits or faults.</li>
+<li><a href="https://raypeloquin.github.io/mimirs-well/records/gentle-01-low-force-gripper.html">GENTLE-01</a> proposes powered jaws for an ordinary task. Actuation need not ask an experimental question.</li>
+<li><a href="https://raypeloquin.github.io/mimirs-well/records/temporal-acoustics.html">Temporal Acoustics</a> supplies a computational source pulse. A probe can use a model without a physical actuator.</li>
+<li><a href="https://raypeloquin.github.io/mimirs-well/records/skeptic-1.html">SKEPTIC-1</a> supplies the published ideal model reproduced here. The physical experiment remains unverified.</li>
+</ul></details>
+<details><summary>Revisit all 14 routes into Probe</summary>
+<p>Each route still lacks a complete controlled stimulus in its original output. The proposed contributions below require extra inputs. Unknown does not mean impossible.</p>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Potential contribution</th><th>Still required</th></tr></thead><tbody><tr><td>Sn</td><td>Baseline reading</td><td>A chosen intervention and delivery evidence.</td></tr><tr><td>Cl</td><td>Label selects a test family</td><td>A defined test condition and a source.</td></tr><tr><td>Ck</td><td>Readiness verdict</td><td>An actual stimulus with target and timing.</td></tr><tr><td>Lg</td><td>Previous settings</td><td>A validated replay context and fresh confirmation.</td></tr><tr><td>Al</td><td>Reference frame</td><td>A target-specific command in that frame.</td></tr><tr><td>Rc</td><td>Estimated state</td><td>An intervention choice that tests this estimate.</td></tr><tr><td>Cp</td><td>Difference from baseline</td><td>A design rule mapping that difference to a test.</td></tr><tr><td>Rp</td><td>Repeated scenario</td><td>An accessible stimulus channel with verified delivery. A repeat run alone is insufficient.</td></tr><tr><td>Mg</td><td>Shared context</td><td>An explicit intervention and a source of timing.</td></tr><tr><td>Cv</td><td>Valid observation window</td><td>A synchronized change within that window.</td></tr><tr><td>Ex</td><td>Reason to investigate</td><td>A testable change and an independent reference.</td></tr><tr><td>Gt</td><td>Permission</td><td>An executable command and confirmation of execution.</td></tr><tr><td>St</td><td>Failure scenario</td><td>Reproducible inputs and a test target.</td></tr><tr><td>Fb</td><td>Fallback state</td><td>A distinct test intervention. Restoring a state alone is insufficient.</td></tr></tbody></table></div>
+</details>
+<p><strong>Decision</strong>　Retain Ac as a candidate outside the 15-function matrix. An applied effect and its delivery record are distinct. The experiment needs evidence linking both to the target and observed response. A model can supply this internally. No mandatory external component follows from the empty column.</p>
+<p><a href="#original">Go to the original function grid ↓</a></p>
+</div>
+<p><a href="#original">Return to the Reaction Chamber</a> · <a href="dependency-atlas.html">Dependency Atlas</a></p></main></body></html>

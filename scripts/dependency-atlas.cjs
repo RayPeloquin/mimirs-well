@@ -41,7 +41,7 @@ module.exports = function atlas(entries, graph) {
 <link rel="stylesheet" href="dependency-atlas.css"><script defer src="dependency-atlas.js"></script></head><body>
 <main><header><small>MIMIR’S WELL &nbsp; / &nbsp; RESEARCH TOOLS</small><h1>Dependency Atlas</h1>
 <p>What does each design need, and where might the Well already supply it?</p>
-<nav><a href="#questions">Shared questions</a> · <a href="#profiles">Design profiles</a> · <a href="#directory">All records</a> · <a href="orrery.html">The Orrery</a></nav></header>
+<nav><a href="#questions">Shared questions</a> · <a href="#profiles">Design profiles</a> · <a href="#directory">All records</a> · <a href="architecture.html">Periodic Table of Architecture</a> · <a href="orrery.html">The Orrery</a></nav></header>
 <section class="stats" aria-label="Catalog coverage">${states.map((s,i)=>'<div><strong>'+counts[i]+'</strong>'+s+'</div>').join('')}</section>
 <p>Of ${entries.length} records, ${counts[0]} have a first mapping. Unmapped records await analysis. Pending records await source review. Holds and watches are excluded from matching.</p>
 <h2 id="questions">Shared questions</h2>
