@@ -80,7 +80,7 @@ qubitTop.append(qubitIndex,qubitTag);
 const qubitStage=document.createElement('span');qubitStage.className='stage';qubitStage.textContent='Concept artwork · Project provenance unverified';
 const qubitHeading=document.createElement('h3');qubitHeading.textContent=showcaseTitles.qubitHeading;
 const qubitNote=document.createElement('p');qubitNote.textContent='Ankh-centered cryogenic quantum-computing concept artwork. No built device or measured qubit operation is documented. Original project name and design version remain unconfirmed.';
-const qubitLink=document.createElement('a');qubitLink.href='#qubit-art';qubitLink.textContent='View the Ankh Qubit artwork ↗';
+const qubitLink=document.createElement('a');qubitLink.href='records/qubit-ankh-assembly.html';qubitLink.textContent='View the Ankh Assembly record (source review pending)';
 qubitCard.append(qubitTop,qubitStage,qubitHeading,qubitNote,qubitLink);grid.append(qubitCard);
 
 

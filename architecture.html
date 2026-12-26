@@ -14,7 +14,7 @@
 <div id="tiles"></div>
 <button id="rule">Reading to verdict</button> <button id="late">Late message</button> <button id="probe">Baseline return</button> <button id="bad">Broken chain</button> <button id="undo">Undo</button> <button id="clear">Clear</button>
 <section aria-live="polite"><small>ORDERED CHAIN</small><div id="chain"></div><div id="result"></div></section>
-<details><summary>How the four bond types work</summary><p>Direct means the output and input share an abstract type. Conditional needs more evidence or a side input. Adapter needs a transformation. Incompatible means the proposed handoff loses an essential distinction. Unknown means no decision has been made. Confirm versions, provenance, units and clock assumptions before any real connection.</p><p>Of 210 directed pairs, 1 is direct, 39 conditional, 29 require adapters, 16 are incompatible and 125 remain unknown. These are editorial judgments. Selecting a function twice also returns unknown for that handoff.</p></details>
+<details><summary>Four bond types and what “unknown” means</summary><p>Direct means the output and input share an abstract type. Conditional needs more evidence or a side input. Adapter needs a transformation. Incompatible means the proposed handoff loses an essential distinction. Unknown means no decision has been made. Confirm versions, provenance, units and clock assumptions before any real connection.</p><p>Of 210 directed pairs, 1 is direct, 39 conditional, 29 require adapters, 16 are incompatible and 125 remain unknown. These are editorial judgments. Selecting a function twice also returns unknown for that handoff.</p></details>
 <style>
 #grid{display:grid;grid-template-columns:repeat(16,minmax(28px,1fr));gap:3px;min-width:570px}
 #grid>*{text-align:center;font-size:14px;padding:6px 0;margin:0;border:0;font-weight:bold;border-radius:4px}
@@ -161,7 +161,7 @@
 <small>EXPERIMENTAL FUNCTION　/　So</small>
 <h2>Can a record tell you what is left?</h2>
 <p><strong>Record (Lg)</strong> captures what happened. <strong>Store (So)</strong> retains something for later use. A log can itself be stored. Whether it describes the current stock depends on what happened after the entry.</p>
-<div class="shortcuts"><a href="#findings">Findings</a><a href="#priorStudy">Actuate study</a><a href="#original">Build a chain</a><a href="#grid">Direction matrix</a></div>
+<div class="shortcuts"><a href="#findings">Findings</a><a href="#priorStudy">Actuate study</a><a href="#original">Build a chain</a><a href="#directions">Direction matrix</a></div>
 <section>
 <small>SIMULATION　/　ONE WITHDRAWAL</small>
 <h3>A 100-unit store starts with 80 units</h3>
@@ -202,7 +202,7 @@
 <p><strong>Input</strong>　Identified resource, quantity or content version, capacity and retention terms.</p>
 <p><strong>Output</strong>　Retrieved payload or delivered amount, remaining balance where applicable, and any shortfall or denial. Keep the receipt distinct from the resource.</p>
 <p><strong>Test</strong>　Give two independent implementations identical deposit, interruption and retrieval requests. Verify actual contents separately from the event log. Include expired access, duplicate requests and a lost update. Check whether an existing Record implementation can satisfy the same contract unaided.</p></details>
-<p><strong>Decision</strong>　Keep Store as a candidate role. No new invention or periodic law follows from these examples. The 15-function matrix below stays unchanged.</p>
+<p><strong>Decision</strong>　Keep Store as a candidate role. No new invention or periodic law follows from these examples. The <a href="#directions">15-function matrix</a> remains unchanged.</p>
 </div><div id="priorStudy"></div>
 <style>
 #lab{border-top:1px solid #35505e;margin-top:2em;padding-top:.3em}
@@ -248,6 +248,6 @@
 <div class="scroll"><table><thead><tr><th>Source</th><th>Potential contribution</th><th>Still required</th></tr></thead><tbody><tr><td>Sn</td><td>Baseline reading</td><td>A chosen intervention and delivery evidence.</td></tr><tr><td>Cl</td><td>Label selects a test family</td><td>A defined test condition and a source.</td></tr><tr><td>Ck</td><td>Readiness verdict</td><td>An actual stimulus with target and timing.</td></tr><tr><td>Lg</td><td>Previous settings</td><td>A validated replay context and fresh confirmation.</td></tr><tr><td>Al</td><td>Reference frame</td><td>A target-specific command in that frame.</td></tr><tr><td>Rc</td><td>Estimated state</td><td>An intervention choice that tests this estimate.</td></tr><tr><td>Cp</td><td>Difference from baseline</td><td>A design rule mapping that difference to a test.</td></tr><tr><td>Rp</td><td>Repeated scenario</td><td>An accessible stimulus channel with verified delivery. A repeat run alone is insufficient.</td></tr><tr><td>Mg</td><td>Shared context</td><td>An explicit intervention and a source of timing.</td></tr><tr><td>Cv</td><td>Valid observation window</td><td>A synchronized change within that window.</td></tr><tr><td>Ex</td><td>Reason to investigate</td><td>A testable change and an independent reference.</td></tr><tr><td>Gt</td><td>Permission</td><td>An executable command and confirmation of execution.</td></tr><tr><td>St</td><td>Failure scenario</td><td>Reproducible inputs and a test target.</td></tr><tr><td>Fb</td><td>Fallback state</td><td>A distinct test intervention. Restoring a state alone is insufficient.</td></tr></tbody></table></div>
 </details>
 <p><strong>Decision</strong>　Retain Ac as a candidate outside the 15-function matrix. An applied effect and its delivery record are distinct. The experiment needs evidence linking both to the target and observed response. A model can supply this internally. No mandatory external component follows from the empty column.</p>
-<p><a href="#original">Go to the original function grid ↓</a></p>
+
 </div>
-<p><a href="#original">Return to the Reaction Chamber</a> · <a href="dependency-atlas.html">Dependency Atlas</a></p></main></body></html>
+<p><a href="#original">Return to the Reaction Chamber</a> · <a href="#directions">Direction matrix</a> · <a href="dependency-atlas.html">Dependency Atlas</a></p></main></body></html>

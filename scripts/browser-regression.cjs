@@ -313,6 +313,11 @@ const root = path.resolve(__dirname, '..');
     const reviewedCount=data.length-pendingCount;
     await page.goto(base+'/');
     await page.waitForFunction(()=>document.querySelector('[data-record-id][data-depth]'));
+    const ankhLink = page.getByRole('link', {name: /View the Ankh Assembly record/i, includeHidden: true});
+    assert.equal(await ankhLink.getAttribute('href'), 'records/qubit-ankh-assembly.html');
+    const ankhRecord = await page.request.get(base+'/records/qubit-ankh-assembly.html');
+    assert.equal(ankhRecord.status(), 200);
+    assert.match(await ankhRecord.text(), /Qubit — Ankh Assembly/);
     const readers=await page.locator('#projects [data-record-id]').evaluateAll(cards=>
       cards.map(card=>({
         id:card.dataset.recordId,
