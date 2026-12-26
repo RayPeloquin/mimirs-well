@@ -617,6 +617,17 @@ const root = path.resolve(__dirname, '..');
       await atlasPage.locator('li:visible a').click();
       assert.ok(atlasPage.url().endsWith('#p-ghostglass'));
     }
+    for(const width of [375,1200]){
+      await atlasPage.setViewportSize({width,height:800});
+      await atlasPage.goto(base+'/architecture.html');
+      assert.equal(await atlasPage.locator('#tiles button').count(),15);
+      assert.equal(await atlasPage.locator('#grid button').count(),210);
+      await atlasPage.click('#bad');
+      assert.match(await atlasPage.innerText('#result'),/Blocked/);
+      await atlasPage.selectOption('#feed35','10');
+      assert.match(await atlasPage.innerText('#mat35'),/50.0%/);
+      assert.ok(await atlasPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
     await atlasPage.close();
     console.log('PASS Dependency Atlas mobile, desktop and static directory');
     console.log('PASS JS-free catalog parity, stable records, Bench reading paths, no automatic counter request');
