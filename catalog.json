@@ -1816,9 +1816,8 @@
     "canonical_url": "https://raypeloquin.github.io/mimirs-well/records/deep-earth-listening-earth-stethoscope.html",
     "source_urls": [
       "https://data.openei.org/submissions/10824",
-      "https://catalog.data.gov/dataset/bradys-geothermal-field-das-earthquake-data",
+      "https://gdr.openei.org/submissions/848",
       "https://gdr.openei.org/submissions/924",
-      "https://catalog.data.gov/dataset/bradys-geothermal-field-nodal-seismometer-data",
       "https://doi.org/10.1093/gji/ggy102",
       "https://openalex.org/W2789734212"
     ],
@@ -1826,7 +1825,7 @@
     "ledger_updated": null,
     "evidence_notice": "Evidence type describes the public artifact, not a validation or safety certificate.",
     "policy_url": "https://raypeloquin.github.io/mimirs-well/publication-safety.html",
-    "content_sha256": "2f1e6d3dbe88cf95fccc0dd84b15e1246c1237cfd0f8c9573bae2265126d2bc3"
+    "content_sha256": "a95b303165b31490d78d1f95b6ca5d5affdd8fa29f80d27f5aa7b090899bab34"
   },
   {
     "id": "dermis-bioreactor-cradle",
