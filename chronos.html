@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CHRONOS tests when a 12-module clockwork controller can save energy by predicting a repeating order. Explore the simulations, limits and data.">
+  <title>CHRONOS · The Blind Clockmaker | Mimir’s Well</title>
+  <link rel="stylesheet" href="bioreactor-concepts.css">
+<link rel="stylesheet" href="well-nav.css"><script defer src="well-usage.js?v=6d931b73d4d8" data-page="chronos.html"></script><style>main{width:min(92%,900px);margin:auto;line-height:1.65}main img{display:block;width:100%;height:auto;border-radius:8px}main figure{margin:1.5rem 0}main figcaption{font-size:.94em;margin-top:.6rem}main section{scroll-margin-top:6rem}main summary{cursor:pointer;font-weight:bold}main details{padding:.7rem 0}main code{overflow-wrap:anywhere}main h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.13}main a{text-underline-offset:.18em}main .math{padding:1em;border-left:4px solid #269888;font-variant-numeric:tabular-nums}</style></head>
+<body>
+<div id="well-nav" role="navigation" aria-label="Site"><a href="index.html">✳ Mimir’s Well</a><a href="catalog.html">Catalog</a><a href="combine.html">Alchemist’s Bench</a><a href="ledger.html">Ledger</a><a href="evidence-archive.html">Evidence</a><a href="sitemap.html">Site map</a></div><main>
+<p>ENERGY RECOVERY &nbsp; / &nbsp; CG-01 &nbsp; / &nbsp; 2 January 2027</p>
+<h1>CHRONOS · The Blind Clockmaker</h1>
+<p>When is a prediction worth the energy it costs? Imagine twelve modules taking turns. If they repeat their order, the controller can reuse the previous routing map. If the order changes, it can pay to find new connections. Before each cycle it has to choose.</p>
+<p><strong>Simulation study.</strong> On clean repeating schedules the controller reduced modeled external demand by 5.60%. On a constant schedule it predicted perfectly and wasted energy. The cheapest fixed strategy already knew what to do.</p>
+<p><a href="#design">Design</a> · <a href="#trials">Experiments</a> · <a href="#changed">Changed returns</a> · <a href="#files">Code and data</a></p>
+<section id="design"><h2>Where the energy goes</h2>
+<p>Each tick supplies 1 joule of recoverable energy. The modeled load needs 0.50 J for service and 0.45 J for reset. The shared bus delivers 90% of its input. A matched local path delivers 96%. A local match can free some of the input for the bus.</p>
+<div class="math"><strong>One cycle of 12 ticks</strong><br>12 × (0.50 + 0.45 − 0.90) J = 600 mJ of external top-up before overhead.<br>One match saves 0.45 × (1 − 0.90 / 0.96) J = 28.125 mJ.</div>
+<p>With <em>m</em> successful matches for the selected route, the modeled draw is 624 mJ on the shared bus, 660 − 28.125<em>m</em> mJ for the previous map or 750 − 28.125<em>m</em> mJ for dynamic routing. Switching costs another 25 mJ. Monitoring, scans and forecasts also draw energy in the later tests. Even twelve matches leave a deficit.</p>
+<p>The controller can count completed cycles. It observes whether the order changed and tests lags from 1 to 64. It receives no schedule or warning. A physical system would need to demonstrate the assumed efficiencies, sensing costs and switching speed while doing the same useful work.</p></section>
+<section id="trials"><h2>When prediction pays</h2>
+<details><summary>01–02 · Can a model follow the decision rule?</summary><p>Adaption’s Qwen3.5-397B scored 88/192 under the first strict format check and 179/192 on a numbered replay of the same tasks. The paired follow-up scored 164/192. In two comparisons it repeated answers even when the objective or labels changed. The local simulations below used explicit equations independently of these answers.</p></details>
+<h3>02 · How long does the order last?</h3>
+<p>Against the best single mode chosen in hindsight, a controller tracking recent costs saved 26.862 mJ per cycle when conditions alternated every 60 cycles. At four cycles it lost 4.368 mJ per cycle.</p>
+<figure><a href="assets/chronos/CHRONOS-02.png"><img loading="lazy" src="assets/chronos/CHRONOS-02.png" alt="Mean savings rise as the time between regime changes increases."></a><figcaption>Irregular schedules also show how a small control expense can erase the benefit.</figcaption></figure>
+<h3>03 · Learn the rhythm</h3>
+<p>Across 200 clean runs, average external draw fell from 413.68 to 390.49 mJ per cycle against the cheaper of the tracker and best fixed mode in each run. Searching a shuffled sequence cost 5.89 mJ extra per cycle. Replacing roughly 18% of events with fair coin draws brought savings close to zero under these prices.</p>
+<figure><a href="assets/chronos/CHRONOS-03.png"><img loading="lazy" src="assets/chronos/CHRONOS-03.png" alt="Clean rhythms saved 23.18 mJ per cycle. The constant sequence lost 3.96 mJ."></a><figcaption>A replacement has a one-in-two chance of leaving the original flag unchanged.</figcaption></figure>
+<h3>04 · Let the search rest</h3>
+<p>Skipping two scans after a failed search saved energy during interruptions. In a fresh comparison a cheap check of the most recent lag cut recovery from 120.85 to 90.45 cycles when the rhythm returned. A new period gained only 1.12 cycles.</p>
+<figure><a href="assets/chronos/CHRONOS-04.png"><img loading="lazy" src="assets/chronos/CHRONOS-04.png" alt="Skipping scans saves energy during long interruptions and delays recovery."></a><figcaption>The original test credited even one cycle at the correct period. That made a short return easy to overcount.</figcaption></figure>
+<h3>04B · Check the evidence for memory</h3>
+<p>We required 12 consecutive correct forecasts at the true period. The remembered lag confirmed 76 of 200 brief returns, down from 120 under the one-hit rule on those same runs. Without the cue, 27 qualified. Frequent scanning also reached 76.</p>
+<figure><a href="assets/chronos/CHRONOS-04B.png"><img loading="lazy" src="assets/chronos/CHRONOS-04B.png" alt="On sustained returns memory took 102.70 cycles to confirm versus 134.38 without a wake cue."></a><figcaption>On sustained returns, the cue saved 0.881 mJ per cycle versus rest alone. The approximate paired 95% interval was 0.766 to 0.995.</figcaption></figure>
+<p><strong>Decision to pause.</strong> Familiar recovery improved by 31.68 cycles against a 20-cycle target. Unfamiliar recovery improved by 0.96 against a target of 10. The proposed CHRONOS 05 library remains untested.</p></section>
+<section id="changed"><h2>04C · Same timing, different pattern</h2>
+<p>A plays, B interrupts, then A returns with an edit. The timing test also passed all 200 unrelated patterns sharing A’s period. To check identity, a separate observer retained one pattern, waited for a different period and compared the returning sequence under every rotation. The observer could withhold judgment and had no control over routing.</p>
+<figure><a href="assets/chronos/CHRONOS-04C.png"><img loading="lazy" src="assets/chronos/CHRONOS-04C.png" alt="A 24-cycle example marks two edited flags. The noisy follow-up yielded 613 correct calls, 184 abstentions and three errors."></a><figcaption>The observer treated a rotation as the same pattern, two or four changed positions as an edit, and larger differences as unrelated. The test data used these definitions too.</figcaption></figure>
+<p>The observer classified every clean same-period case correctly. With 2% random flips in a fresh follow-up, it answered 616 of 800 cases and got 613 right. That is 99.51% among decisions and 76.63% correct across all trials. The 184 abstentions matter. A pattern match cannot establish a shared history.</p>
+<p><a href="rio-progress.html#dawn-chronos">What this suggests for DAWN</a> · The three local profiles did not participate in these simulations.</p></section>
+<section id="files"><h2>Research files and review</h2>
+<p><a href="assets/chronos/chronos-research.zip" download>Download CHRONOS 01–04C research files (ZIP, 802 KB)</a>. Includes synthetic benchmark tables, Python simulation code, protocols, episode data and scoring notes. Select any figure for the full-size PNG.</p>
+<p>SHA-256 <code>0cd56778b6dcc2d3788618f2ebeafd2bd7ef621a5913ebb12a91134c7145f08c</code></p>
+<p>Mr. Peloquin and Asteris Solenne. Grok, Claude, Meta AI, Gemini and Muse provided AI-assisted critique. Their questions about accidental matches and equal-cost scanning informed 04B. The results await independent replication and physical measurement.</p></section>
+<p><a href="index.html">Return to Mimir’s Well</a> · <a href="rio-progress.html#log">Daughters and Sisters progress log</a></p></main></body></html>
