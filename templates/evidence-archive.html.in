@@ -30,6 +30,7 @@ td,th{text-align:left;padding:.68rem .4rem;border-bottom:1px solid var(--line)}t
 <div class="shelf">
 <article><h3>Chronicle replays</h3><p>The authors reran fixed synthetic examples to check repeatability. The expanded suite includes deliberately altered cases.</p><a href="research/chronicle/run-receipt.json">First receipt</a> · <a href="research/chronicle/v2/receipt.json">Expanded receipt</a> · <a href="research/chronicle/v2/error-controls-receipt.json">Error controls</a></article>
 <article><h3>Temporal Acoustics</h3><p>Historical simulation report. Five of eight strong solid inclusions triggered the cavity score. The archive preserves this counterexample alongside the original results.</p><a href="chronicle.html#archived-temporal-acoustics">Read limitations</a> · <a href="research/chronicle/archive-index.json">File index</a></article>
+<article id="chronos"><h3>CHRONOS 01–04C · The Blind Clockmaker</h3><p>These simulations test when predicting the next routing pattern saves energy. The ZIP includes code, protocols, benchmark tables and scoring notes.</p><a href="chronos.html#files">Study and SHA-256 checksum</a> · <a href="assets/chronos/chronos-research.zip" download>Download CHRONOS ZIP</a></article>
 <article><h3>Website checks</h3><p>These dated receipts record software tests and deployment comparisons. They say nothing about the performance of a proposed physical design.</p><a href="verification-receipt.html">Regression check</a> · <a href="trial-v-receipt.html">Trial V</a></article>
 </div></section>
 <section><h2>Diogenes’ Lantern</h2>

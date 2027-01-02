@@ -379,11 +379,16 @@ for(const file of readdirSync(recordDirectory)) {
   assert.ok(expectedPages.has(file), 'Unexpected or withdrawn public record page: '+file+'; remove after review');
 }
 const sourceLabels = require('./source-labels.json');
+const publisherDois = new Map([
+  ['https://ntrs.nasa.gov/citations/20210020739', '10.2514/1.I011136'],
+]);
 function sourceLinks(entry) {
   return entry.source_urls.map(url => {
     const label = sourceLabels[url];
     assert.ok(label?.trim(), 'Add a descriptive source label for ' + url);
-    return '<li><a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a></li>';
+    const doi = publisherDois.get(url);
+    const alternate = doi ? ' · <a href="https://doi.org/' + escapeHtml(doi) + '">Publisher DOI ' + escapeHtml(doi) + '</a>' : '';
+    return '<li><a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a>' + alternate + '</li>';
   }).join('');
 }
 
